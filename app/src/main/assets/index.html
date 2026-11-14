@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de Embeds</title>
+<style>
+:root{--bg1:#3b1d93;--bg2:#12085a;--accent:#ff4fd8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#fff;font-family:system-ui,sans-serif;display:flex;flex-direction:column}
+h1{text-align:center;margin:18px 0 10px;font-size:28px;font-weight:800}
+#search{margin:0 16px 12px;padding:10px 16px;border:0;border-radius:999px;background:#d9d9d9;color:#222;font-weight:700;font-size:15px;outline:none;width:calc(100% - 32px)}
+#scroll{flex:1;overflow-y:auto;padding:4px 14px 20px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.card{text-align:center;cursor:pointer;min-width:0}
+.card .img{aspect-ratio:1;border-radius:22px;overflow:hidden;background:#2b1a7a;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
+.card img.ok{opacity:1}
+.card .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;opacity:.5}
+.card b{display:block;margin-top:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.card small{font-size:11px;opacity:.85}
+#status{text-align:center;padding:24px 10px;opacity:.85}
+#more{display:none;margin:18px auto 0;padding:10px 22px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700}
+</style></head><body>
+<h1>Lista de Embeds</h1>
+<input id="search" placeholder="BUSCADOR" autocomplete="off">
+<div id="scroll"><div id="grid"></div><div id="status"></div><button id="more">Cargar más</button></div>
+<script>
+const API = "https://botparahacercosas0.onrender.com"; // tu bot en Render
+const API_KEY = "";                                   // igual que API_KEY en Render (si la usas)
+const $ = id => document.getElementById(id);
+let q = "", page = 1, pages = 1, loading = false, timer;
+
+async function api(path, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(API + path, API_KEY ? {headers: {"x-api-key": API_KEY}} : {});
+      if (r.ok) return await r.json();
+    } catch (e) {}
+    $("status").textContent = "Despertando el bot… (Render puede tardar ~30 s)";
+    await new Promise(r => setTimeout(r, 4000));
+  }
+  throw new Error("sin conexión");
+}
+
+function card(it) {
+  const d = document.createElement("div"); d.className = "card";
+  d.innerHTML = '<div class="img"><div class="ph">🎞️</div><img loading="lazy" alt=""></div><b></b><small></small>';
+  d.querySelector("b").textContent = it.title || "SIN NOMBRE";
+  d.querySelector("small").textContent = "by " + (it.username || "User");
+  const img = d.querySelector("img");
+  img.onload = () => { img.classList.add("ok"); const p = d.querySelector(".ph"); if (p) p.remove(); };
+  img.src = API + it.thumb;            // miniatura JPG (un fotograma) generada por el bot
+  d.onclick = () => { location.href = it.url; };
+  return d;
+}
+
+async function load(reset) {
+  if (loading) return; loading = true;
+  if (reset) { page = 1; $("grid").innerHTML = ""; }
+  $("status").textContent = "Cargando…"; $("more").style.display = "none";
+  try {
+    const data = await api("/api/embeds?limit=20&page=" + page + "&q=" + encodeURIComponent(q));
+    pages = data.pages;
+    data.items.forEach(it => $("grid").appendChild(card(it)));
+    $("status").textContent = data.total ? "" : "No hay embeds";
+    if (page < pages) $("more").style.display = "block";
+  } catch (e) { $("status").textContent = "No se pudo conectar con el bot"; }
+  loading = false;
+}
+$("more").onclick = () => { page++; load(false); };
+$("search").oninput = e => { clearTimeout(timer); timer = setTimeout(() => { q = e.target.value.trim(); load(true); }, 350); };
+load(true);
+</script></body></html>

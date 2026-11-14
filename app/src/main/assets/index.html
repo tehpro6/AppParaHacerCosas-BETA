@@ -27,14 +27,14 @@ h1{text-align:center;margin:18px 0 10px;font-size:28px;font-weight:800}
 <div id="scroll"><div id="grid"></div><div id="status"></div><button id="more">Cargar más</button></div>
 <script>
 const API = "https://botparahacercosas0.onrender.com"; // tu bot en Render
-const API_KEY = "";                                   // igual que API_KEY en Render (si la usas)
+const API_KEY = "5e7cc85c78ed77013a2e40df3bd7d99e4ac030b9bbeac849";                                   // igual que API_KEY en Render (si la usas)
 const $ = id => document.getElementById(id);
 let q = "", page = 1, pages = 1, loading = false, timer;
 
 async function api(path, tries = 4) {
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(API + path, API_KEY ? {headers: {"x-api-key": API_KEY}} : {});
+      const r = await fetch(API + path + (path.includes("?") ? "&" : "?") + "k=" + encodeURIComponent(API_KEY));
       if (r.ok) return await r.json();
     } catch (e) {}
     $("status").textContent = "Despertando el bot… (Render puede tardar ~30 s)";
@@ -50,7 +50,7 @@ function card(it) {
   d.querySelector("small").textContent = "by " + (it.username || "User");
   const img = d.querySelector("img");
   img.onload = () => { img.classList.add("ok"); const p = d.querySelector(".ph"); if (p) p.remove(); };
-  img.src = API + it.thumb;            // miniatura JPG (un fotograma) generada por el bot
+  img.src = API + it.thumb + "?k=" + encodeURIComponent(API_KEY);            // miniatura JPG (un fotograma) generada por el bot
   d.onclick = () => { location.href = it.url; };
   return d;
 }

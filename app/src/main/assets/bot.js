@@ -5,6 +5,13 @@ window.Bot = (function () {
   const C = window.APP_CONFIG || {};
   const API = C.API || "", KEY = C.API_KEY || "";
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // sesión de Discord (se guarda en el teléfono)
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const sess = () => store.get("session");
+  const setSession = (token, user) => { store.set("session", token); store.set("user", user ? JSON.stringify(user) : null); };
 
   async function call(method, path, body, opts) {
     opts = opts || {};
@@ -13,12 +20,14 @@ window.Bot = (function () {
     for (let i = 0; i < tries; i++) {
       try {
         const init = { method, headers: { "x-api-key": KEY } };
+        if (sess()) init.headers["x-session"] = sess();
         if (opts.raw) { init.body = opts.raw; init.headers["content-type"] = opts.type; }
         else if (body !== undefined) { init.body = JSON.stringify(body); init.headers["content-type"] = "application/json"; }
         const r = await fetch(API + path, init);
         const data = await r.json().catch(() => ({}));
         if (r.ok) return data;
         const err = new Error(data.error || ("HTTP " + r.status)); err.status = r.status;
+        if (r.status === 401 && /sesi[oó]n/i.test(data.error || "")) window.dispatchEvent(new Event("needlogin"));
         if (r.status >= 400 && r.status < 500) throw err;  // error del usuario: no se reintenta
         last = err;
       } catch (e) { if (e.status) throw e; last = e; }
@@ -50,6 +59,12 @@ window.Bot = (function () {
 
   return {
     me: () => get("/api/me"),
+    store, session: sess, setSession,
+    user: () => { try { return JSON.parse(store.get("user") || "null"); } catch (e) { return null; } },
+    authStart: () => post("/api/auth/start", {}, { tries: 1 }),
+    authPoll: state => get("/api/auth/poll?state=" + encodeURIComponent(state), { tries: 1 }),
+    logout: async () => { try { await post("/api/auth/logout", {}, { tries: 1 }); } catch (e) {} setSession(null, null); },
+    profile: id => get("/api/users/" + id + "/profile"),
     emojis,
     renderText,
     /** Sube un embed: ejecuta lo mismo que /agregar del bot. publish=false => solo se guarda. */

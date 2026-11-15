@@ -293,6 +293,54 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 #xNick{left:calc(129*var(--u));top:calc(397*var(--u));width:calc(250*var(--u));font-weight:700;font-size:calc(20*var(--u));line-height:calc(25*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #xAt{left:calc(129*var(--u));top:calc(428*var(--u));font-weight:400;font-size:calc(14*var(--u));line-height:calc(18*var(--u))}
 #xJoin{left:calc(129*var(--u));top:calc(452*var(--u));font-weight:600;font-size:calc(13*var(--u));line-height:calc(16*var(--u))}
+
+/* ================= Crear Cuenta / Cuenta / Eventos ================= */
+#login .t{position:absolute;left:calc(35*var(--u));top:calc(60*var(--u));width:calc(343*var(--u));text-align:center;font-weight:800;font-size:calc(40*var(--u));line-height:calc(48*var(--u))}
+#lgBtn{position:absolute;left:calc(74*var(--u));top:calc(424*var(--u));width:calc(300*var(--u));height:calc(69*var(--u));cursor:pointer;transition:transform .15s,opacity .15s}
+#lgBtn:active{transform:scale(.96);opacity:.85}
+#lgBtn img{position:absolute;left:0;top:0;width:calc(69*var(--u));height:calc(69*var(--u));border-radius:calc(11*var(--u))}
+#lgBtn div{position:absolute;left:calc(79*var(--u));top:calc(5*var(--u));width:calc(205*var(--u));font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
+#login.wait #lgBtn img{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+#lgSt{position:absolute;left:calc(40*var(--u));top:calc(520*var(--u));width:calc(332*var(--u));text-align:center;font-weight:400;font-size:calc(16*var(--u));line-height:calc(22*var(--u));white-space:pre-line;opacity:.85;cursor:pointer;min-height:calc(22*var(--u))}
+#lgGuest{position:absolute;left:calc(84*var(--u));top:calc(790*var(--u));width:calc(245*var(--u));text-align:center;font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u));cursor:pointer;transition:opacity .15s}
+#lgGuest:active{opacity:.6}
+
+#account .logo{position:absolute;left:calc(17*var(--u));top:calc(14*var(--u));width:calc(62*var(--u));height:calc(62*var(--u));border-radius:calc(17*var(--u))}
+#account .nav{position:absolute;top:calc(80*var(--u));height:calc(29*var(--u));font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u));text-align:center;cursor:pointer;z-index:4;transition:opacity .25s}
+#account .nav:active{opacity:.6}
+#account .ind{position:absolute;left:calc(291*var(--u));top:calc(108*var(--u));width:calc(78*var(--u));height:calc(3*var(--u));border-radius:calc(9*var(--u));background:#d9d9d9}
+#acBody{position:absolute;inset:0;animation:in .3s ease-out}
+#acAv{position:absolute;left:calc(24*var(--u));top:calc(143*var(--u));width:calc(105*var(--u));height:calc(105*var(--u));border-radius:50%;object-fit:cover;background:#202c5c}
+#acNick{position:absolute;left:calc(148*var(--u));top:calc(143*var(--u));width:calc(225*var(--u));font-weight:700;font-size:calc(20*var(--u));line-height:calc(29*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acAt{position:absolute;left:calc(148*var(--u));top:calc(179*var(--u));font-weight:400;font-size:calc(14*var(--u));line-height:calc(21*var(--u))}
+#acJoin{position:absolute;left:calc(148*var(--u));top:calc(207*var(--u));font-weight:600;font-size:calc(13*var(--u));line-height:calc(19*var(--u))}
+#acFol{position:absolute;left:calc(260*var(--u));top:calc(248*var(--u));width:calc(123*var(--u));height:calc(38*var(--u));border-radius:calc(11*var(--u));background:#d9d9d9;color:#000;text-align:center;font-weight:700;font-size:calc(16*var(--u));line-height:calc(38*var(--u));cursor:pointer;transition:transform .15s,background .25s}
+#acFol:active{transform:scale(.95)}#acFol.on{background:#8297ff;color:#fff}
+.acs{position:absolute;top:calc(293*var(--u));width:calc(100*var(--u));text-align:center;font-weight:700;font-size:calc(16*var(--u));line-height:calc(19*var(--u))}
+#acS1{left:calc(-16.5*var(--u))}#acS2{left:calc(153*var(--u))}#acS3{left:calc(271*var(--u))}
+#acS1{left:calc(20.5*var(--u))}#acS2{left:calc(153*var(--u))}#acS3{left:calc(271*var(--u))}
+#acList{position:absolute;left:0;right:0;top:calc(354*var(--u));bottom:calc(137*var(--u));overflow-y:auto;scrollbar-width:none;padding-left:calc(27*var(--u))}
+#acList::-webkit-scrollbar{display:none}
+#acGrid{display:grid;grid-template-columns:calc(176*var(--u)) calc(176*var(--u));column-gap:calc(4*var(--u));row-gap:calc(15*var(--u))}
+.ac{position:relative;width:calc(176*var(--u));height:calc(158*var(--u));cursor:pointer;transition:transform .15s;animation:fup .3s ease-out both}
+.ac:active{transform:scale(.97)}
+.ac .im{position:absolute;left:0;top:0;width:100%;height:calc(126*var(--u));border-radius:calc(22*var(--u));overflow:hidden;background:#d9d9d9}
+.ac .im img{width:100%;height:100%;object-fit:cover;display:block}
+.ac .t,.ac .b{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 calc(10*var(--u))}
+.ac .t{top:calc(130*var(--u));font-weight:700;font-size:calc(16*var(--u));line-height:calc(17*var(--u))}
+.ac .b{top:calc(144*var(--u));font-weight:400;font-size:calc(13*var(--u));line-height:calc(14*var(--u))}
+#acEmpty{text-align:center;font-weight:700;font-size:calc(16*var(--u));opacity:.7;padding-top:calc(60*var(--u));display:none}
+#acEvents{left:calc(89*var(--u))}#acCreate{left:calc(179*var(--u))}#acBell{left:calc(269*var(--u))}
+#account .rb{position:absolute;bottom:calc(46*var(--u));width:calc(61*var(--u));height:calc(60*var(--u));border-radius:50%;background:#d9d9d9;cursor:pointer;z-index:4;transition:transform .15s}
+#account .rb:active{transform:scale(.92)}
+#acCreate::before,#acCreate::after{content:"";position:absolute;background:#000;border-radius:calc(11*var(--u));left:50%;top:50%}
+#acCreate::before{width:calc(9*var(--u));height:calc(40*var(--u));margin:calc(-20*var(--u)) 0 0 calc(-4.5*var(--u))}
+#acCreate::after{width:calc(40*var(--u));height:calc(9*var(--u));margin:calc(-4.5*var(--u)) 0 0 calc(-20*var(--u))}
+#acBell img{position:absolute;left:calc(9*var(--u));top:calc(5*var(--u));width:calc(43*var(--u));height:calc(50*var(--u))}
+#acEvents img{position:absolute;left:calc(11*var(--u));top:calc(10*var(--u));width:calc(37*var(--u));height:calc(41*var(--u))}
+#events .back{left:calc(6*var(--u));top:calc(6*var(--u))}
+#events .t{position:absolute;left:calc(41*var(--u));top:calc(408*var(--u));width:calc(329*var(--u));text-align:center;font-weight:700;font-size:calc(20*var(--u));line-height:calc(24*var(--u))}
 </style></head>
 <body>
 <div id="app">
@@ -405,6 +453,39 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
     <input type="file" id="kFile" accept="image/*" hidden>
     <div id="kEmoji"><div class="et">Emojis</div><div id="kGrid"></div></div>
   </section>
+  <!-- Crear Cuenta -->
+  <section id="login" class="screen bg-main">
+    <div class="t">Inicie sesión aquí</div>
+    <div id="lgBtn"><img src="img/discord.png" alt=""><div>Iniciar sesión con<br>Discord</div></div>
+    <div id="lgSt"></div>
+    <div id="lgGuest">Continuar sin cuenta</div>
+  </section>
+
+  <!-- Cuenta -->
+  <section id="account" class="screen bg-main">
+    <img class="logo" src="img/logo.png" alt="">
+    <div class="nav" id="aBus" style="left:calc(39*var(--u));width:calc(113*var(--u))">Buscador</div>
+    <div class="nav" id="aEmb" style="left:calc(172*var(--u));width:calc(95*var(--u))">Embeds</div>
+    <div class="nav" id="aCta" style="left:calc(287*var(--u));width:calc(86*var(--u))">Cuenta</div>
+    <div class="ind"></div>
+    <div id="acBody">
+      <img id="acAv" src="img/logo.png" alt="">
+      <div id="acNick" class="lx" style="letter-spacing:0"></div><div id="acAt" class="lx" style="letter-spacing:0"></div><div id="acJoin"></div>
+      <div id="acFol">Seguir</div>
+      <div class="acs" id="acS1"></div><div class="acs" id="acS2"></div><div class="acs" id="acS3"></div>
+      <div id="acList"><div id="acGrid"></div><div id="acEmpty">Aún no hay embeds</div></div>
+    </div>
+    <div class="rb" id="acEvents"><img src="img/events.png" alt=""></div>
+    <div class="rb" id="acCreate"></div>
+    <div class="rb" id="acBell"><img src="img/bell.png" alt=""></div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section id="events" class="screen bg-main">
+    <div class="back blue press" id="evBack"></div>
+    <div class="t">Aún no hay eventos disponibles...</div>
+  </section>
+
   <div id="toast"></div>
 </div>
 
@@ -486,6 +567,8 @@ function show(id, push = true) {
   if (typeof fOnShow === "function") fOnShow(id);
 }
 function goBack() {
+  if (current === "login") { stopPoll(); if (stack.length) { show(stack.pop(), false); return true; } return false; }
+  if (current === "account" || current === "events") { show(stack.pop() || "menu", false); return true; }
   if (current === "menu" && F.x) { fCollapse(); return true; }
   if (current === "player" && $("player").classList.contains("op")) { $("player").classList.remove("op"); return true; }
   if (current === "comments") { if ($("comments").classList.contains("emo")) { $("comments").classList.remove("emo"); return true; } show(stack.pop() || "detail", false); return true; }
@@ -707,9 +790,10 @@ function cState() {
 }
 $("cTitle").oninput = $("cUrl").oninput = cState;
 function openCreate() {
+  if (!Bot.session()) { toast("Inicia sesión para subir embeds"); show("login"); return; }
   $("cTitle").value = ""; $("cUrl").value = ""; $("cPv").removeAttribute("src"); $("cPv").dataset.u = "";
   cState(); show("create");
-  Bot.me().then(m => { if (m && m.id) $("cAv").title = m.username || ""; }).catch(() => {});
+  $("cAv").src = (Bot.user() && Bot.user().avatar) || "img/logo.png";
 }
 $("cDel").onclick = () => { $("cTitle").value = ""; $("cUrl").value = ""; cState(); };
 $("cPub").onclick = async () => {
@@ -862,6 +946,7 @@ function fSlide(it) {
   d.querySelector(".f-h").onclick = () => fHeart(d);
   d.querySelector(".f-d").onclick = () => fDislike(d);
   d.querySelector(".f-c").onclick = () => fComments(d);
+  d.querySelector(".fav").onclick = () => fProfile(d);
   return d;
 }
 function fTap(d) {
@@ -949,11 +1034,90 @@ function fOnShow(id) {
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => [...fS.children].forEach(fTitle));
 
+/* ================= Cuentas: iniciar sesión con Discord, perfil, eventos ================= */
+["evBack"].forEach(id => { $(id).innerHTML = backSvg; $(id).onclick = goBack; });
+const myId = () => (Bot.user() || {}).id || null;
+let lg = { poll: null, tick: null };
+function stopPoll() { if (lg.poll) { clearInterval(lg.poll); lg.poll = null; } lg.tick = null; $("login").classList.remove("wait"); }
+async function startLogin() {
+  stopPoll(); $("login").classList.add("wait"); $("lgSt").textContent = "Abriendo Discord...";
+  try {
+    const r = await Bot.authStart(); const t0 = Date.now();
+    openExternal(r.url);
+    $("lgSt").textContent = "Esperando a Discord...\nToca aquí si quieres reintentar";
+    lg.tick = async () => {
+      if (Date.now() - t0 > 5 * 60e3) { stopPoll(); $("lgSt").textContent = "Se agotó el tiempo.\nToca aquí para reintentar"; return; }
+      try {
+        const p = await Bot.authPoll(r.state);
+        if (p.token) { stopPoll(); Bot.setSession(p.token, p.user); Bot.store.set("guest", null); toast("Sesión iniciada como " + (p.user.global_name || p.user.username)); afterLogin(); }
+      } catch (e) { if (e.status === 404) { stopPoll(); $("lgSt").textContent = "El enlace caducó.\nToca aquí para reintentar"; } }
+    };
+    lg.poll = setInterval(() => lg.tick && lg.tick(), 2000);
+  } catch (e) { stopPoll(); $("lgSt").textContent = errMsg(e); }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && lg.tick) lg.tick(); });
+$("lgBtn").onclick = $("lgSt").onclick = startLogin;
+$("lgGuest").onclick = () => { stopPoll(); Bot.store.set("guest", "1"); stack.length = 0; show("menu", false); };
+function afterLogin() { stack.length = 0; show("menu", false); fReset(); }
+addEventListener("needlogin", () => { if (current !== "login") { toast("Inicia sesión para hacer esto"); show("login"); } });
+
+/* ---- Cuenta ---- */
+let acUid = null;
+function acCard(it) {
+  const d = document.createElement("div"); d.className = "ac";
+  d.innerHTML = '<div class="im"><img alt=""></div><div class="t lx" style="letter-spacing:0"></div><div class="b"></div>';
+  d.querySelector("img").src = withKey(it.thumb);
+  d.querySelector(".t").textContent = it.title || "SIN NOMBRE"; d.querySelector(".b").textContent = "by " + (it.username || "User");
+  d.onclick = () => openDetail(it);
+  return d;
+}
+function acFollowBtn(p) {
+  const b = $("acFol");
+  if (p.is_me) { b.textContent = "Cerrar sesión"; b.classList.remove("on"); }
+  else { b.textContent = p.is_following ? "Siguiendo" : "Seguir"; b.classList.toggle("on", !!p.is_following); }
+}
+function acFill(p) {
+  $("acAv").src = p.avatar || "img/logo.png"; $("acNick").textContent = p.nickname || "Usuario"; $("acAt").textContent = "@" + (p.username || "usuario");
+  $("acJoin").textContent = p.joined_at ? "Unido el " + dmy(p.joined_at, true) : ""; $("acJoin").style.display = p.joined_at ? "" : "none";
+  $("acS1").innerHTML = "Amigues:<br>" + cnt(p.friends); $("acS2").innerHTML = "Seguidores:<br>" + cnt(p.followers); $("acS3").innerHTML = "Likes:<br>" + cnt(p.likes);
+  acFollowBtn(p); acP = p;
+  const g = $("acGrid"); g.innerHTML = ""; (p.embeds || []).forEach(it => g.appendChild(acCard(it)));
+  $("acEmpty").style.display = (p.embeds || []).length ? "none" : "block";
+}
+let acP = null;
+async function openAccount(uid) {
+  uid = uid || myId(); if (!uid) { show("login"); return; }
+  acUid = uid; const mine = uid === myId(), u = Bot.user() || {};
+  acFill(mine ? { id: uid, avatar: u.avatar, nickname: u.global_name || u.username, username: u.username, is_me: true, friends: 0, followers: 0, likes: 0, embeds: [] } : { id: uid, nickname: "...", username: "", friends: 0, followers: 0, likes: 0, embeds: [] });
+  $("acEmpty").style.display = "none";
+  const b = $("acBody"); b.style.animation = "none"; void b.offsetWidth; b.style.animation = "";
+  if (current !== "account") show("account");
+  try { const p = await Bot.profile(uid); if (acUid === uid) acFill(p); } catch (e) { toast(errMsg(e)); }
+}
+$("acFol").onclick = async () => {
+  if (!acP) return;
+  if (acP.is_me) { await Bot.logout(); stack.length = 0; show("login", false); fReset(); return; }
+  if (!Bot.session()) { show("login"); return; }
+  const on = !acP.is_following; acP.is_following = on; acFollowBtn(acP);
+  try { const r = await Bot.follow(acP.id, on); acP.is_following = r.is_following; acP.followers = r.followers; $("acS2").innerHTML = "Seguidores:<br>" + cnt(r.followers); }
+  catch (e) { acP.is_following = !on; toast(errMsg(e)); }
+  acFollowBtn(acP);
+};
+$("aBus").onclick = () => { show("list"); if (!items.length && !loading) loadList(true); };
+$("aEmb").onclick = () => { stack.length = 0; show("menu", false); };
+$("aCta").onclick = () => openAccount(myId());
+$("acCreate").onclick = openCreate;
+$("acBell").onclick = $("fBell").onclick = () => toast("Aún no hay notificaciones");
+$("acEvents").onclick = () => show("events");
+$("nCta").onclick = () => Bot.session() ? openAccount(myId()) : show("login");
+function fProfile(sl) { if (sl && sl._it && sl._it.user_id) { if (F.x) fCollapse(); openAccount(sl._it.user_id); } }
+$("xAv").onclick = () => fProfile(F.sl);
+
 (async function boot() {
   // calienta el bot (Render) mientras se ve la pantalla de carga
   fetch(withKey("/api/embeds?limit=1")).catch(() => {});
   await sleep(1400);
-  show("menu", false);
+  if (Bot.session() || Bot.store.get("guest")) show("menu", false); else show("login", false);
   fReset();
 })();
 </script>

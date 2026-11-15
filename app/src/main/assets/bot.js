@@ -5,13 +5,17 @@ window.Bot = (function () {
   const C = window.APP_CONFIG || {};
   const API = C.API || "", KEY = C.API_KEY || "";
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  // sesión de Discord (se guarda en el teléfono)
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
-  };
-  const sess = () => store.get("session");
-  const setSession = (token, user) => { store.set("session", token); store.set("user", user ? JSON.stringify(user) : null); };
+
+  // ---- sesión de Discord (cuentas) ----
+  let session = "";
+  try { session = localStorage.getItem("bot_session") || ""; } catch (e) {}
+  function setSession(t, user) {
+    session = t || "";
+    try {
+      if (t) localStorage.setItem("bot_session", t); else { localStorage.removeItem("bot_session"); localStorage.removeItem("bot_user"); }
+      if (user) localStorage.setItem("bot_user", JSON.stringify(user));
+    } catch (e) {}
+  }
 
   async function call(method, path, body, opts) {
     opts = opts || {};
@@ -20,14 +24,14 @@ window.Bot = (function () {
     for (let i = 0; i < tries; i++) {
       try {
         const init = { method, headers: { "x-api-key": KEY } };
-        if (sess()) init.headers["x-session"] = sess();
+        if (session) init.headers["x-session"] = session;
         if (opts.raw) { init.body = opts.raw; init.headers["content-type"] = opts.type; }
         else if (body !== undefined) { init.body = JSON.stringify(body); init.headers["content-type"] = "application/json"; }
         const r = await fetch(API + path, init);
         const data = await r.json().catch(() => ({}));
         if (r.ok) return data;
         const err = new Error(data.error || ("HTTP " + r.status)); err.status = r.status;
-        if (r.status === 401 && /sesi[oó]n/i.test(data.error || "")) window.dispatchEvent(new Event("needlogin"));
+        if (r.status === 401 && /^Inicia sesi/.test(data.error || "")) { err.needLogin = true; try { window.dispatchEvent(new Event("needlogin")); } catch (e) {} }
         if (r.status >= 400 && r.status < 500) throw err;  // error del usuario: no se reintenta
         last = err;
       } catch (e) { if (e.status) throw e; last = e; }
@@ -57,19 +61,33 @@ window.Bot = (function () {
     }).join("");
   }
 
+  const auth = {
+    get token() { return session; },
+    get user() { try { return session ? JSON.parse(localStorage.getItem("bot_user") || "null") : null; } catch (e) { return null; } },
+    /** Pide la URL de Discord. Ábrela en el navegador y llama a poll(state) cada 2 s. */
+    start: () => post("/api/auth/start", {}, { tries: 2 }),
+    /** { pending:true } mientras esperas; al terminar guarda la sesión y devuelve { token, user }. */
+    poll: async state => { const r = await get("/api/auth/poll?state=" + encodeURIComponent(state), { tries: 1 }); if (r.token) setSession(r.token, r.user); return r; },
+    /** Revisa que la sesión guardada siga viva. Devuelve el usuario o null. */
+    check: async () => {
+      if (!session) return null;
+      try { const u = await get("/api/auth/me", { tries: 2 }); if (u && u.id) { setSession(session, u); return u; } setSession(""); return null; }
+      catch (e) { return auth.user; } // sin conexión: se conserva la sesión
+    },
+    logout: async () => { try { await post("/api/auth/logout", {}, { tries: 1 }); } catch (e) {} setSession(""); },
+  };
+
   return {
+    auth,
     me: () => get("/api/me"),
-    store, session: sess, setSession,
-    user: () => { try { return JSON.parse(store.get("user") || "null"); } catch (e) { return null; } },
-    authStart: () => post("/api/auth/start", {}, { tries: 1 }),
-    authPoll: state => get("/api/auth/poll?state=" + encodeURIComponent(state), { tries: 1 }),
-    logout: async () => { try { await post("/api/auth/logout", {}, { tries: 1 }); } catch (e) {} setSession(null, null); },
-    profile: id => get("/api/users/" + id + "/profile"),
     emojis,
     renderText,
     /** Sube un embed: ejecuta lo mismo que /agregar del bot. publish=false => solo se guarda. */
     addEmbed: ({ title, url: link, publish = true }) => post("/api/embeds", { title, url: link, publish }, { tries: 1 }),
     embedSocial: id => get("/api/embeds/" + id + "/social"),
+    dislike: (id, on = true) => post("/api/embeds/" + id + "/dislike", { on }),
+    myDislikes: () => get("/api/me/dislikes"),
+    userProfile: id => get("/api/users/" + id + "/profile"),
     heart: (id, on) => post("/api/embeds/" + id + "/heart", typeof on === "boolean" ? { on } : {}),
     comments: (id, before) => get("/api/embeds/" + id + "/comments" + (before ? "?before=" + before : "")),
     addComment: (id, { text, imageId }) => post("/api/embeds/" + id + "/comments", { text, image_id: imageId || null }, { tries: 1 }),

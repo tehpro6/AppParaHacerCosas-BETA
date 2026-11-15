@@ -250,6 +250,7 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 .fs{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
 .fm{position:absolute;inset:0;background:#000;cursor:pointer}
 .fm img.ft,.fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.fm img.ft{opacity:0;transition:opacity .3s}.fm img.ft.ok{opacity:1}
 .fm video{opacity:0;transition:opacity .35s}.fm video.on{opacity:1}
 .fp{position:absolute;left:50%;top:50%;width:calc(138*var(--u));height:calc(138*var(--u));margin:calc(-69*var(--u)) 0 0 calc(-69*var(--u));border-radius:50%;background:rgba(217,217,217,.5);opacity:0;transform:scale(.8);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .fp i{position:absolute;top:calc(34*var(--u));width:calc(22*var(--u));height:calc(71*var(--u));border-radius:calc(25*var(--u));background:#d9d9d9}
@@ -293,54 +294,25 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 #xNick{left:calc(129*var(--u));top:calc(397*var(--u));width:calc(250*var(--u));font-weight:700;font-size:calc(20*var(--u));line-height:calc(25*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #xAt{left:calc(129*var(--u));top:calc(428*var(--u));font-weight:400;font-size:calc(14*var(--u));line-height:calc(18*var(--u))}
 #xJoin{left:calc(129*var(--u));top:calc(452*var(--u));font-weight:600;font-size:calc(13*var(--u));line-height:calc(16*var(--u))}
-
-/* ================= Crear Cuenta / Cuenta / Eventos ================= */
-#login .t{position:absolute;left:calc(35*var(--u));top:calc(60*var(--u));width:calc(343*var(--u));text-align:center;font-weight:800;font-size:calc(40*var(--u));line-height:calc(48*var(--u))}
-#lgBtn{position:absolute;left:calc(74*var(--u));top:calc(424*var(--u));width:calc(300*var(--u));height:calc(69*var(--u));cursor:pointer;transition:transform .15s,opacity .15s}
-#lgBtn:active{transform:scale(.96);opacity:.85}
-#lgBtn img{position:absolute;left:0;top:0;width:calc(69*var(--u));height:calc(69*var(--u));border-radius:calc(11*var(--u))}
-#lgBtn div{position:absolute;left:calc(79*var(--u));top:calc(5*var(--u));width:calc(205*var(--u));font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
-#login.wait #lgBtn img{animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-#lgSt{position:absolute;left:calc(40*var(--u));top:calc(520*var(--u));width:calc(332*var(--u));text-align:center;font-weight:400;font-size:calc(16*var(--u));line-height:calc(22*var(--u));white-space:pre-line;opacity:.85;cursor:pointer;min-height:calc(22*var(--u))}
-#lgGuest{position:absolute;left:calc(84*var(--u));top:calc(790*var(--u));width:calc(245*var(--u));text-align:center;font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u));cursor:pointer;transition:opacity .15s}
-#lgGuest:active{opacity:.6}
-
-#account .logo{position:absolute;left:calc(17*var(--u));top:calc(14*var(--u));width:calc(62*var(--u));height:calc(62*var(--u));border-radius:calc(17*var(--u))}
-#account .nav{position:absolute;top:calc(80*var(--u));height:calc(29*var(--u));font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u));text-align:center;cursor:pointer;z-index:4;transition:opacity .25s}
-#account .nav:active{opacity:.6}
-#account .ind{position:absolute;left:calc(291*var(--u));top:calc(108*var(--u));width:calc(78*var(--u));height:calc(3*var(--u));border-radius:calc(9*var(--u));background:#d9d9d9}
-#acBody{position:absolute;inset:0;animation:in .3s ease-out}
-#acAv{position:absolute;left:calc(24*var(--u));top:calc(143*var(--u));width:calc(105*var(--u));height:calc(105*var(--u));border-radius:50%;object-fit:cover;background:#202c5c}
-#acNick{position:absolute;left:calc(148*var(--u));top:calc(143*var(--u));width:calc(225*var(--u));font-weight:700;font-size:calc(20*var(--u));line-height:calc(29*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#acAt{position:absolute;left:calc(148*var(--u));top:calc(179*var(--u));font-weight:400;font-size:calc(14*var(--u));line-height:calc(21*var(--u))}
-#acJoin{position:absolute;left:calc(148*var(--u));top:calc(207*var(--u));font-weight:600;font-size:calc(13*var(--u));line-height:calc(19*var(--u))}
-#acFol{position:absolute;left:calc(260*var(--u));top:calc(248*var(--u));width:calc(123*var(--u));height:calc(38*var(--u));border-radius:calc(11*var(--u));background:#d9d9d9;color:#000;text-align:center;font-weight:700;font-size:calc(16*var(--u));line-height:calc(38*var(--u));cursor:pointer;transition:transform .15s,background .25s}
-#acFol:active{transform:scale(.95)}#acFol.on{background:#8297ff;color:#fff}
-.acs{position:absolute;top:calc(293*var(--u));width:calc(100*var(--u));text-align:center;font-weight:700;font-size:calc(16*var(--u));line-height:calc(19*var(--u))}
-#acS1{left:calc(-16.5*var(--u))}#acS2{left:calc(153*var(--u))}#acS3{left:calc(271*var(--u))}
-#acS1{left:calc(20.5*var(--u))}#acS2{left:calc(153*var(--u))}#acS3{left:calc(271*var(--u))}
-#acList{position:absolute;left:0;right:0;top:calc(354*var(--u));bottom:calc(137*var(--u));overflow-y:auto;scrollbar-width:none;padding-left:calc(27*var(--u))}
-#acList::-webkit-scrollbar{display:none}
-#acGrid{display:grid;grid-template-columns:calc(176*var(--u)) calc(176*var(--u));column-gap:calc(4*var(--u));row-gap:calc(15*var(--u))}
-.ac{position:relative;width:calc(176*var(--u));height:calc(158*var(--u));cursor:pointer;transition:transform .15s;animation:fup .3s ease-out both}
-.ac:active{transform:scale(.97)}
-.ac .im{position:absolute;left:0;top:0;width:100%;height:calc(126*var(--u));border-radius:calc(22*var(--u));overflow:hidden;background:#d9d9d9}
-.ac .im img{width:100%;height:100%;object-fit:cover;display:block}
-.ac .t,.ac .b{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 calc(10*var(--u))}
-.ac .t{top:calc(130*var(--u));font-weight:700;font-size:calc(16*var(--u));line-height:calc(17*var(--u))}
-.ac .b{top:calc(144*var(--u));font-weight:400;font-size:calc(13*var(--u));line-height:calc(14*var(--u))}
-#acEmpty{text-align:center;font-weight:700;font-size:calc(16*var(--u));opacity:.7;padding-top:calc(60*var(--u));display:none}
-#acEvents{left:calc(89*var(--u))}#acCreate{left:calc(179*var(--u))}#acBell{left:calc(269*var(--u))}
-#account .rb{position:absolute;bottom:calc(46*var(--u));width:calc(61*var(--u));height:calc(60*var(--u));border-radius:50%;background:#d9d9d9;cursor:pointer;z-index:4;transition:transform .15s}
-#account .rb:active{transform:scale(.92)}
-#acCreate::before,#acCreate::after{content:"";position:absolute;background:#000;border-radius:calc(11*var(--u));left:50%;top:50%}
-#acCreate::before{width:calc(9*var(--u));height:calc(40*var(--u));margin:calc(-20*var(--u)) 0 0 calc(-4.5*var(--u))}
-#acCreate::after{width:calc(40*var(--u));height:calc(9*var(--u));margin:calc(-4.5*var(--u)) 0 0 calc(-20*var(--u))}
-#acBell img{position:absolute;left:calc(9*var(--u));top:calc(5*var(--u));width:calc(43*var(--u));height:calc(50*var(--u))}
-#acEvents img{position:absolute;left:calc(11*var(--u));top:calc(10*var(--u));width:calc(37*var(--u));height:calc(41*var(--u))}
-#events .back{left:calc(6*var(--u));top:calc(6*var(--u))}
-#events .t{position:absolute;left:calc(41*var(--u));top:calc(408*var(--u));width:calc(329*var(--u));text-align:center;font-weight:700;font-size:calc(20*var(--u));line-height:calc(24*var(--u))}
+/* ================= Cuentas: Login y Cuenta ================= */
+#login .lgo,#account .lgo{position:absolute;left:calc(131*var(--u));top:calc(70*var(--u));width:calc(150*var(--u));height:calc(150*var(--u));object-fit:contain;animation:fup .5s both}
+#lgT{position:absolute;left:0;right:0;top:calc(245*var(--u));text-align:center;font-weight:400;font-size:calc(32*var(--u));animation:fup .5s .08s both}
+#lgS{position:absolute;left:calc(40*var(--u));right:calc(40*var(--u));top:calc(295*var(--u));text-align:center;font-weight:300;font-size:calc(17*var(--u));line-height:calc(23*var(--u));opacity:.85;animation:fup .5s .14s both}
+.lbtn{position:absolute;left:calc(46*var(--u));width:calc(320*var(--u));height:calc(60*var(--u));border-radius:calc(30*var(--u));background:#d9d9d9;color:#000;display:flex;align-items:center;justify-content:center;gap:calc(12*var(--u));font-weight:700;font-size:calc(19*var(--u));cursor:pointer;transition:transform .15s,opacity .25s;animation:fup .5s .2s both}
+.lbtn img{width:calc(30*var(--u));height:calc(30*var(--u));object-fit:contain}
+.lbtn:active{transform:scale(.96)}.lbtn.busy{opacity:.55;pointer-events:none}
+#lgDiscord{top:calc(380*var(--u))}
+#lgWait{position:absolute;left:calc(30*var(--u));right:calc(30*var(--u));top:calc(455*var(--u));text-align:center;font-size:calc(16*var(--u));line-height:calc(21*var(--u));white-space:pre-line;min-height:calc(42*var(--u))}
+#lgSpin{position:absolute;left:calc(186*var(--u));top:calc(500*var(--u));width:calc(40*var(--u));height:calc(40*var(--u));animation:spin 1s linear infinite;display:none}
+.llink{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:calc(18*var(--u));color:var(--link);cursor:pointer;padding:calc(8*var(--u));transition:opacity .2s}
+.llink:active{opacity:.6}
+#lgSkip{top:calc(560*var(--u))}
+#acBack{top:calc(30*var(--u));left:calc(10*var(--u));right:auto;text-align:left}
+#acAv{position:absolute;left:calc(131*var(--u));top:calc(95*var(--u));width:calc(150*var(--u));height:calc(150*var(--u));border-radius:50%;object-fit:cover;background:#202c5c;animation:pop .45s both}
+#acNick{position:absolute;left:calc(20*var(--u));right:calc(20*var(--u));top:calc(265*var(--u));text-align:center;font-weight:700;font-size:calc(28*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;animation:fup .5s .08s both}
+#acAt{position:absolute;left:0;right:0;top:calc(305*var(--u));text-align:center;font-size:calc(18*var(--u));letter-spacing:0;opacity:.85;animation:fup .5s .12s both}
+#acJoin{position:absolute;left:0;right:0;top:calc(335*var(--u));text-align:center;font-weight:600;font-size:calc(15*var(--u));animation:fup .5s .16s both}
+#acOut{top:calc(430*var(--u))}
 </style></head>
 <body>
 <div id="app">
@@ -364,6 +336,25 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
       <img class="xi" id="xC" src="img/comment.png" alt=""><div class="xn" id="nC">0</div>
       <img id="xAv" src="img/logo.png" alt=""><div id="xNick" class="lx" style="letter-spacing:0"></div><div id="xAt" class="lx" style="letter-spacing:0"></div><div id="xJoin"></div>
     </div>
+  </section>
+
+  <!-- Inicio de sesión con Discord (sale primero si eres nuevo; se puede continuar sin cuenta) -->
+  <section id="login" class="screen bg-main">
+    <img class="lgo" src="img/logo.png" alt="">
+    <div id="lgT" class="lx">Inicia sesión</div>
+    <div id="lgS" class="lx">Con tu cuenta de Discord puedes dar corazones, comentar, seguir y subir embeds.</div>
+    <div class="lbtn" id="lgDiscord"><img src="img/discord.png" alt=""><span>Iniciar sesión con Discord</span></div>
+    <div id="lgWait" class="lx"></div>
+    <img id="lgSpin" src="img/spinner.png" alt="">
+    <div class="llink lx" id="lgSkip">Continuar sin cuenta</div>
+  </section>
+
+  <!-- Cuenta -->
+  <section id="account" class="screen bg-main">
+    <div class="llink lx" id="acBack">‹ Volver</div>
+    <img id="acAv" src="img/logo.png" alt="">
+    <div id="acNick" class="lx"></div><div id="acAt" class="lx"></div><div id="acJoin"></div>
+    <div class="lbtn" id="acOut"><span>Cerrar sesión</span></div>
   </section>
 
   <!-- Lista de Embeds / carga / CargaFallida -->
@@ -453,39 +444,6 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
     <input type="file" id="kFile" accept="image/*" hidden>
     <div id="kEmoji"><div class="et">Emojis</div><div id="kGrid"></div></div>
   </section>
-  <!-- Crear Cuenta -->
-  <section id="login" class="screen bg-main">
-    <div class="t">Inicie sesión aquí</div>
-    <div id="lgBtn"><img src="img/discord.png" alt=""><div>Iniciar sesión con<br>Discord</div></div>
-    <div id="lgSt"></div>
-    <div id="lgGuest">Continuar sin cuenta</div>
-  </section>
-
-  <!-- Cuenta -->
-  <section id="account" class="screen bg-main">
-    <img class="logo" src="img/logo.png" alt="">
-    <div class="nav" id="aBus" style="left:calc(39*var(--u));width:calc(113*var(--u))">Buscador</div>
-    <div class="nav" id="aEmb" style="left:calc(172*var(--u));width:calc(95*var(--u))">Embeds</div>
-    <div class="nav" id="aCta" style="left:calc(287*var(--u));width:calc(86*var(--u))">Cuenta</div>
-    <div class="ind"></div>
-    <div id="acBody">
-      <img id="acAv" src="img/logo.png" alt="">
-      <div id="acNick" class="lx" style="letter-spacing:0"></div><div id="acAt" class="lx" style="letter-spacing:0"></div><div id="acJoin"></div>
-      <div id="acFol">Seguir</div>
-      <div class="acs" id="acS1"></div><div class="acs" id="acS2"></div><div class="acs" id="acS3"></div>
-      <div id="acList"><div id="acGrid"></div><div id="acEmpty">Aún no hay embeds</div></div>
-    </div>
-    <div class="rb" id="acEvents"><img src="img/events.png" alt=""></div>
-    <div class="rb" id="acCreate"></div>
-    <div class="rb" id="acBell"><img src="img/bell.png" alt=""></div>
-  </section>
-
-  <!-- EVENTOS -->
-  <section id="events" class="screen bg-main">
-    <div class="back blue press" id="evBack"></div>
-    <div class="t">Aún no hay eventos disponibles...</div>
-  </section>
-
   <div id="toast"></div>
 </div>
 
@@ -567,9 +525,8 @@ function show(id, push = true) {
   if (typeof fOnShow === "function") fOnShow(id);
 }
 function goBack() {
-  if (current === "login") { stopPoll(); if (stack.length) { show(stack.pop(), false); return true; } return false; }
-  if (current === "account" || current === "events") { show(stack.pop() || "menu", false); return true; }
   if (current === "menu" && F.x) { fCollapse(); return true; }
+  if (current === "login" || current === "account") { loginStop(); if (!appStarted) enterApp(); else show(stack.pop() || "menu", false); return true; }
   if (current === "player" && $("player").classList.contains("op")) { $("player").classList.remove("op"); return true; }
   if (current === "comments") { if ($("comments").classList.contains("emo")) { $("comments").classList.remove("emo"); return true; } show(stack.pop() || "detail", false); return true; }
   if (current === "create") { show(stack.pop() || "list", false); return true; }
@@ -592,15 +549,20 @@ function setState(kind) {
   $("stRetry").style.display = kind === "fail" ? "block" : "none";
   $("stEmpty").style.display = kind === "empty" ? "block" : "none";
 }
+/* Carga una imagen sin mostrar el icono de "imagen rota": queda el bloque liso hasta que llega (reintenta 2 veces). */
+function softImg(img, src) {
+  let n = 0;
+  img.onload = () => img.classList.add("ok");
+  img.onerror = () => { if (n++ < 2) setTimeout(() => { img.src = src + (src.includes("?") ? "&" : "?") + "r=" + n; }, 2500 * n); };
+  img.src = src;
+}
 function makeCard(it) {
   const d = document.createElement("div"); d.className = "card";
   const sh = shorten(it.title || "SIN NOMBRE", "card-m", 150 * U);
   d.innerHTML = '<div class="im"><img alt=""></div><div class="t"></div><div class="b"></div>';
   d.querySelector(".t").textContent = sh.text;
   d.querySelector(".b").textContent = "by " + (it.username || "User");
-  const img = d.querySelector("img");
-  img.onload = () => img.classList.add("ok");
-  img.src = withKey(it.thumb);
+  softImg(d.querySelector("img"), withKey(it.thumb));
   d.onclick = () => openDetail(it);
   d._it = it;
   return d;
@@ -790,10 +752,9 @@ function cState() {
 }
 $("cTitle").oninput = $("cUrl").oninput = cState;
 function openCreate() {
-  if (!Bot.session()) { toast("Inicia sesión para subir embeds"); show("login"); return; }
   $("cTitle").value = ""; $("cUrl").value = ""; $("cPv").removeAttribute("src"); $("cPv").dataset.u = "";
   cState(); show("create");
-  $("cAv").src = (Bot.user() && Bot.user().avatar) || "img/logo.png";
+  Bot.me().then(m => { if (m && m.id) $("cAv").title = m.username || ""; }).catch(() => {});
 }
 $("cDel").onclick = () => { $("cTitle").value = ""; $("cUrl").value = ""; cState(); };
 $("cPub").onclick = async () => {
@@ -906,10 +867,10 @@ const cnt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).to
 function fMsg(t) { const s = $("fState"); s.textContent = t || ""; s.style.display = t ? "block" : "none"; }
 
 async function fMore() {
-  if (F.busy) return 0; F.busy = true; let added = 0; F.err = false;
+  if (F.busy) { F.again = true; return 0; } F.busy = true; let added = 0; F.err = false;
   try {
     if (!F.pages) { const r0 = await api("/api/embeds?limit=1"); F.pages = Math.max(1, Math.ceil((r0.total || 0) / 12)); if (!r0.total) { F.busy = false; return 0; } }
-    for (let t = 0; t < 4 && !added; t++) {
+    for (let t = 0; t < 8 && !added; t++) {   // infinito: al acabar todas las páginas se vuelve a empezar con otro orden
       let left = []; for (let p = 1; p <= F.pages; p++) if (!F.used.has(p)) left.push(p);
       if (!left.length) { F.used.clear(); F.seen.clear(); for (let p = 1; p <= F.pages; p++) left.push(p); }
       const r = await api("/api/embeds?limit=12&page=" + left[Math.floor(Math.random() * left.length)]);
@@ -917,7 +878,9 @@ async function fMore() {
       shuffle(r.items.filter(it => !F.seen.has(it.id) && !F.dis.has(it.id))).forEach(it => { F.seen.add(it.id); fS.appendChild(fSlide(it)); added++; });
     }
   } catch (e) { F.err = true; }
-  F.busy = false; return added;
+  F.busy = false;
+  if (F.again && !F.err) { F.again = false; fMore(); }
+  return added;
 }
 async function fReset() {
   fStop(); F.tok++; F.idx = -1; F.sl = null; fS.innerHTML = ""; F.used.clear(); F.seen.clear(); fS.scrollTop = 0;
@@ -938,7 +901,7 @@ function fSlide(it) {
   const d = document.createElement("div"); d.className = "fs"; d._it = it;
   d.innerHTML = '<div class="fm"><img class="ft" alt=""></div><div class="fp"><i></i><i></i></div><img class="fav" src="img/logo.png" alt=""><div class="fti lx"></div><div class="fby"></div>' +
     '<img class="fi f-h" src="img/heart.png" alt=""><div class="fc c-h"></div><img class="fi f-d" src="img/icon6.png" alt=""><img class="fi f-c" src="img/comment.png" alt=""><div class="fc c-c"></div>';
-  d.querySelector(".ft").src = withKey(it.thumb);
+  softImg(d.querySelector(".ft"), withKey(it.thumb));
   d.querySelector(".fby").textContent = "by " + (it.username || "User");
   d.querySelector(".c-h").textContent = cnt(it.hearts); d.querySelector(".c-c").textContent = cnt(it.comments);
   fTitle(d);
@@ -946,7 +909,6 @@ function fSlide(it) {
   d.querySelector(".f-h").onclick = () => fHeart(d);
   d.querySelector(".f-d").onclick = () => fDislike(d);
   d.querySelector(".f-c").onclick = () => fComments(d);
-  d.querySelector(".fav").onclick = () => fProfile(d);
   return d;
 }
 function fTap(d) {
@@ -976,7 +938,7 @@ fS.addEventListener("scroll", () => { clearTimeout(F.st); F.st = setTimeout(() =
 function fActivate(i) {
   const sl = fS.children[i]; if (!sl || !sl._it) return;
   fStop(); F.idx = i; F.sl = sl; cur = sl._it; F.mutedByForce = false;
-  if (i >= fS.children.length - 3) fMore();
+  if (i >= fS.children.length - 4) fMore();
   const my = ++F.tok, it = sl._it;
   api("/api/embeds/" + it.id, 2).then(d => { if (my !== F.tok) return; sl._d = d; if (d.avatar) sl.querySelector(".fav").src = d.avatar; fPlay(sl, d.media); }).catch(() => {});
   fSocial(sl);
@@ -994,11 +956,13 @@ async function fHeart(sl) {
   [sl.querySelector(".f-h"), $("xH")].forEach(e => { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); });
   try { const r = await Bot.heart(it.id, on); fCounts(sl, { ...sl._s, hearted: r.hearted, hearts: r.hearts }); } catch (e) { fCounts(sl, s); toast(errMsg(e)); }
 }
-function fDislike(sl) {
-  F.dis.add(sl._it.id);
+async function fDislike(sl) {
+  const it = sl._it; F.dis.add(it.id);
+  [sl.querySelector(".f-d"), $("xD")].forEach(e => { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); });
+  if (Bot.auth.token) Bot.dislike(it.id, true).catch(e => { if (!e.needLogin) toast(errMsg(e)); });  // corazón roto = dislike (se guarda en tu cuenta)
   if (F.x) fCollapse();
-  const nx = sl.nextElementSibling;
-  if (nx) fS.scrollBy({ top: fS.clientHeight, behavior: "smooth" }); else toast("No hay más embeds por ahora");
+  if (!sl.nextElementSibling) await fMore();
+  if (sl.nextElementSibling) fS.scrollBy({ top: fS.clientHeight, behavior: "smooth" }); else toast("Cargando más embeds...");
 }
 function fComments(sl) { cur = sl._it; if (F.x) fCollapse(); openComments(); }
 
@@ -1025,7 +989,7 @@ $("xC").onclick = () => F.sl && fComments(F.sl);
 /* ---- navegación del menú ---- */
 $("nEmb").onclick = () => fReset();
 $("nBus").onclick = () => { show("list"); if (!items.length && !loading) loadList(true); };
-$("nCta").onclick = () => toast("Cuenta: próximamente");
+$("nCta").onclick = () => Bot.auth.token ? openAccount() : goLogin();
 $("fBell").onclick = () => toast("Aún no hay notificaciones");
 $("fCreate").onclick = openCreate;
 function fOnShow(id) {
@@ -1034,91 +998,69 @@ function fOnShow(id) {
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => [...fS.children].forEach(fTitle));
 
-/* ================= Cuentas: iniciar sesión con Discord, perfil, eventos ================= */
-["evBack"].forEach(id => { $(id).innerHTML = backSvg; $(id).onclick = goBack; });
-const myId = () => (Bot.user() || {}).id || null;
-let lg = { poll: null, tick: null };
-function stopPoll() { if (lg.poll) { clearInterval(lg.poll); lg.poll = null; } lg.tick = null; $("login").classList.remove("wait"); }
-async function startLogin() {
-  stopPoll(); $("login").classList.add("wait"); $("lgSt").textContent = "Abriendo Discord...";
+/* ================= Cuentas (Discord) ================= */
+let appStarted = false, loginRun = 0;
+function enterApp() { appStarted = true; show("menu", false); fReset(); loadMyDislikes(); }
+function loadMyDislikes() { if (Bot.auth.token) Bot.myDislikes().then(r => (r.ids || []).forEach(id => F.dis.add(id))).catch(() => {}); }
+function lgWait(t, spin) { $("lgWait").textContent = t || ""; $("lgSpin").style.display = spin ? "block" : "none"; }
+function loginStop() { loginRun++; $("lgDiscord").classList.remove("busy"); lgWait(""); }
+function goLogin() {
+  if (current === "login") return;
+  loginStop(); show("login");
+}
+window.addEventListener("needlogin", () => { if (current !== "login") goLogin(); });
+function openAccount() {
+  const u = Bot.auth.user || {};
+  $("acNick").textContent = u.global_name || u.username || "Usuario";
+  $("acAt").textContent = u.username ? "@" + u.username : "";
+  $("acJoin").textContent = ""; if (u.avatar) $("acAv").src = u.avatar;
+  show("account");
+  if (u.id) Bot.userProfile(u.id).then(p => {
+    if (current !== "account") return;
+    $("acNick").textContent = p.nickname || u.global_name || u.username || "Usuario";
+    if (p.avatar) $("acAv").src = p.avatar;
+    const j = p.joined_at || u.since; $("acJoin").textContent = j ? "Unido el " + dmy(j, true) : "";
+  }).catch(() => { if (u.since) $("acJoin").textContent = "En la app desde " + dmy(u.since, true); });
+}
+async function doLogin() {
+  const b = $("lgDiscord"); if (b.classList.contains("busy")) return;
+  b.classList.add("busy"); const my = ++loginRun;
+  lgWait("Abriendo Discord...", true);
   try {
-    const r = await Bot.authStart(); const t0 = Date.now();
-    openExternal(r.url);
-    $("lgSt").textContent = "Esperando a Discord...\nToca aquí si quieres reintentar";
-    lg.tick = async () => {
-      if (Date.now() - t0 > 5 * 60e3) { stopPoll(); $("lgSt").textContent = "Se agotó el tiempo.\nToca aquí para reintentar"; return; }
-      try {
-        const p = await Bot.authPoll(r.state);
-        if (p.token) { stopPoll(); Bot.setSession(p.token, p.user); Bot.store.set("guest", null); toast("Sesión iniciada como " + (p.user.global_name || p.user.username)); afterLogin(); }
-      } catch (e) { if (e.status === 404) { stopPoll(); $("lgSt").textContent = "El enlace caducó.\nToca aquí para reintentar"; } }
-    };
-    lg.poll = setInterval(() => lg.tick && lg.tick(), 2000);
-  } catch (e) { stopPoll(); $("lgSt").textContent = errMsg(e); }
+    const st = await Bot.auth.start();
+    if (my !== loginRun) return;
+    openExternal(st.url);
+    lgWait("Autoriza en Discord y vuelve a la app", true);
+    const t0 = Date.now();
+    while (my === loginRun && Date.now() - t0 < 5 * 60e3) {
+      await sleep(2000); if (my !== loginRun) return;
+      const r = await Bot.auth.poll(st.state).catch(e => { if (e.status) throw e; return {}; });
+      if (r.token) { onLogged(r.user); return; }
+    }
+    if (my === loginRun) lgWait("Se acabó el tiempo. Inténtalo otra vez", false);
+  } catch (e) { if (my === loginRun) lgWait(errMsg(e), false); }
+  if (my === loginRun) b.classList.remove("busy");
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && lg.tick) lg.tick(); });
-$("lgBtn").onclick = $("lgSt").onclick = startLogin;
-$("lgGuest").onclick = () => { stopPoll(); Bot.store.set("guest", "1"); stack.length = 0; show("menu", false); };
-function afterLogin() { stack.length = 0; show("menu", false); fReset(); }
-addEventListener("needlogin", () => { if (current !== "login") { toast("Inicia sesión para hacer esto"); show("login"); } });
-
-/* ---- Cuenta ---- */
-let acUid = null;
-function acCard(it) {
-  const d = document.createElement("div"); d.className = "ac";
-  d.innerHTML = '<div class="im"><img alt=""></div><div class="t lx" style="letter-spacing:0"></div><div class="b"></div>';
-  d.querySelector("img").src = withKey(it.thumb);
-  d.querySelector(".t").textContent = it.title || "SIN NOMBRE"; d.querySelector(".b").textContent = "by " + (it.username || "User");
-  d.onclick = () => openDetail(it);
-  return d;
+function onLogged(u) {
+  loginRun++; $("lgDiscord").classList.remove("busy"); lgWait("");
+  toast("Sesión iniciada como " + ((u && (u.global_name || u.username)) || "tu cuenta"));
+  loadMyDislikes();
+  if (!appStarted) enterApp(); else { show(stack.pop() || "menu", false); }
 }
-function acFollowBtn(p) {
-  const b = $("acFol");
-  if (p.is_me) { b.textContent = "Cerrar sesión"; b.classList.remove("on"); }
-  else { b.textContent = p.is_following ? "Siguiendo" : "Seguir"; b.classList.toggle("on", !!p.is_following); }
-}
-function acFill(p) {
-  $("acAv").src = p.avatar || "img/logo.png"; $("acNick").textContent = p.nickname || "Usuario"; $("acAt").textContent = "@" + (p.username || "usuario");
-  $("acJoin").textContent = p.joined_at ? "Unido el " + dmy(p.joined_at, true) : ""; $("acJoin").style.display = p.joined_at ? "" : "none";
-  $("acS1").innerHTML = "Amigues:<br>" + cnt(p.friends); $("acS2").innerHTML = "Seguidores:<br>" + cnt(p.followers); $("acS3").innerHTML = "Likes:<br>" + cnt(p.likes);
-  acFollowBtn(p); acP = p;
-  const g = $("acGrid"); g.innerHTML = ""; (p.embeds || []).forEach(it => g.appendChild(acCard(it)));
-  $("acEmpty").style.display = (p.embeds || []).length ? "none" : "block";
-}
-let acP = null;
-async function openAccount(uid) {
-  uid = uid || myId(); if (!uid) { show("login"); return; }
-  acUid = uid; const mine = uid === myId(), u = Bot.user() || {};
-  acFill(mine ? { id: uid, avatar: u.avatar, nickname: u.global_name || u.username, username: u.username, is_me: true, friends: 0, followers: 0, likes: 0, embeds: [] } : { id: uid, nickname: "...", username: "", friends: 0, followers: 0, likes: 0, embeds: [] });
-  $("acEmpty").style.display = "none";
-  const b = $("acBody"); b.style.animation = "none"; void b.offsetWidth; b.style.animation = "";
-  if (current !== "account") show("account");
-  try { const p = await Bot.profile(uid); if (acUid === uid) acFill(p); } catch (e) { toast(errMsg(e)); }
-}
-$("acFol").onclick = async () => {
-  if (!acP) return;
-  if (acP.is_me) { await Bot.logout(); stack.length = 0; show("login", false); fReset(); return; }
-  if (!Bot.session()) { show("login"); return; }
-  const on = !acP.is_following; acP.is_following = on; acFollowBtn(acP);
-  try { const r = await Bot.follow(acP.id, on); acP.is_following = r.is_following; acP.followers = r.followers; $("acS2").innerHTML = "Seguidores:<br>" + cnt(r.followers); }
-  catch (e) { acP.is_following = !on; toast(errMsg(e)); }
-  acFollowBtn(acP);
-};
-$("aBus").onclick = () => { show("list"); if (!items.length && !loading) loadList(true); };
-$("aEmb").onclick = () => { stack.length = 0; show("menu", false); };
-$("aCta").onclick = () => openAccount(myId());
-$("acCreate").onclick = openCreate;
-$("acBell").onclick = $("fBell").onclick = () => toast("Aún no hay notificaciones");
-$("acEvents").onclick = () => show("events");
-$("nCta").onclick = () => Bot.session() ? openAccount(myId()) : show("login");
-function fProfile(sl) { if (sl && sl._it && sl._it.user_id) { if (F.x) fCollapse(); openAccount(sl._it.user_id); } }
-$("xAv").onclick = () => fProfile(F.sl);
+$("lgDiscord").onclick = doLogin;
+$("lgSkip").onclick = () => { try { localStorage.setItem("login_skipped", "1"); } catch (e) {} loginStop(); if (!appStarted) enterApp(); else show(stack.pop() || "menu", false); };
+$("acBack").onclick = goBack;
+$("acOut").onclick = async () => { await Bot.auth.logout(); F.dis.clear(); toast("Sesión cerrada"); show(stack.pop() || "menu", false); };
 
 (async function boot() {
   // calienta el bot (Render) mientras se ve la pantalla de carga
   fetch(withKey("/api/embeds?limit=1")).catch(() => {});
+  const chk = Bot.auth.check();               // valida la sesión guardada
   await sleep(1400);
-  if (Bot.session() || Bot.store.get("guest")) show("menu", false); else show("login", false);
-  fReset();
+  let skipped = false; try { skipped = !!localStorage.getItem("login_skipped"); } catch (e) {}
+  const u = await Promise.race([chk, sleep(2500).then(() => Bot.auth.user)]);
+  if (u || skipped) enterApp();               // ya tiene cuenta, o ya dijo "continuar sin cuenta"
+  else show("login", false);                  // nuevo: el inicio de sesión sale primero
 })();
 </script>
 </body></html>

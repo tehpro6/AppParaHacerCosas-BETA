@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false); // el video arranca solo al abrirlo
-        web.setBackgroundColor(0xFF0A0045);
+        web.setBackgroundColor(0xFF050412);
         web.addJavascriptInterface(new Bridge(), "Native"); // copiar / abrir en Discord / descargar
         web.setWebChromeClient(new WebChromeClient() {
             @Override

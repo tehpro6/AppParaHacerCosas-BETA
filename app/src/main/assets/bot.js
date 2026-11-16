@@ -5,6 +5,9 @@ window.Bot = (function () {
   const C = window.APP_CONFIG || {};
   const API = C.API || "", KEY = C.API_KEY || "";
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Bot en tu PC / red local: no hay que esperar a que "despierte" (Render tarda ~30 s), así que se falla rápido
+  const LOCAL = /^https?:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/i.test(API);
+  const lostMsg = () => LOCAL ? "No encuentro el bot en tu PC (" + API + "). ¿Está encendido y en la misma red?" : "sin conexión";
 
   // ---- sesión de Discord (cuentas) ----
   let session = "";
@@ -24,6 +27,7 @@ window.Bot = (function () {
     for (let i = 0; i < tries; i++) {
       try {
         const init = { method, headers: { "x-api-key": KEY } };
+        if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(LOCAL ? 6000 : 45000);
         if (session) init.headers["x-session"] = session;
         if (opts.raw) { init.body = opts.raw; init.headers["content-type"] = opts.type; }
         else if (body !== undefined) { init.body = JSON.stringify(body); init.headers["content-type"] = "application/json"; }
@@ -35,9 +39,9 @@ window.Bot = (function () {
         if (r.status >= 400 && r.status < 500) throw err;  // error del usuario: no se reintenta
         last = err;
       } catch (e) { if (e.status) throw e; last = e; }
-      if (i < tries - 1) await sleep(3500);
+      if (i < tries - 1) await sleep(LOCAL ? 700 : 3500);
     }
-    throw last || new Error("sin conexión");
+    throw (last && last.status) ? last : new Error(lostMsg());
   }
   const get = (p, o) => call("GET", p, undefined, o);
   const post = (p, b, o) => call("POST", p, b === undefined ? {} : b, o);
@@ -82,6 +86,8 @@ window.Bot = (function () {
     me: () => get("/api/me"),
     emojis,
     renderText,
+    /** Servidor en uso ("" = el mismo origen) y si es un bot local. */
+    server: { url: API, local: LOCAL },
     /** Sube un embed: ejecuta lo mismo que /agregar del bot. publish=false => solo se guarda. */
     addEmbed: ({ title, url: link, publish = true }) => post("/api/embeds", { title, url: link, publish }, { tries: 1 }),
     embedSocial: id => get("/api/embeds/" + id + "/social"),
@@ -103,8 +109,17 @@ window.Bot = (function () {
     editComment: (id, { text }) => post("/api/comments/" + id + "/edit", { text }, { tries: 1 }),
     follow: (userId, on = true) => post("/api/users/" + userId + "/follow", { follow: on }),
     userSocial: userId => get("/api/users/" + userId + "/social"),
+    /** Seguidores de un usuario (cualquier cuenta): { items:[{ id, username, nickname, avatar, joined_at, is_following }] }. Requiere GET /api/users/:id/followers en el bot. */
+    followers: userId => get("/api/users/" + userId + "/followers"),
+    /** Tus amigues = quienes te siguen y tú sigues (solo tu cuenta). Misma forma que followers. Requiere GET /api/me/friends en el bot. */
+    friends: () => get("/api/me/friends"),
     /** file = File de <input type="file"> (máx. 8 MB). Devuelve { id, url }. */
     uploadImage: file => call("POST", "/api/images?name=" + encodeURIComponent(file.name || "imagen"), undefined, { raw: file, type: file.type, tries: 1 }),
+    /** file = video de la galería (máx. 10 MB). Requiere POST /api/videos en el bot. Devuelve { id, url }. */
+    uploadVideo: file => {
+      if (file.size > 10 * 1024 * 1024) return Promise.reject(new Error("El video supera los 10 MB"));
+      return call("POST", "/api/videos?name=" + encodeURIComponent(file.name || "video"), undefined, { raw: file, type: file.type || "video/mp4", tries: 1 });
+    },
     imageSrc: p => url(p),
   };
 })();

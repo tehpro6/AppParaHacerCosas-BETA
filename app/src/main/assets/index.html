@@ -2,16 +2,10 @@
 <html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<<<<<<< HEAD
-<<<<<<< HEAD
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 <meta name="theme-color" content="#050412">
 <title>Lista de Embeds</title>
 <!-- Lexend: se carga de Google Fonts y, si pones los .woff2 en assets/fonts (ver fonts/LEEME.txt), también funciona sin internet -->
@@ -32,14 +26,7 @@
 /* Todas las medidas del .fig están en px de un frame de 412 px de ancho: "calc(1*var(--u))" = 1 px del diseño. */
 :root{--u:calc(100vw / 412);
   --bg-main:#050412;
-<<<<<<< HEAD
-<<<<<<< HEAD
   --navy:var(--bg-main);--link:#a0afff}
-=======
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-  --navy:#001345;--link:#a0afff}
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg-main);overflow:hidden;overscroll-behavior:none}
 body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-content:center;-webkit-user-select:none;user-select:none}
@@ -177,6 +164,16 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 #cUrl{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;outline:0;resize:none;text-align:center;color:#fff;padding:calc(54*var(--u)) calc(6*var(--u)) 0;
   font:700 calc(24*var(--u))/1.25 Inter,system-ui,sans-serif;-webkit-user-select:text;user-select:text;z-index:2}
 #cUrl::placeholder{color:rgba(255,255,255,.75);opacity:1}
+#cOpts{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:calc(14*var(--u));padding:0 calc(24*var(--u))}
+.cop{border-radius:calc(16*var(--u));background:rgba(255,255,255,.2);color:#fff;text-align:center;cursor:pointer;font:700 calc(20*var(--u))/1.2 Inter,system-ui,sans-serif;padding:calc(12*var(--u)) calc(8*var(--u));transition:transform .15s,background .2s}
+.cop small{display:block;font-weight:400;font-size:calc(12*var(--u));opacity:.75;margin-top:calc(3*var(--u))}
+.cop:active{transform:scale(.96);background:rgba(255,255,255,.3)}
+#cUrl{display:none}
+#create.m-link #cUrl{display:block}
+#create.m-link #cOpts,#create.m-file #cOpts{display:none}
+#create.m-link #cDel,#create.m-file #cDel{opacity:1;pointer-events:auto}
+#cFn{display:none;position:absolute;left:0;right:0;bottom:calc(12*var(--u));padding:0 calc(10*var(--u));text-align:center;z-index:2;color:#fff;font:600 calc(12*var(--u))/1.3 Inter,system-ui,sans-serif;text-shadow:0 0 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#create.m-file #cFn{display:block}
 #cDrop .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 #cDrop .vi{position:absolute;left:50%;top:50%;width:calc(70*var(--u));height:calc(70*var(--u));margin:calc(-45*var(--u)) 0 0 calc(-35*var(--u));opacity:0;filter:invert(1);transition:opacity .3s}
 #create.filled .cav{left:calc(24*var(--u));top:calc(270*var(--u))}
@@ -191,15 +188,7 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 #cPub.off{opacity:.45}#cPub.busy{opacity:.7;pointer-events:none}
 
 /* ---------- Comentarios + emojis ---------- */
-<<<<<<< HEAD
-<<<<<<< HEAD
 #comments{background:var(--bg-main)}
-=======
-#comments{background:#050412}
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
-#comments{background:#050412}
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 #comments .logo{position:absolute;left:calc(17*var(--u));top:calc(14*var(--u));width:calc(62*var(--u));height:calc(62*var(--u));border-radius:calc(17*var(--u))}
 #comments .emb{position:absolute;left:0;top:calc(105*var(--u));width:calc(412*var(--u));height:calc(346*var(--u));background:#000}
 #comments .emb img{position:absolute;left:0;top:calc(53*var(--u));width:100%;height:calc(232*var(--u));object-fit:cover}
@@ -415,18 +404,8 @@ html.hidenomedia .card.nomedia{display:none}
 .tico{position:absolute;top:calc(28*var(--u));width:calc(43*var(--u));height:calc(43*var(--u));cursor:pointer;z-index:7;transition:opacity .15s,transform .15s}
 .tico:active{opacity:.6;transform:scale(.92)}
 /* Lupa (buscar usuario) y engranaje: solo donde los marca el .fig */
-<<<<<<< HEAD
-<<<<<<< HEAD
-#menu.x .tico,#menu.ps .tico{display:none}#menu.hold .tico{display:block}
+#menu.x .tico{display:none}#menu.hold .tico{display:block}
 #account.other #acUser,#account.other .tabs,#list.ld #lsUser{display:none}#login.first .tico{display:none}
-=======
-#list .tico,#menu .tico,#account .tico{display:none}
-#list.found .tico,#menu.hold .tico{display:block}#account.other .tico#acGear{display:block}
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
-#list .tico,#menu .tico,#account .tico{display:none}
-#list.found .tico,#menu.hold .tico{display:block}#account.other .tico#acGear{display:block}
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 #menu.k .tico{display:none!important}
 #menu.hold #mnSheet{transform:none}#menu.hold #mnScrim{opacity:1;pointer-events:auto}#menu.hold .tico{z-index:9}
 #settings .back,#uconfig .back,#usearch .back{left:calc(6*var(--u));top:calc(6*var(--u))}
@@ -438,6 +417,11 @@ html.hidenomedia .card.nomedia{display:none}
 .ajl .ck{position:absolute;left:calc(17*var(--u));top:calc(14*var(--u));width:calc(15*var(--u));height:calc(15*var(--u));border-radius:50%;border:calc(2*var(--u)) solid rgba(217,217,217,.7);transition:background .2s}
 .ajl .ck.on{background:#d9d9d9;border-color:#d9d9d9}
 #cpBox{display:none;position:relative;height:calc(99*var(--u))}#cpBox.open{display:block}
+#svBox{display:none;padding:calc(6*var(--u)) calc(24*var(--u)) calc(14*var(--u)) calc(44*var(--u))}#svBox.open{display:block}
+#svBox input{display:block;width:100%;box-sizing:border-box;margin:calc(8*var(--u)) 0 0;height:calc(38*var(--u));padding:0 calc(12*var(--u));border-radius:calc(10*var(--u));border:calc(1.5*var(--u)) solid rgba(217,217,217,.45);background:rgba(217,217,217,.12);color:inherit;font:500 calc(15*var(--u))/calc(38*var(--u)) Inter,system-ui,sans-serif;outline:none}
+#svBox .sb{display:inline-block;margin:calc(10*var(--u)) calc(8*var(--u)) 0 0;padding:0 calc(14*var(--u));height:calc(32*var(--u));border-radius:calc(10*var(--u));background:#d9d9d9;color:#000;font:700 calc(14*var(--u))/calc(32*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
+#svBox .sb:active{transform:scale(.95)}
+#svBox .svh{margin-top:calc(8*var(--u));font:500 calc(13*var(--u))/calc(18*var(--u)) Inter,system-ui,sans-serif;opacity:.85;white-space:pre-line;word-break:break-all}
 #cpBox .md{position:absolute;top:calc(2*var(--u));width:calc(61*var(--u));height:calc(24*var(--u));border-radius:calc(6*var(--u));text-align:center;font:500 calc(16*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
 #cpBox .md.on{background:rgba(217,217,217,.25)}
 #mdDark{left:calc(41*var(--u))}#mdLight{left:calc(127*var(--u))}
@@ -455,6 +439,19 @@ html.hidenomedia .card.nomedia{display:none}
 .ur .fb:active{transform:scale(.95)}
 #usMsg{position:absolute;left:calc(30*var(--u));width:calc(353*var(--u));top:calc(356*var(--u));text-align:center;font:400 calc(20*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif;white-space:pre-line;display:none}
 #usMsg b{font-weight:700}
+/* Seguidores / Amigues (pantalla "social"): los contadores de la cuenta se pueden tocar */
+.st{cursor:pointer}.st:active{opacity:.6}
+#account.other #stA{visibility:hidden;pointer-events:none}   /* en cuentas ajenas solo se ven los seguidores */
+#social .back{left:calc(6*var(--u));top:calc(6*var(--u))}
+#scTabs{position:absolute;left:calc(44*var(--u));top:calc(126*var(--u));display:flex;gap:calc(10*var(--u))}
+#social.other #scTabs{display:none}
+#scTabs b{padding:0 calc(16*var(--u));height:calc(30*var(--u));border-radius:calc(8*var(--u));font:600 calc(16*var(--u))/calc(30*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
+#scTabs b.on{background:rgba(217,217,217,.25)}
+#scList{position:absolute;left:calc(26*var(--u));top:calc(172*var(--u));right:0;bottom:calc(110*var(--u));overflow-y:auto;scrollbar-width:none}
+#social.other #scList{top:calc(130*var(--u))}
+#scList::-webkit-scrollbar{display:none}
+#scMsg{position:absolute;left:calc(30*var(--u));width:calc(353*var(--u));top:calc(356*var(--u));text-align:center;font:400 calc(20*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif;white-space:pre-line;display:none}
+#scMsg b{font-weight:700}
 #acW:not(.other) #acOut{left:calc(148*var(--u));top:calc(117*var(--u));width:calc(145*var(--u))}
 #acBack{display:none;left:calc(11*var(--u));top:calc(54*var(--u));z-index:7}
 #ucBanner{position:absolute;left:0;top:calc(125*var(--u));width:calc(412*var(--u));height:calc(161*var(--u));background:var(--bg-main) center/cover no-repeat}
@@ -574,6 +571,10 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 /* Lista de Embeds para comentarios: sin pestañas, sin "+", sin lupa/engranaje */
 #list.pick .tabs,#list.pick #plus,#list.pick #lsUser,#list.pick #lsGear{display:none}
 #list.pick .search{top:calc(76*var(--u))}
+#pkSw{display:none;position:absolute;left:calc(32*var(--u));top:calc(123*var(--u));height:calc(34*var(--u));z-index:5;gap:calc(8*var(--u))}
+#list.pick #pkSw{display:flex}
+#pkSw b{padding:0 calc(18*var(--u));border-radius:calc(17*var(--u));line-height:calc(34*var(--u));font:700 calc(15*var(--u))/calc(34*var(--u)) Inter,system-ui,sans-serif;background:rgba(217,217,217,.25);cursor:pointer;transition:background .2s,color .2s}
+#pkSw b.on{background:#d9d9d9;color:#000}
 /* Al Abrir Un Embed en los comentarios: detalle en modo selección, con "+" para agregar */
 #dAdd{display:none;position:absolute;left:calc(176*var(--u));bottom:calc(26*var(--u));width:calc(61*var(--u));height:calc(60*var(--u));border-radius:50%;background:#d9d9d9;cursor:pointer;z-index:6;box-shadow:0 calc(4*var(--u)) calc(12*var(--u)) rgba(0,0,0,.4)}
 #detail.pick #dAdd{display:block}
@@ -612,13 +613,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 
   <!-- Inicio de sesión con Discord: "Crear Cuenta" (primera vez) y "SINCUENTA" (pestaña Cuenta) -->
   <section id="login" class="screen bg-main" data-tabs="cta" data-bar>
-<<<<<<< HEAD
-<<<<<<< HEAD
     <img class="tico" id="lgUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="lgGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
     <div id="lgT" class="ttl">Inicie sesión aquí</div>
     <div class="dbtn" id="lgDiscord"><img src="img/discord.png" alt=""><span>Iniciar sesión con<br>Discord</span></div>
     <div id="lgWait" class="msg2"></div>
@@ -628,15 +623,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 
   <!-- Cuenta -->
   <section id="account" class="screen bg-main" data-tabs="cta" data-bar>
-<<<<<<< HEAD
-<<<<<<< HEAD
     <img class="tico" id="acUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
-=======
-    <img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
-    <img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
     <div class="back flat" id="acBack" data-back></div>
     <div id="acScroll"><div class="acw" id="acW">
       <div id="acBanner"></div>
@@ -681,6 +668,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
       <div class="txt lx empty" id="stEmpty" style="display:none">No hay embeds</div>
     </div>
     <div id="plus"></div>
+    <div id="pkSw"><b class="on" data-s="all">Embeds</b><b data-s="fav">Favoritos</b></div>
     <div class="search"><input id="q" type="text" placeholder="Buscar..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
     <img class="tico" id="lsUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="lsGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div class="back blue" id="listBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"/></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"/><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"/><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"/></g></svg></div>
@@ -734,7 +722,9 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <textarea id="cTitle" rows="1" maxlength="200" placeholder="Escoje título aquí..." spellcheck="false"></textarea>
     <div id="cDrop">
       <img class="pv" id="cPv" alt=""><img class="vi" src="img/video.png" alt="">
-      <textarea id="cUrl" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Agregue un archivo de su galería&#10;o copie un enlace"></textarea>
+      <div id="cOpts"><div class="cop" id="cOpG">Agregar video<br>de su galería<small>máx. 10 MB</small></div><div class="cop" id="cOpL">Copiar enlace</div></div>
+      <textarea id="cUrl" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Pegue el enlace aquí"></textarea>
+      <div id="cFn"></div><input type="file" id="cFile" accept="video/*" hidden>
     </div>
     <div class="cbtn lx" id="cDel" style="letter-spacing:0">BORRAR</div>
     <div class="cbtn lx off" id="cPub" style="letter-spacing:0">PUBLICAR</div>
@@ -742,14 +732,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 
   <!-- Comentarios / Comentarse / EMOJIS -->
   <section id="comments" class="screen">
-<<<<<<< HEAD
-<<<<<<< HEAD
     <div class="emb" id="kThumbBox"><img id="kThumb" alt=""></div>
-=======
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-    <div class="emb" id="kEmb"><img id="kThumb" alt=""></div>
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
     <div class="sheet">
       <div class="kt lx" id="kTitle" style="letter-spacing:0">Comentarios</div>
       <div id="kSort"><b>De recientes a viejo</b><b>Más viejo a reciente</b><b>Con contenido multimedia</b><b>Del creador</b></div>
@@ -780,6 +763,15 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
       <div class="ln"></div>
       <div class="rw lx" id="rwIgn"><i class="ck"></i>Mostrar embeds ignorados</div>
       <div class="ln"></div>
+      <div class="rw lx" id="rwSrv">Servidor del bot</div>
+      <div id="svBox">
+        <div class="svh" id="svNow"></div>
+        <input id="svUrl" type="text" placeholder="http://192.168.1.10:3000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <input id="svKey" type="text" placeholder="Clave de la API (si tu bot la usa)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div class="sb" id="svTest">Probar y guardar</div><div class="sb" id="svReset">Usar el de siempre</div>
+        <div class="svh" id="svMsg"></div>
+      </div>
+      <div class="ln"></div>
     </div>
   </section>
 
@@ -790,6 +782,15 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <img class="tico" id="usGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div id="usList"></div>
     <div id="usMsg"></div>
+  </section>
+
+  <!-- Seguidores / Amigues (desde los contadores de la cuenta) -->
+  <section id="social" class="screen bg-main" data-bar>
+    <div class="back flat" data-back></div>
+    <div class="hd lx" id="scTitle">Seguidores</div>
+    <div id="scTabs"><b data-s="friends">Amigues</b><b data-s="followers" class="on">Seguidores</b></div>
+    <div id="scList"></div>
+    <div id="scMsg"></div>
   </section>
 
   <!-- Configuración de usuario -->
@@ -813,6 +814,16 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 </div>
 
 <script src="config.js"></script>
+<script>
+/* Servidor del bot elegido en Ajustes (p. ej. tu PC). Tiene prioridad sobre config.js; se aplica antes de cargar bot.js. */
+(function () {
+  var C = window.APP_CONFIG = window.APP_CONFIG || {}; C.API_DEFAULT = C.API || ""; C.KEY_DEFAULT = C.API_KEY || "";
+  try {
+    var u = localStorage.getItem("api_url_override");
+    if (u) { C.API = u.replace(/\/+$/, ""); C.API_KEY = localStorage.getItem("api_key_override") || ""; }
+  } catch (e) {}
+})();
+</script>
 <script src="bot.js"></script>
 <script>
 "use strict";
@@ -953,14 +964,12 @@ function navMark() {   // resalta el botón de la barra de la pantalla actual
     document.querySelectorAll(".bar b[data-g]").forEach(b => b.classList.toggle("cur", b.dataset.g === g)); } catch (e) {}
 }
 function goBack() {
-<<<<<<< HEAD
-<<<<<<< HEAD
   if (current === "list" && pickMode) { exitPick(); show(stack.pop() || "comments", false); return true; }
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
   if (current === "menu" && $("menu").classList.contains("hold")) { $("menu").classList.remove("hold"); return true; }
+  if (current === "social") {   // vuelve a la cuenta de la que vino (se vuelve a pintar: pudo cambiar al entrar a un perfil desde la lista)
+    const o = scOwner; if (stack[stack.length - 1] === "account") { stack.pop(); openAccount(true, o); } else show(stack.pop() || "account", false);
+    return true;
+  }
   if (current === "settings" || current === "usearch" || current === "uconfig") { show(stack.pop() || (current === "uconfig" ? "account" : "list"), false); return true; }
   if (current === "menu" && F.x) { fCollapse(); return true; }
   if (current === "events" || current === "notifs") { show(stack.pop() || "menu", false); return true; }
@@ -983,6 +992,7 @@ $("listBack").onclick = $("detBack").onclick = $("plBack").onclick = goBack;
 
 /* ---------- lista ---------- */
 let q = "", page = 1, pages = 1, loading = false, timer, items = [], gen = 0;
+let pickSrc = "all", favCache = null;   // en el selector de comentarios: "all" = embeds normales, "fav" = tus favoritos
 function setState(kind) {
   $("list").classList.toggle("ld", kind === "load");
   const st = $("state");
@@ -1062,7 +1072,15 @@ async function loadList(reset) {
   if (reset) { page = 1; items = []; $("grid").innerHTML = ""; $("listScroll").scrollTop = 0; setState("load"); }
   else $("more").style.display = "flex";
   try {
-    const data = await api("/api/embeds?limit=20&page=" + page + "&q=" + encodeURIComponent(q));
+    let data;
+    if (pickMode && pickSrc === "fav") {   // favoritos (privados): se filtran aquí por título o usuario
+      if (!Bot.auth.token) { toast("Inicia sesión para ver tus favoritos"); data = { items: [], total: 0, pages: 1 }; }
+      else {
+        if (!favCache || reset) favCache = await Bot.myFavorites();
+        const ql = q.toLowerCase(), all = (favCache.items || []).filter(it => !ql || (it.title || "").toLowerCase().includes(ql) || (it.username || "").toLowerCase().includes(ql));
+        data = { items: all, total: all.length, pages: 1 };
+      }
+    } else data = await api("/api/embeds?limit=20&page=" + page + "&q=" + encodeURIComponent(q));
     if (my !== gen) { loading = false; return; }
     pages = data.pages;
     data.items.forEach(it => { items.push(it); $("grid").appendChild(makeCard(it)); });
@@ -1234,27 +1252,52 @@ const errMsg = e => (e && e.message) || "Algo salió mal";
 
 /* ---------- Crear Embed (usa addEmbedFromApp = /agregar de commands/embeds.js) ---------- */
 const isUrl = s => { try { const u = new URL(s.trim()); return /^https?:$/.test(u.protocol); } catch (e) { return false; } };
+let cMode = "", cFile = null;   // cMode: "" (elegir) | "link" (pegar enlace) | "file" (video de la galería)
+const C_MAX = 10 * 1024 * 1024;  // límite del video: 10 MB
+function cSet(m) { cMode = m; const c = $("create"); c.classList.toggle("m-link", m === "link"); c.classList.toggle("m-file", m === "file"); }
 function cState() {
-  const url = $("cUrl").value.trim(), ok = isUrl(url);
+  const url = $("cUrl").value.trim(), okL = cMode === "link" && isUrl(url), okF = cMode === "file" && !!cFile, ok = okL || okF;
   $("create").classList.toggle("filled", ok);
   $("cPub").classList.toggle("off", !(ok && $("cTitle").value.trim()));
-  const pv = $("cPv"); const img = ok && /\.(png|jpe?g|gif|webp)(\?|$)/i.test(url);
+  if (cMode === "file") return;
+  const pv = $("cPv"); const img = okL && /\.(png|jpe?g|gif|webp)(\?|$)/i.test(url);
   if (img) { if (pv.dataset.u !== url) { pv.dataset.u = url; pv.src = url; } pv.classList.add("on"); } else pv.classList.remove("on");
 }
 $("cTitle").oninput = $("cUrl").oninput = cState;
+function cReset() {
+  cFile = null; cSet(""); $("cTitle").value = ""; $("cUrl").value = ""; $("cFn").textContent = "";
+  const pv = $("cPv"); pv.classList.remove("on"); pv.removeAttribute("src"); pv.dataset.u = "";
+  cState();
+}
+$("cOpL").onclick = () => { cSet("link"); cState(); setTimeout(() => $("cUrl").focus(), 50); };
+$("cOpG").onclick = () => $("cFile").click();
+$("cFile").onchange = e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!/^video\//.test(f.type)) return toast("Elige un archivo de video");
+  if (f.size > C_MAX) return toast("El video pesa " + (f.size / 1048576).toFixed(1) + " MB (máximo 10 MB)");
+  cFile = f; $("cUrl").value = ""; cSet("file"); $("cFn").textContent = f.name; cState();
+  const pv = $("cPv"); pv.dataset.u = "";
+  frameFromVideo(URL.createObjectURL(f)).then(b => { if (cFile === f) { pv.src = b; pv.classList.add("on"); } }).catch(() => {});
+};
 function openCreate() {
-  $("cTitle").value = ""; $("cUrl").value = ""; $("cPv").removeAttribute("src"); $("cPv").dataset.u = "";
-  cState(); show("create");
+  cReset(); show("create");
   Bot.me().then(m => { if (m && m.id) $("cAv").title = m.username || ""; }).catch(() => {});
 }
-$("cDel").onclick = () => { $("cTitle").value = ""; $("cUrl").value = ""; cState(); };
+$("cDel").onclick = cReset;
 $("cPub").onclick = async () => {
   const title = $("cTitle").value.trim(), url = $("cUrl").value.trim();
   if (!title) return toast("Escribe un título");
-  if (!isUrl(url)) return toast("Pega un enlace válido");
+  if (cMode === "file") { if (!cFile) return toast("Elige un video"); if (cFile.size > C_MAX) return toast("El video supera los 10 MB"); }
+  else if (!isUrl(url)) return toast("Pega un enlace válido");
   const b = $("cPub"); b.classList.add("busy"); b.textContent = "...";
   try {
-    const r = await Bot.addEmbed({ title, url, publish: true });
+    let link = url;
+    if (cMode === "file") {
+      toast("Subiendo video...");
+      const up = await Bot.uploadVideo(cFile);
+      link = /^https?:/i.test(up.url || "") ? up.url : ((window.APP_CONFIG && window.APP_CONFIG.API) || "") + (up.url || "");
+    }
+    const r = await Bot.addEmbed({ title, url: link, publish: true });
     toast("¡Embed publicado! #" + r.id);
     items = []; $("grid").innerHTML = ""; goBack(); loadList(true);
   } catch (e) { toast(errMsg(e)); }
@@ -1378,15 +1421,7 @@ function openComments() {
   Bot.emojis().then(kFillEmojis).catch(e => { $("kGrid").innerHTML = '<div class="msg">No se pudieron cargar los emojis.<br>Revisa EMOJI_GUILD_ID en el .env del bot.</div>'; });
 }
 $("kList").addEventListener("scroll", () => { const l = $("kList"); if (kNext && l.scrollTop + l.clientHeight > l.scrollHeight - 80) kLoad(false); });
-<<<<<<< HEAD
-<<<<<<< HEAD
 $("kThumbBox").onclick = () => goBack();
-=======
-$("kEmb").onclick = () => goBack();
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
-$("kEmb").onclick = () => goBack();
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 kIn.addEventListener("input", kUpd);
 kIn.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); kSend(); } });
 kIn.addEventListener("paste", e => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text")); });
@@ -1434,7 +1469,10 @@ $("kAttX").onclick = () => { kImg = null; kImgSrc = ""; $("kAtt").style.display 
 function kEAttUI() { const a = $("kEAtt"); if (!kEmb) { a.style.display = "none"; return; } setThumb(a.querySelector("img.t"), kEmb, true); a.style.left = "calc(" + (kImg ? 123 : 26) + "*var(--u))"; a.style.display = "block"; }
 $("kEAttX").onclick = () => { kEmb = null; kEAttUI(); kUpd(); };
 function exitPick() {   // sale del selector y deja `cur` otra vez como el embed que se comenta
+  const wasFav = pickSrc === "fav"; pickSrc = "all"; favCache = null;
+  document.querySelectorAll("#pkSw b").forEach(b => b.classList.toggle("on", b.dataset.s === "all"));
   pickMode = false; $("list").classList.remove("pick"); $("detail").classList.remove("pick");
+  if (wasFav) { items = []; $("grid").innerHTML = ""; loadList(true); }   // la lista normal vuelve a mostrar todos los embeds
   if (pickCtx) cur = pickCtx;
   pickCtx = pickCand = null;
 }
@@ -1455,6 +1493,7 @@ $("dAdd").onclick = () => {   // "+" en "Al Abrir Un Embed en los comentarios": 
 };
 $("kEmb").onclick = () => {   // botón de adjuntar embed
   pickCtx = cur; pickCand = null; pickMode = true;
+  pickSrc = "all"; document.querySelectorAll("#pkSw b").forEach(b => b.classList.toggle("on", b.dataset.s === "all"));
   $("list").classList.add("pick"); show("list");
   if (!items.length && !loading) loadList(true);
 };
@@ -1475,6 +1514,11 @@ $("opMsg").onclick = () => { $("player").classList.remove("op"); if (detail && d
 
 /* ---------- accesos ---------- */
 $("plus").onclick = openCreate;
+document.querySelectorAll("#pkSw b").forEach(b => b.onclick = () => {   // alterna entre embeds normales y favoritos en el selector
+  if (pickSrc === b.dataset.s) return;
+  pickSrc = b.dataset.s; document.querySelectorAll("#pkSw b").forEach(x => x.classList.toggle("on", x === b));
+  loadList(true);
+});
 $("dCom").onclick = openComments;
 
 /* ================= FYP: embeds al azar (Menu Inicio_Vertical) ================= */
@@ -1836,8 +1880,6 @@ function renderSettings() {
 }
 const calcU = n => "calc(" + n + "*var(--u))";
 function openSettings() { renderSettings(); if (current !== "settings") show("settings"); }
-<<<<<<< HEAD
-<<<<<<< HEAD
 $("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").onclick = $("acGear").onclick = $("dtGear").onclick = $("lgGear").onclick = openSettings;
 /* Mantener apretado el inicio (.fig: "AL DEJAR APRETADO") muestra la lupa de usuarios y el engranaje */
 let holdT, holdX = 0, holdY = 0, holdHide, holdFired = false;
@@ -1864,17 +1906,6 @@ const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").c
   let wl = 0;   // rueda del mouse / trackpad: un embed por impulso
   fS.addEventListener("wheel", e => { if (!lock()) return; e.preventDefault(); const n = Date.now(); if (n < wl || Math.abs(e.deltaY) < 6) return; wl = n + 520; const h = fS.clientHeight || 1, i = Math.round(fS.scrollTop / h) + (e.deltaY > 0 ? 1 : -1); fS.scrollTo({ top: Math.max(0, Math.min(fS.children.length - 1, i)) * h, behavior: "smooth" }); }, { passive: false });
 })();
-=======
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-$("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").onclick = $("acGear").onclick = openSettings;
-/* Mantener apretado el inicio (.fig: "AL DEJAR APRETADO") muestra la lupa de usuarios y el engranaje */
-let holdT, holdX = 0, holdY = 0, holdHide, holdFired = false;
-const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").classList.remove("hold"); };
-<<<<<<< HEAD
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 fS.addEventListener("pointerdown", e => { holdOff(); holdFired = false; if (F.x || F.k) return; holdX = e.clientX; holdY = e.clientY; holdT = setTimeout(() => { holdFired = true; $("menu").classList.add("hold"); }, 450); });
 fS.addEventListener("pointermove", e => { if (Math.abs(e.clientX - holdX) > 10 || Math.abs(e.clientY - holdY) > 10) clearTimeout(holdT); });
 ["pointerup", "pointercancel"].forEach(ev => fS.addEventListener(ev, () => clearTimeout(holdT)));
@@ -1892,6 +1923,33 @@ $("mnMsg").onclick = async () => {
   if (d && d.message_url) openExternal(d.message_url); else toast("No hay mensaje original");
 };
 $("rwColor").onclick = () => $("cpBox").classList.toggle("open");
+/* ---------- Servidor del bot (tu PC, un túnel https o el de siempre) ---------- */
+function svNow() {
+  const c = window.APP_CONFIG || {}, ov = (() => { try { return localStorage.getItem("api_url_override"); } catch (e) { return ""; } })();
+  $("svNow").textContent = "En uso: " + (c.API || "(este mismo sitio)") + (ov ? "  (elegido por ti)" : "  (por defecto)");
+}
+$("rwSrv").onclick = () => { const b = $("svBox"); b.classList.toggle("open"); if (b.classList.contains("open")) { svNow(); try { $("svUrl").value = localStorage.getItem("api_url_override") || ""; $("svKey").value = localStorage.getItem("api_key_override") || ""; } catch (e) {} $("svMsg").textContent = ""; } };
+function svSwitch(set) {   // cambia de servidor: la sesión y los datos son de cada bot, así que se cierra la sesión y se recarga
+  try { if (set) { localStorage.setItem("api_url_override", set.url); localStorage.setItem("api_key_override", set.key); } else { localStorage.removeItem("api_url_override"); localStorage.removeItem("api_key_override"); }
+    localStorage.removeItem("bot_session"); localStorage.removeItem("bot_user"); } catch (e) {}
+  setTimeout(() => location.reload(), 500);
+}
+$("svTest").onclick = async () => {
+  let u = $("svUrl").value.trim().replace(/\/+$/, ""), k = $("svKey").value.trim(), m = $("svMsg");
+  if (!u) { m.textContent = "Escribe la dirección del bot (por ejemplo http://192.168.1.10:3000)"; return; }
+  if (!/^https?:\/\//i.test(u)) u = (/^(localhost|127\.|10\.|192\.168\.|172\.)/.test(u) ? "http://" : "https://") + u;
+  m.textContent = "Probando...";
+  try {
+    const r = await fetch(u + "/api/ping?k=" + encodeURIComponent(k), { headers: { "x-api-key": k }, signal: (AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined) });
+    const j = await r.json();
+    if (!j || !j.ok) throw new Error("Respondió, pero no parece el bot");
+    if (j.key_required && !j.key_ok) { m.textContent = "El bot respondió, pero la clave de la API no coincide"; return; }
+    m.textContent = "✓ Conectado. Cambiando de servidor..."; svSwitch({ url: u, key: k });
+  } catch (e) {
+    m.textContent = "No pude conectar con " + u + "\n" + (location.protocol === "https:" && /^http:/i.test(u) && !/^http:\/\/(localhost|127\.)/i.test(u) ? "Esta app va por https y el bot por http: usa un túnel https (cloudflared / ngrok) o abre la app por http." : "¿Está encendido el bot y en la misma red? ¿El puerto es el correcto?");
+  }
+};
+$("svReset").onclick = () => { $("svMsg").textContent = "Volviendo al servidor por defecto..."; svSwitch(null); };
 $("mdDark").onclick = () => { S.mode = "dark"; saveS(); applyTheme(); renderSettings(); };
 $("mdLight").onclick = () => { S.mode = "light"; saveS(); applyTheme(); renderSettings(); };
 $("rwMedia").onclick = () => { S.noMedia = !S.noMedia; saveS(); applyTheme(); renderSettings(); };
@@ -1900,15 +1958,7 @@ $("rwIgn").onclick = () => { S.showIgn = !S.showIgn; saveS(); renderSettings(); 
 /* ---------- Buscar usuario ---------- */
 let usRun = 0, usT;
 function usMsg(h) { const m = $("usMsg"); m.innerHTML = h || ""; m.style.display = h ? "block" : "none"; }
-<<<<<<< HEAD
-<<<<<<< HEAD
 $("lsUser").onclick = $("mnUser").onclick = $("dtUser").onclick = $("lgUser").onclick = $("acUser").onclick = () => { $("uq").value = ""; $("usList").innerHTML = ""; usMsg(""); usRun++; show("usearch"); setTimeout(() => $("uq").focus(), 250); };
-=======
-$("lsUser").onclick = $("mnUser").onclick = () => { $("uq").value = ""; $("usList").innerHTML = ""; usMsg(""); usRun++; show("usearch"); setTimeout(() => $("uq").focus(), 250); };
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
-=======
-$("lsUser").onclick = $("mnUser").onclick = () => { $("uq").value = ""; $("usList").innerHTML = ""; usMsg(""); usRun++; show("usearch"); setTimeout(() => $("uq").focus(), 250); };
->>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 function usRow(u, p) {
   const d = document.createElement("div"); d.className = "ur";
   d.innerHTML = '<img class="av" alt=""><div class="nk lx"></div><div class="at lx"></div><div class="jn"></div><div class="fb">Seguir</div>';
@@ -1949,6 +1999,37 @@ async function uSearch(t) {
 }
 $("uq").oninput = e => { clearTimeout(usT); const v = e.target.value.trim(); if (!v) { usRun++; $("usList").innerHTML = ""; usMsg(""); return; } usT = setTimeout(() => uSearch(v), 400); };
 $("uq").onkeydown = e => { if (e.key === "Enter") { clearTimeout(usT); uSearch(e.target.value.trim()); e.target.blur(); } };
+
+/* ---------- Seguidores / Amigues ---------- */
+// Mi cuenta: pestañas Amigues (seguimiento mutuo) y Seguidores. Cuenta ajena: solo Seguidores.
+let scRun = 0, scTab = "followers", scOwner = null;   // scOwner: perfil ajeno (null = mi cuenta)
+function scMsg(h) { const m = $("scMsg"); m.innerHTML = h || ""; m.style.display = h ? "block" : "none"; }
+async function scLoad() {
+  const my = ++scRun, L = $("scList"), tab = scTab; L.innerHTML = ""; scMsg("Cargando...");
+  try {
+    const me = Bot.auth.user || {};
+    const r = tab === "friends" ? await Bot.friends() : await Bot.followers(scOwner ? scOwner.id : me.id);
+    if (my !== scRun || current !== "social") return;
+    const list = (r && r.items) || [];
+    if (!list.length) { scMsg(tab === "friends" ? "<b>Aún no tienes amigues</b>\nSon quienes te siguen y a quienes sigues" : "<b>Aún no hay seguidores</b>"); return; }
+    scMsg("");
+    list.forEach(p => { if (me.id != null && String(p.id) === String(me.id)) p.is_me = true; L.appendChild(usRow(p, p)); });
+  } catch (e) { if (my === scRun) { scMsg("<b>No se pudo cargar</b>\nRevisa tu conexión e inténtalo de nuevo"); if (!e.needLogin) toast(errMsg(e)); } }
+}
+function scSetTab(t) {
+  if (scOwner && t === "friends") t = "followers";   // los amigues solo se ven en tu propia cuenta
+  scTab = t; $("scTitle").textContent = t === "friends" ? "Amigues" : "Seguidores";
+  document.querySelectorAll("#scTabs b").forEach(b => b.classList.toggle("on", b.dataset.s === t));
+  scLoad();
+}
+function openSocial(tab) {
+  if (acOther && tab === "friends") return;
+  scOwner = acOther; $("social").classList.toggle("other", !!acOther);
+  show("social"); scSetTab(tab);
+}
+$("stA").onclick = () => openSocial("friends");
+$("stS").onclick = () => openSocial("followers");
+document.querySelectorAll("#scTabs b").forEach(b => b.onclick = () => { if (b.dataset.s !== scTab) scSetTab(b.dataset.s); });
 
 /* ---------- Configuración de usuario ---------- */
 function openConfig() {

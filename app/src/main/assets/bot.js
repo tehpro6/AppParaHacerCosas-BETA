@@ -85,6 +85,8 @@ window.Bot = (function () {
     /** Sube un embed: ejecuta lo mismo que /agregar del bot. publish=false => solo se guarda. */
     addEmbed: ({ title, url: link, publish = true }) => post("/api/embeds", { title, url: link, publish }, { tries: 1 }),
     embedSocial: id => get("/api/embeds/" + id + "/social"),
+    /** Se copió el mensaje original: suma 1 al contador de copias. Devuelve { shares }. */
+    share: id => post("/api/embeds/" + id + "/share"),
     dislike: (id, on = true) => post("/api/embeds/" + id + "/dislike", { on }),
     myDislikes: () => get("/api/me/dislikes"),
     userProfile: id => get("/api/users/" + id + "/profile"),

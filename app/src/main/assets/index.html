@@ -3,10 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <<<<<<< HEAD
+<<<<<<< HEAD
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+=======
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 <meta name="theme-color" content="#050412">
@@ -30,8 +33,11 @@
 :root{--u:calc(100vw / 412);
   --bg-main:#050412;
 <<<<<<< HEAD
+<<<<<<< HEAD
   --navy:var(--bg-main);--link:#a0afff}
 =======
+=======
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
   --navy:#001345;--link:#a0afff}
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -186,7 +192,11 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 
 /* ---------- Comentarios + emojis ---------- */
 <<<<<<< HEAD
+<<<<<<< HEAD
 #comments{background:var(--bg-main)}
+=======
+#comments{background:#050412}
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
 #comments{background:#050412}
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
@@ -406,8 +416,13 @@ html.hidenomedia .card.nomedia{display:none}
 .tico:active{opacity:.6;transform:scale(.92)}
 /* Lupa (buscar usuario) y engranaje: solo donde los marca el .fig */
 <<<<<<< HEAD
+<<<<<<< HEAD
 #menu.x .tico,#menu.ps .tico{display:none}#menu.hold .tico{display:block}
 #account.other #acUser,#account.other .tabs,#list.ld #lsUser{display:none}#login.first .tico{display:none}
+=======
+#list .tico,#menu .tico,#account .tico{display:none}
+#list.found .tico,#menu.hold .tico{display:block}#account.other .tico#acGear{display:block}
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
 #list .tico,#menu .tico,#account .tico{display:none}
 #list.found .tico,#menu.hold .tico{display:block}#account.other .tico#acGear{display:block}
@@ -598,7 +613,10 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <!-- Inicio de sesión con Discord: "Crear Cuenta" (primera vez) y "SINCUENTA" (pestaña Cuenta) -->
   <section id="login" class="screen bg-main" data-tabs="cta" data-bar>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <img class="tico" id="lgUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="lgGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
+=======
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
     <div id="lgT" class="ttl">Inicie sesión aquí</div>
@@ -611,7 +629,11 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <!-- Cuenta -->
   <section id="account" class="screen bg-main" data-tabs="cta" data-bar>
 <<<<<<< HEAD
+<<<<<<< HEAD
     <img class="tico" id="acUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
+=======
+    <img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
     <img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
@@ -721,8 +743,11 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <!-- Comentarios / Comentarse / EMOJIS -->
   <section id="comments" class="screen">
 <<<<<<< HEAD
+<<<<<<< HEAD
     <div class="emb" id="kThumbBox"><img id="kThumb" alt=""></div>
 =======
+=======
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
     <div class="emb" id="kEmb"><img id="kThumb" alt=""></div>
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
     <div class="sheet">
@@ -929,7 +954,10 @@ function navMark() {   // resalta el botón de la barra de la pantalla actual
 }
 function goBack() {
 <<<<<<< HEAD
+<<<<<<< HEAD
   if (current === "list" && pickMode) { exitPick(); show(stack.pop() || "comments", false); return true; }
+=======
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
   if (current === "menu" && $("menu").classList.contains("hold")) { $("menu").classList.remove("hold"); return true; }
@@ -1351,7 +1379,11 @@ function openComments() {
 }
 $("kList").addEventListener("scroll", () => { const l = $("kList"); if (kNext && l.scrollTop + l.clientHeight > l.scrollHeight - 80) kLoad(false); });
 <<<<<<< HEAD
+<<<<<<< HEAD
 $("kThumbBox").onclick = () => goBack();
+=======
+$("kEmb").onclick = () => goBack();
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
 $("kEmb").onclick = () => goBack();
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
@@ -1805,6 +1837,7 @@ function renderSettings() {
 const calcU = n => "calc(" + n + "*var(--u))";
 function openSettings() { renderSettings(); if (current !== "settings") show("settings"); }
 <<<<<<< HEAD
+<<<<<<< HEAD
 $("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").onclick = $("acGear").onclick = $("dtGear").onclick = $("lgGear").onclick = openSettings;
 /* Mantener apretado el inicio (.fig: "AL DEJAR APRETADO") muestra la lupa de usuarios y el engranaje */
 let holdT, holdX = 0, holdY = 0, holdHide, holdFired = false;
@@ -1832,10 +1865,15 @@ const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").c
   fS.addEventListener("wheel", e => { if (!lock()) return; e.preventDefault(); const n = Date.now(); if (n < wl || Math.abs(e.deltaY) < 6) return; wl = n + 520; const h = fS.clientHeight || 1, i = Math.round(fS.scrollTop / h) + (e.deltaY > 0 ? 1 : -1); fS.scrollTo({ top: Math.max(0, Math.min(fS.children.length - 1, i)) * h, behavior: "smooth" }); }, { passive: false });
 })();
 =======
+=======
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 $("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").onclick = $("acGear").onclick = openSettings;
 /* Mantener apretado el inicio (.fig: "AL DEJAR APRETADO") muestra la lupa de usuarios y el engranaje */
 let holdT, holdX = 0, holdY = 0, holdHide, holdFired = false;
 const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").classList.remove("hold"); };
+<<<<<<< HEAD
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
+=======
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 fS.addEventListener("pointerdown", e => { holdOff(); holdFired = false; if (F.x || F.k) return; holdX = e.clientX; holdY = e.clientY; holdT = setTimeout(() => { holdFired = true; $("menu").classList.add("hold"); }, 450); });
 fS.addEventListener("pointermove", e => { if (Math.abs(e.clientX - holdX) > 10 || Math.abs(e.clientY - holdY) > 10) clearTimeout(holdT); });
@@ -1863,7 +1901,11 @@ $("rwIgn").onclick = () => { S.showIgn = !S.showIgn; saveS(); renderSettings(); 
 let usRun = 0, usT;
 function usMsg(h) { const m = $("usMsg"); m.innerHTML = h || ""; m.style.display = h ? "block" : "none"; }
 <<<<<<< HEAD
+<<<<<<< HEAD
 $("lsUser").onclick = $("mnUser").onclick = $("dtUser").onclick = $("lgUser").onclick = $("acUser").onclick = () => { $("uq").value = ""; $("usList").innerHTML = ""; usMsg(""); usRun++; show("usearch"); setTimeout(() => $("uq").focus(), 250); };
+=======
+$("lsUser").onclick = $("mnUser").onclick = () => { $("uq").value = ""; $("usList").innerHTML = ""; usMsg(""); usRun++; show("usearch"); setTimeout(() => $("uq").focus(), 250); };
+>>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502
 =======
 $("lsUser").onclick = $("mnUser").onclick = () => { $("uq").value = ""; $("usList").innerHTML = ""; usMsg(""); usRun++; show("usearch"); setTimeout(() => $("uq").focus(), 250); };
 >>>>>>> 6ff1a5a3d57a8d923ca452f914a61af0937e7502

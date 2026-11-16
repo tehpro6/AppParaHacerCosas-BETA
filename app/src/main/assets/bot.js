@@ -87,13 +87,20 @@ window.Bot = (function () {
     embedSocial: id => get("/api/embeds/" + id + "/social"),
     /** Se copió el mensaje original: suma 1 al contador de copias. Devuelve { shares }. */
     share: id => post("/api/embeds/" + id + "/share"),
+    /** Guarda / quita el embed de tus favoritos (privado). Devuelve { favorited }. */
+    favorite: (id, on) => post("/api/embeds/" + id + "/favorite", typeof on === "boolean" ? { on } : {}),
+    /** Tus favoritos: { ids:[...], items:[{ id, title, username, thumb, saved_at }] }. Para la pantalla que harás luego. */
+    myFavorites: () => get("/api/me/favorites"),
     dislike: (id, on = true) => post("/api/embeds/" + id + "/dislike", { on }),
     myDislikes: () => get("/api/me/dislikes"),
     userProfile: id => get("/api/users/" + id + "/profile"),
     heart: (id, on) => post("/api/embeds/" + id + "/heart", typeof on === "boolean" ? { on } : {}),
     comments: (id, before) => get("/api/embeds/" + id + "/comments" + (before ? "?before=" + before : "")),
-    addComment: (id, { text, imageId }) => post("/api/embeds/" + id + "/comments", { text, image_id: imageId || null }, { tries: 1 }),
+    /** embedId (opcional) = embed adjunto al comentario; el comentario vuelve con { embed:{ id, title, username, thumb } }. */
+    addComment: (id, { text, imageId, embedId }) => post("/api/embeds/" + id + "/comments", { text, image_id: imageId || null, embed_id: embedId || null }, { tries: 1 }),
     deleteComment: id => post("/api/comments/" + id + "/delete"),
+    /** Edita el texto de un comentario propio. Requiere POST /api/comments/:id/edit en el bot. */
+    editComment: (id, { text }) => post("/api/comments/" + id + "/edit", { text }, { tries: 1 }),
     follow: (userId, on = true) => post("/api/users/" + userId + "/follow", { follow: on }),
     userSocial: userId => get("/api/users/" + userId + "/social"),
     /** file = File de <input type="file"> (máx. 8 MB). Devuelve { id, url }. */

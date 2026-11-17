@@ -11,7 +11,7 @@
 <!-- Lexend: se carga de Google Fonts y, si pones los .woff2 en assets/fonts (ver fonts/LEEME.txt), también funciona sin internet -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
 <style>
 /* ---------- Fuentes ---------- */
 @font-face{font-family:"Inter";font-weight:400;src:url(fonts/Inter-Regular.woff) format("woff")}
@@ -20,6 +20,7 @@
 @font-face{font-family:"Inter";font-weight:700;src:url(fonts/Inter-Bold.woff) format("woff")}
 @font-face{font-family:"Lexend Local";font-weight:300;src:url(fonts/Lexend-Light.woff2) format("woff2")}
 @font-face{font-family:"Lexend Local";font-weight:400;src:url(fonts/Lexend-Regular.woff2) format("woff2")}
+@font-face{font-family:"Lexend Local";font-weight:500;src:url(fonts/Lexend-Medium.woff2) format("woff2")}
 @font-face{font-family:"Lexend Local";font-weight:600;src:url(fonts/Lexend-SemiBold.woff2) format("woff2")}
 @font-face{font-family:"Lexend Local";font-weight:700;src:url(fonts/Lexend-Bold.woff2) format("woff2")}
 
@@ -95,6 +96,7 @@ html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.l
 .card .t{top:calc(146*var(--u));font-weight:700;font-size:calc(16*var(--u));line-height:calc(19*var(--u))}
 .card .b{top:calc(161*var(--u));font-weight:400;font-size:calc(13*var(--u));line-height:calc(16*var(--u))}
 .card:active .im{filter:brightness(.85)}
+.card .cid{position:absolute;left:calc(12*var(--u));top:calc(115*var(--u));font-family:"Lexend Local","Lexend",system-ui,sans-serif;font-weight:500;font-size:calc(15*var(--u));line-height:calc(19*var(--u));letter-spacing:-0.02em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none;z-index:2}
 #sbTrack{display:none;position:absolute;left:calc(390*var(--u));top:calc(144*var(--u));width:calc(15*var(--u));height:calc(100% - 170*var(--u));border-radius:calc(8*var(--u));background:rgba(217,217,217,.25);pointer-events:none}
 #sbThumb{position:absolute;left:0;top:0;width:calc(15*var(--u));height:calc(105*var(--u));border-radius:calc(8*var(--u));background:#d9d9d9;will-change:transform}
 #state{position:absolute;inset:0;display:none;pointer-events:none}
@@ -203,6 +205,7 @@ html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.l
 
 .tagbox{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:calc(4*var(--u));pointer-events:none}
 .tagia{position:relative;height:calc(20*var(--u));box-sizing:border-box;padding:0 calc(8*var(--u)) 0 calc(11*var(--u));border-radius:calc(4*var(--u));background:#a4a4a4;color:#000;font:500 calc(11*var(--u))/calc(20*var(--u)) Inter,system-ui,sans-serif;white-space:nowrap}
+.tagia.tap{pointer-events:auto;cursor:pointer}.tagia.tap::after{content:"";position:absolute;inset:-3px}
 .tagia::before{content:"";position:absolute;left:calc(3*var(--u));top:calc(7*var(--u));width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:#fff}
 /* Tag IA (Mierd-IA / Semi-IA): azul. Cualquier otro tag usa el diseño TagNAME: gris #a4a4a4, texto negro, punto blanco */
 .tagia.ia{background:#3647b1;color:#89b8ff}.tagia.ia::before{background:#89b8ff}
@@ -217,7 +220,7 @@ html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.l
 #cIA.on{background:#7c4dff}#cIA.on i{background:#fff}
 #create.filled #cIA{top:calc(560*var(--u))}
 /* Menu Inicio_Vertical_VIDEO PROPIO (+ _OPCIONES), medidas del .fig (412 x 917) */
-.fs .fi.f-o{display:none;left:calc(365*var(--u));top:calc(215*var(--u));bottom:auto;width:calc(32*var(--u));height:calc(32*var(--u))}
+.fs .fi.f-o{display:none;left:calc(365*var(--u));top:auto;bottom:calc(367*var(--u));width:calc(32*var(--u));height:calc(32*var(--u))}   /* anclado desde abajo, igual que el corazón (.f-h: bottom 321 + alto 28 = 349): siempre queda justo encima de él, sea cual sea el alto del teléfono */
 .fs.own .fi.f-o{display:block}
 #ownScrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:7}
 #ownSheet{position:absolute;left:0;top:calc(100% - 271*var(--u));width:100%;bottom:0;background:linear-gradient(180deg,#0d0c2a,var(--bg-main));border-radius:calc(30*var(--u)) calc(30*var(--u)) 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:8;color:#fff}
@@ -357,7 +360,7 @@ html.light #detail .dsh{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0
 .card{transition:transform .15s ease}.card:active{transform:scale(.97)}
 
 /* ================= FYP (Menu Inicio_Vertical) ================= */
-.fm32{font-family:'Lexend Local','Lexend',system-ui,sans-serif;font-weight:400;font-size:calc(32*var(--u));letter-spacing:-0.02em}
+.fm20{font-family:'Lexend Local','Lexend',system-ui,sans-serif;font-weight:400;font-size:calc(20*var(--u));letter-spacing:-0.02em}
 /* Tabs Buscador / Embeds / Cuenta (con el recuadro "Rectangle 18") — se montan en cada pantalla con data-tabs */
 .tabs{position:absolute;left:0;top:0;width:100%;height:calc(115*var(--u));z-index:6;pointer-events:none}
 .tabs b{position:absolute;top:calc(80*var(--u));height:calc(29*var(--u));font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u));text-align:center;cursor:pointer;pointer-events:auto;transition:opacity .25s;text-shadow:0 0 8px rgba(0,0,0,.35)}
@@ -401,7 +404,7 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 .fp i:nth-child(1){left:calc(37*var(--u))}.fp i:nth-child(2){left:calc(79*var(--u))}
 .fs.paused .fp{opacity:1;transform:none}
 .fav{position:absolute;left:calc(10*var(--u));bottom:calc(96*var(--u));width:calc(45*var(--u));height:calc(45*var(--u));border-radius:50%;object-fit:cover;background:#202c5c}
-.fti{position:absolute;left:calc(10*var(--u));bottom:calc(66*var(--u));width:calc(360*var(--u));height:calc(40*var(--u));line-height:calc(40*var(--u));font-weight:400;font-size:calc(32*var(--u));white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.fti{position:absolute;left:calc(10*var(--u));bottom:calc(66*var(--u));width:calc(340*var(--u));height:calc(25*var(--u));line-height:calc(25*var(--u));font-weight:400;font-size:calc(20*var(--u));white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .fti .lk,#xName .lk{color:var(--link);cursor:pointer}
 .fby{position:absolute;left:calc(10*var(--u));bottom:calc(50*var(--u));font-weight:400;font-size:calc(13*var(--u));line-height:calc(16*var(--u));text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .fi{position:absolute;left:calc(363*var(--u));width:calc(34*var(--u));cursor:pointer;transition:transform .15s}
@@ -484,6 +487,7 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 #acGrid{position:absolute;left:calc(27*var(--u));top:calc(288.7*var(--u));width:calc(358*var(--u));display:grid;grid-template-columns:calc(175.93*var(--u)) calc(175.93*var(--u));column-gap:calc(4*var(--u));row-gap:calc(14.3*var(--u))}
 #acGrid .card{width:calc(175.93*var(--u));height:calc(158.48*var(--u))}
 #acGrid .card .im{width:calc(175.93*var(--u));height:calc(126.2*var(--u))}
+#acGrid .card .cid{top:calc(103*var(--u))}
 #acGrid .card .im img{left:calc(5.2*var(--u));top:calc(-15.7*var(--u));width:calc(166.5*var(--u));height:calc(166.5*var(--u))}
 #acGrid .card .t{width:calc(175.93*var(--u));top:calc(130.7*var(--u))}#acGrid .card .b{width:calc(175.93*var(--u));top:calc(144.2*var(--u))}
 #acEmpty{position:absolute;left:0;right:0;top:calc(300*var(--u));text-align:center;font:600 calc(16*var(--u))/1.3 Inter,system-ui,sans-serif;opacity:.8;display:none}
@@ -782,6 +786,9 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 .tr .t1{position:absolute;left:calc(61*var(--u));top:calc(13*var(--u));width:calc(205*var(--u));font:700 calc(11*var(--u))/calc(21*var(--u)) Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr .t2{position:absolute;left:calc(61*var(--u));top:calc(34*var(--u));width:calc(205*var(--u));font:500 calc(10*var(--u))/calc(20*var(--u)) Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr .mini{position:absolute;left:calc(272*var(--u));top:0;width:calc(49*var(--u));height:calc(68*var(--u))}
+@keyframes tagin{from{transform:translate3d(100%,0,0)}to{transform:none}}
+#list.tagin{animation:tagin .28s cubic-bezier(.22,.8,.25,1)}
+.cp{cursor:pointer;width:max-content;max-width:100%}.cpd{animation:cpd .35s ease-out}@keyframes cpd{0%{opacity:.35}100%{opacity:1}}
 #tpMsg{position:absolute;left:calc(30*var(--u));right:calc(30*var(--u));top:calc(330*var(--u));text-align:center;font:700 calc(20*var(--u))/1.3 Inter,system-ui,sans-serif;white-space:pre-line;display:none;opacity:.85}
 </style></head></style></head>
 <body>
@@ -1325,16 +1332,40 @@ function setThumb(img, it, now) {   // now=true: sin esperar a que se vea (imág
   img._go = () => thumbOf(it).then(u => { if (img._tk === my) img.src = u; }, () => { if (img._tk === my) img.dispatchEvent(new Event("nomedia")); });
   if (thumbIO && !now) thumbIO.observe(img); else img._go();
 }
-function tagBox(it) {   // una pastilla por tag ("IA" se muestra como "Tag IA")
+function tagBox(it, tap) {   // una pastilla por tag ("IA" se muestra como "Tag IA")
   const l = (it && it.tags) || []; if (!l.length) return null;
   const b = document.createElement("div"); b.className = "tagbox";
-  l.forEach(t => { const g = document.createElement("div"); g.className = "tagia" + (t === "IA" || t === "Semi-IA" ? " ia" : ""); g.textContent = t === "IA" ? "Mierd-IA" : t; b.appendChild(g); });
+  l.forEach(t => { const g = document.createElement("div"); g.className = "tagia" + (t === "IA" || t === "Semi-IA" ? " ia" : ""); g.textContent = t === "IA" ? "Mierd-IA" : t;
+    if (tap) { g.classList.add("tap"); g.onclick = ev => { ev.stopPropagation(); tagSearch(t); }; }
+    b.appendChild(g); });
   return b;
+}
+/* tocar un tag: va a la pestaña Buscador y deja ese tag escrito en el buscador (busca embeds con ese tag).
+   - Menu Inicio_Vertical (cerrado o con "más" abierto): desliza hacia el Buscador
+   - Al Abrir Un Embed de la lista: cambia al Buscador con animación de entrada
+   - Al Abrir Un Embed en los comentarios: busca en "Lista de Embeds para comentarios" */
+function tagSearch(t) {
+  const name = t === "IA" ? "Mierd-IA" : String(t);
+  q = name; $("q").value = name; $("q").blur();
+  const fromMenu = current === "menu";
+  if (fromMenu && F.x) { try { fCollapse(); } catch (e) {} }
+  const slideIn = () => { const l = $("list"); l.classList.remove("tagin"); void l.offsetWidth; l.classList.add("tagin"); setTimeout(() => l.classList.remove("tagin"), 360); };
+  clearTimeout(timer);
+  if (pickMode) {
+    if (pickSrc !== "all") { pickSrc = "all"; document.querySelectorAll("#pkSw b").forEach(b => b.classList.toggle("on", b.dataset.s === "all")); }
+    if (pickCand) { cur = pickCtx; pickCand = null; $("detail").classList.remove("pick"); }   // sale del detalle del candidato
+    if (current !== "list") { while (stack.length && stack[stack.length - 1] !== "comments") stack.pop(); show("list", false); slideIn(); }
+  } else if (current !== "list") {
+    if (!(fromMenu && window.slideToList && window.slideToList())) { stack.length = 0; show("list", false); slideIn(); }
+  }
+  const run = () => { if (loading) { setTimeout(run, 80); return; } loadList(true); };
+  run();
 }
 function makeCard(it) {
   const d = document.createElement("div"); d.className = "card";
   const sh = shorten(it.title || "SIN NOMBRE", "card-m", 150 * U);
-  d.innerHTML = '<div class="im"><img alt=""></div><div class="t"></div><div class="b"></div>';
+  d.innerHTML = '<div class="im"><img alt=""></div><div class="cid"></div><div class="t"></div><div class="b"></div>';
+  d.querySelector(".cid").textContent = it.id != null ? "#" + it.id : "";
   d.querySelector(".t").textContent = sh.text;
   { const tb = tagBox(it); if (tb) d.appendChild(tb); }
   d.querySelector(".b").textContent = "by " + (it.username || "User");
@@ -1370,7 +1401,7 @@ function tagIndex() {
   tagIdxP = run; run.catch(() => { if (tagIdxP === run) { tagIdxP = null; tagIdxT = 0; } });
   return run;
 }
-async function tagSearch(text) {
+async function tagFind(text) {
   const ql = text.toLowerCase(); try { const m = await tagIndex(); return [...m.values()].filter(it => tagMatch(it, ql)); } catch (e) { return []; }
 }
 async function loadList(reset) {
@@ -1396,7 +1427,7 @@ async function loadList(reset) {
     fresh.forEach(it => { shownIds.add(String(it.id)); items.push(it); $("grid").appendChild(makeCard(it)); });
     setState(data.total || items.length ? null : "empty");
     if (q && reset && !(pickMode && pickSrc === "fav")) {   // además: embeds cuyo tag coincide con lo buscado (llegan sin frenar los demás resultados)
-      const qq = q; tagSearch(qq).then(list => {
+      const qq = q; tagFind(qq).then(list => {
         if (my !== gen || qq !== q) return;
         const extra = hideIgn(list).filter(it => !shownIds.has(String(it.id))); if (!extra.length) return;
         extra.forEach(it => { shownIds.add(String(it.id)); items.push(it); $("grid").appendChild(makeCard(it)); });
@@ -1466,7 +1497,7 @@ function fillDetail(it, d) {
   { const tk = fillDetail._t = (fillDetail._t || 0) + 1; apBind(uidOf(d, it), a => { if (tk !== fillDetail._t) return; if (a.nick) { $("dBy").textContent = "by " + a.nick; $("dNick").textContent = a.nick; } if (a.avatar) $("dAv").src = a.avatar; }); }
   $("dOpen").style.display = d.message_url ? "" : "none";
   $("dCopy").style.display = d.content != null || d.message_url ? "" : "none";
-  { const t = $("dTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }); if (tb) t.appendChild(tb); }
+  { const t = $("dTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }, true); if (tb) t.appendChild(tb); }
   media = d.media || null;
   $("dDlTx").textContent = media && media.isImage ? "Descargar imagen" : "Descargar vídeo";
 }
@@ -1552,6 +1583,12 @@ function copyText(t) {
   if (native && native.copy) { native.copy(t); return; }
   if (navigator.clipboard) { navigator.clipboard.writeText(t).catch(() => legacyCopy(t)); } else legacyCopy(t);
 }
+/* tocar el id (#123) en "Menu Inicio_Vertical con MAS" o en "Al Abrir Un Embed de la lista": se copia */
+["xId", "dId"].forEach(k => { const el = $(k); el.classList.add("cp"); el.onclick = ev => {
+  ev.stopPropagation(); const t = el.textContent.trim(); if (!t) return;
+  copyText(t); toast("ID " + t + " copiado");
+  el.classList.remove("cpd"); void el.offsetWidth; el.classList.add("cpd");
+}; });
 function legacyCopy(t) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
 function openExternal(u) { if (native && native.open) native.open(u); else window.open(u, "_blank"); }
 $("dOpen").onclick = () => { if (detail && detail.message_url) openExternal(detail.message_url); };
@@ -2038,8 +2075,8 @@ $("fState").onclick = () => { if (F.err) fReset(); };
 
 function fTitle(d) {
   const it = d._it, full = (it.title || "SIN NOMBRE").replace(/\s+/g, " ").trim(), el = d.querySelector(".fti");
-  if (measure(full, "fm32") <= 360 * U) { el.innerHTML = Bot.renderText(full); return; }
-  const sh = shorten(full, "fm32", 360 * U, " más");
+  if (measure(full, "fm20") <= 340 * U) { el.innerHTML = Bot.renderText(full); return; }
+  const sh = shorten(full, "fm20", 340 * U, " más");
   el.innerHTML = esc(sh.text) + ' <span class="lk">más</span>';
   el.querySelector(".lk").onclick = e => { e.stopPropagation(); if (d === F.sl) fExpand(); };
 }
@@ -2049,7 +2086,7 @@ function fSlide(it) {
     '<img class="fi f-h" src="img/heart.png" alt=""><div class="fc c-h"></div><img class="fi f-d" src="img/icon6.png" alt=""><div class="fc c-d"></div><img class="fi f-c" src="img/comment.png" alt=""><div class="fc c-c"></div><img class="fi f-s" src="img/share.png" alt=""><div class="fc c-s"></div>' +
     '<img class="fi f-f" src="img/favorito.png" alt="Guardar en favoritos"><div class="fc c-f"></div><img class="fi f-o" src="img/opciones.png" alt="Opciones">';
   setThumb(d.querySelector(".ft"), it); if (it._pre) d._d = it._pre;
-  { const tb = tagBox(it); if (tb) d.appendChild(tb); }
+  { const tb = tagBox(it, true); if (tb) d.appendChild(tb); }
   d.querySelector(".fby").textContent = "by " + (it.username || "User");
   apBind(uidOf(it), a => { d._ap = a; if (a.nick) d.querySelector(".fby").textContent = "by " + a.nick; if (a.avatar) d.querySelector(".fav").src = a.avatar; });
   d.querySelector(".c-h").textContent = cnt(it.hearts); d.querySelector(".c-d").textContent = cnt(it.dislikes); d.querySelector(".c-s").textContent = cnt(it.shares); d.querySelector(".c-c").textContent = cnt(it.comments); d.querySelector(".c-f").textContent = cnt(it.favorites);
@@ -2182,7 +2219,7 @@ $("ownOk").onclick = async () => {
   try {
     const r = await Bot.editEmbed(sl._it.id, { title: t }); sl._it.title = r.title || t; fTitle(sl);
     const tg = await Bot.setTags(sl._it.id, $("ownTg").value.split(",").map(x => x.trim()).filter(Boolean));
-    sl._it.tags = tg.tags || []; const old = sl.querySelector(".tagbox"); if (old) old.remove(); const nb = tagBox(sl._it); if (nb) sl.appendChild(nb);
+    sl._it.tags = tg.tags || []; const old = sl.querySelector(".tagbox"); if (old) old.remove(); const nb = tagBox(sl._it, true); if (nb) sl.appendChild(nb);
     items = []; toast("Embed editado"); holdOff();
   }
   catch (e) { toast(errMsg(e)); }
@@ -2264,7 +2301,7 @@ function fExpand() {
   $("xName").innerHTML = Bot.renderText((it.title || "SIN NOMBRE").replace(/\s+/g, " ").trim()) + '<span class="lk" id="xLess">menos</span>';
   $("xLess").onclick = fCollapse; $("fSheet").scrollTop = 0;
   $("xBy").textContent = "by " + (it.username || "User");
-  { const t = $("xTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }); if (tb) t.appendChild(tb); }
+  { const t = $("xTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }, true); if (tb) t.appendChild(tb); }
   $("xH").src = s.hearted ? "img/heart_red.png" : "img/heart.png";
   $("xD").classList.toggle("on", F.dis.has(it.id)); $("nS").textContent = cnt(s.shares != null ? s.shares : it.shares); $("nD").textContent = cnt(s.dislikes != null ? s.dislikes : it.dislikes); $("nH").textContent = cnt(s.hearts != null ? s.hearts : it.hearts); $("nC").textContent = cnt(s.comments != null ? s.comments : it.comments);
   $("xAv").src = d.avatar || "img/logo.png";
@@ -2444,8 +2481,46 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.010";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "0.0.012";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 const GH_REPO = "tehpro6/App-Para-Hacer-Cosas";
+const APK_NAME = "appparahacercosas.apk";
+const APK_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/" + APK_NAME;   // enlace fijo al .apk del último release
+/* version.json (está en la raíz del repo de GitHub, NO dentro del APK, así siempre es la última):
+   { "name": "App Para Hacer Cosas", "version": "0.0.011", "notes": "texto de la descripción", "apk": "(opcional) enlace directo al .apk" } */
+const VERSION_URLS = ["main", "master"].map(br => "https://raw.githubusercontent.com/" + GH_REPO + "/" + br + "/version.json");
+async function verJson() {
+  for (const u of VERSION_URLS) {
+    try {
+      const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store", signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined });
+      if (!r.ok) continue;
+      const t = await r.text(), p = ghParseVersion(t); if (!p.version) continue;
+      let apk = ""; try { const j = JSON.parse(t); apk = String(j.apk || j.url || "").trim(); } catch (e) {}
+      return { name: p.name, version: (p.version.match(/\d+(?:\.\d+)+/) || [""])[0], notes: p.notes, url: /^https?:\/\//i.test(apk) ? apk : APK_URL };
+    } catch (e) {}
+  }
+  return null;
+}
+async function verLatest() {   // 1º version.json; si no se puede leer, el último release de GitHub
+  const j = await verJson(); if (j && j.version) return j;
+  return ghLatest();
+}
+/** Descarga el .apk dentro de la app y lo deja listo para instalar. setTxt(texto) actualiza el botón. */
+async function updInstall(info, setTxt) {
+  const url = /^https?:\/\//i.test(info.url || "") ? info.url : APK_URL;
+  if (window.Native && typeof Native.installApk === "function") { Native.installApk(url); return; }                 // el shell descarga e instala
+  if (window.Native && typeof Native.download === "function") {                                                   // el shell descarga (DownloadManager)
+    Native.download(url, APK_NAME); toast("Descargando la actualización... al terminar toca la notificación para instalar"); return;
+  }
+  try {                                                                                                           // navegador: descarga con progreso y guarda el archivo
+    const r = await fetch(url); if (!r.ok || !r.body) throw new Error("HTTP " + r.status);
+    const total = +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; setTxt(total ? "Descargando " + Math.round(got / total * 100) + "%" : "Descargando..."); }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(parts, { type: "application/vnd.android.package-archive" })); a.download = APK_NAME;
+    document.body.appendChild(a); a.click(); a.remove(); toast("Descarga lista: abre el archivo para instalar");
+  } catch (e) {                                                                                                   // último recurso (CORS): enlace de descarga directa
+    const a = document.createElement("a"); a.href = url; a.download = APK_NAME; document.body.appendChild(a); a.click(); a.remove();
+  }
+}
 
 /* La app mira directamente el ÚLTIMO release de GitHub (sin pasar por el bot):
    - versión / nombre / descripción: del archivo app-version.json del release (vale JSON o texto "Nombre: / Versión: / Descripción:");
@@ -2510,7 +2585,7 @@ async function updCheck(manual) {
   if (updBusy) return; updBusy = true;
   const row = $("rwUpd"), label = row.textContent; if (manual) row.textContent = "Buscando actualizaciones...";
   try {
-    const info = await ghLatest();
+    const info = await verLatest();
     if (!info || !info.version) throw new Error("sin versión");
     console.log("[update] app " + APP_VERSION + " · última publicada " + info.version);
     if (verCmp(info.version, APP_VERSION) > 0) { if (manual || (current !== "update" && updSkip !== info.version)) updOpen(info); }
@@ -2529,12 +2604,11 @@ $("rwUpd").onclick = () => updCheck(true);
 $("upLater").onclick = () => { if (updInfo) updSkip = updInfo.version; goBack(); };
 $("nuOk").onclick = () => goBack();
 $("upGo").onclick = async () => {
-  const b = $("upGo"); if (b.classList.contains("busy")) return; b.classList.add("busy"); b.textContent = "Actualizando...";
+  const b = $("upGo"); if (b.classList.contains("busy")) return; b.classList.add("busy"); b.textContent = "Descargando...";
   const info = updInfo || {};
-  if (/^https?:\/\//i.test(info.url || "")) { if (window.Native && typeof Native.installApk === "function") Native.installApk(info.url); else window.open(info.url, "_blank"); setTimeout(() => { b.classList.remove("busy"); b.textContent = "Actualizar"; }, 1500); return; }   // APK / página de descarga
-  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
-  try { if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) {}
-  location.replace(location.pathname + "?v=" + encodeURIComponent(info.version || Date.now()) + location.hash);   // vuelve a cargar la app ya actualizada
+  try { await updInstall(info, t => { b.textContent = t; }); }
+  catch (e) { toast("No se pudo descargar: " + String(e.message || e).slice(0, 80)); }
+  setTimeout(() => { b.classList.remove("busy"); b.textContent = "Actualizar"; }, 2500);
 };
 
 /* ---------- Ajustes (se guardan en el teléfono) ---------- */
@@ -2945,6 +3019,10 @@ $("kList").addEventListener("pointerdown", () => $("kSort").classList.remove("op
     const commit = !cancel && (Math.abs(d.m) > d.W * 0.3 || (Math.abs(d.m) > 30 && v > 0.45));
     finish(commit);
     swSwallow = true; setTimeout(() => { swSwallow = false; }, 60);
+  };
+  window.slideToList = function () {   // mismo deslizamiento que con el dedo, pero disparado por un tag
+    if (busy || d || current !== "menu") return false;
+    begin(1); d.m = 0; paint(0, false); void d.A.offsetWidth; finish(true); return true;
   };
   app.addEventListener("pointerup", end, true); app.addEventListener("pointercancel", end, true);
   app.addEventListener("click", e => { if (swSwallow) { e.stopPropagation(); e.preventDefault(); } }, true);

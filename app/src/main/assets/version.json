@@ -1,0 +1,6 @@
+{
+  "name": "App Para Hacer Cosas",
+  "version": "0.0.013",
+  "notes": "Cambios en la interfaz y nuevas pequeñas funciones\n- Al apretar un tag te llevará al buscador\n- El ID de un Embed se puede copiar al portapapeles",
+  "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk"
+}

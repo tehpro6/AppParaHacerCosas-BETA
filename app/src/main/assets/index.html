@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head>
+<html lang="es" data-eid="0"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=overlays-content">
 <meta name="color-scheme" content="dark">
@@ -10,8 +10,8 @@
 <title>Lista de Embeds</title>
 <!-- Lexend: se carga de Google Fonts y, si pones los .woff2 en assets/fonts (ver fonts/LEEME.txt), también funciona sin internet -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap">
 <style>
 /* ---------- Fuentes ---------- */
 @font-face{font-family:"Inter";font-weight:400;src:url(fonts/Inter-Regular.woff) format("woff")}
@@ -400,10 +400,49 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 .fm img.ft,.fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .fm img.ft{opacity:0;transition:opacity .3s}.fm img.ft.ok{opacity:1}
 .fm video{opacity:0;transition:opacity .35s}.fm video.on{opacity:1}
+/* Fade lateral del FYP (.fig "Menu Inicio_Vertical": Fade1 + Fade2 = rectángulos de 67 px en cada borde, negro 25 %, desenfoque progresivo
+   que nace nítido en el borde y se difumina hacia adentro). Va dentro de .fm: encima del video/imagen y debajo de los botones, textos y barra.
+   No afecta al reproductor "Al clickear embed" (#player), que no usa .fm. */
+.fm::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.25) 0,rgba(0,0,0,.235) calc(33*var(--u)),rgba(0,0,0,.125) calc(67*var(--u)),rgba(0,0,0,.063) calc(100*var(--u)),rgba(0,0,0,.023) calc(134*var(--u)),rgba(0,0,0,0) calc(170*var(--u))),
+    linear-gradient(270deg,rgba(0,0,0,.25) 0,rgba(0,0,0,.235) calc(33*var(--u)),rgba(0,0,0,.125) calc(67*var(--u)),rgba(0,0,0,.063) calc(100*var(--u)),rgba(0,0,0,.023) calc(134*var(--u)),rgba(0,0,0,0) calc(170*var(--u)))}
+
+/* ================= Zoom del embed (.fig "Al abrir embed MENU VERTICAL" + "PAUSE") =================
+   Fondo negro, el embed en el mismo sitio que en el FYP (y=109, alto hasta la barra), barra de progreso + tiempos y la pastilla pausa | velocidad. */
+#zoom{background:#000}
+#zoom.screen.on{animation:none}
+#zmStage{position:absolute;inset:0;overflow:hidden;touch-action:none;background:#000;-webkit-user-select:none;user-select:none}
+#zmBox{position:absolute;left:0;top:calc(109*var(--u));bottom:calc(137*var(--u));width:calc(412*var(--u));transform-origin:50% 50%;will-change:transform;background:#000}
+#zmBox video,#zmBox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+#zoom .back{left:calc(11*var(--u));top:calc(54*var(--u));z-index:5}
+#zmTrack{position:absolute;left:calc(20*var(--u));bottom:calc(123*var(--u));width:calc(371*var(--u));height:calc(14*var(--u));border-radius:calc(40*var(--u));background:rgba(217,217,217,.5);z-index:5;touch-action:none;cursor:pointer}
+#zmTrack::before{content:"";position:absolute;left:0;right:0;top:calc(-14*var(--u));bottom:calc(-14*var(--u))}
+#zmFill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:calc(40*var(--u));background:#d9d9d9}
+.zmT{position:absolute;bottom:calc(98*var(--u));height:calc(25*var(--u));font-weight:400;font-size:calc(20*var(--u));line-height:calc(25*var(--u));z-index:5;pointer-events:none}
+#zmPill{position:absolute;left:calc(161*var(--u));bottom:calc(66*var(--u));width:calc(90*var(--u));height:calc(45*var(--u));border-radius:calc(6*var(--u));background:rgba(217,217,217,.5);z-index:5}
+#zmPlay{position:absolute;left:calc(6*var(--u));top:calc(5*var(--u));width:calc(33*var(--u));height:calc(33*var(--u));border-radius:50%;background:rgba(217,217,217,.5);box-shadow:0 calc(4*var(--u)) calc(4*var(--u)) rgba(0,0,0,.25);cursor:pointer;transition:transform .15s}
+#zmPlay::after{content:"";position:absolute;inset:-6px}
+#zmPlay:active{transform:scale(.92)}
+#zmPlay i{position:absolute;top:calc(8.1*var(--u));width:calc(5.3*var(--u));height:calc(17*var(--u));border-radius:calc(2.5*var(--u));background:#d9d9d9}
+#zmPlay i:nth-child(1){left:calc(8.8*var(--u))}#zmPlay i:nth-child(2){left:calc(18.9*var(--u))}
+#zoom.ps #zmPlay i{display:none}
+#zmTri{display:none;position:absolute;left:calc(12*var(--u));top:calc(12*var(--u));width:calc(21*var(--u));height:calc(21*var(--u));background:#d9d9d9;clip-path:polygon(0 0,0 100%,100% 50%);pointer-events:none;z-index:1}
+#zoom.ps #zmTri{display:block}
+#zmDiv{position:absolute;left:calc(45*var(--u));top:calc(5*var(--u));width:calc(4*var(--u));height:calc(34*var(--u));border-radius:calc(7*var(--u));background:#d9d9d9}
+#zmSpB{position:absolute;left:calc(49*var(--u));top:0;width:calc(41*var(--u));height:100%;cursor:pointer}
+#zmSpB::after{content:"";position:absolute;inset:-6px -6px -6px 0}
+#zmSp{position:absolute;left:calc(6*var(--u));top:calc(8*var(--u));width:calc(23*var(--u));text-align:center;font-weight:600;font-size:calc(20*var(--u));line-height:calc(25*var(--u));text-shadow:0 calc(4*var(--u)) calc(4*var(--u)) rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+#zmSp.s1{left:calc(2*var(--u));width:calc(35*var(--u));font-size:calc(15*var(--u))}
+#zmSp.s2{left:calc(1*var(--u));width:calc(39*var(--u));font-size:calc(12.5*var(--u))}
+#zoom.img #zmTrack,#zoom.img .zmT,#zoom.img #zmPill{display:none}
 .fp{position:absolute;left:50%;top:50%;width:calc(138*var(--u));height:calc(138*var(--u));margin:calc(-69*var(--u)) 0 0 calc(-69*var(--u));border-radius:50%;background:rgba(217,217,217,.5);opacity:0;transform:scale(.8);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .fp i{position:absolute;top:calc(34*var(--u));width:calc(22*var(--u));height:calc(71*var(--u));border-radius:calc(25*var(--u));background:#d9d9d9}
 .fp i:nth-child(1){left:calc(37*var(--u))}.fp i:nth-child(2){left:calc(79*var(--u))}
 .fs.paused .fp{opacity:1;transform:none}
+.fol{position:absolute;left:calc(24*var(--u));bottom:calc(88.5*var(--u));width:calc(22*var(--u));height:calc(18*var(--u));z-index:3;cursor:pointer;display:none;transition:transform .15s}
+.fol.on,.fol.run{display:block}.fol:active{transform:scale(.9)}.fol.run{pointer-events:none}
+.fol svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .fav{position:absolute;left:calc(10*var(--u));bottom:calc(96*var(--u));width:calc(45*var(--u));height:calc(45*var(--u));border-radius:50%;object-fit:cover;background:#202c5c}
 .fti{position:absolute;left:calc(10*var(--u));bottom:calc(66*var(--u));width:calc(340*var(--u));height:calc(25*var(--u));line-height:calc(25*var(--u));font-weight:400;font-size:calc(20*var(--u));white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .fti .lk,#xName .lk{color:var(--link);cursor:pointer}
@@ -595,6 +634,12 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 #kSort b.on{opacity:1;background:rgba(217,217,217,.14)}
 #kSort b:nth-child(1){top:calc(14*var(--u))}#kSort b:nth-child(2){top:calc(47*var(--u))}#kSort b:nth-child(3){top:calc(80*var(--u))}#kSort b:nth-child(4){top:calc(113*var(--u))}
 
+/* ===== Botón Seguir bajo el usuario (detalle, MAS, comentarios) ===== */
+.fbtn{position:absolute;top:calc(77*var(--u));width:calc(128*var(--u));height:calc(40*var(--u));border-radius:calc(12*var(--u));background:#d9d9d9;color:#000;text-align:center;font:700 calc(18*var(--u))/calc(40*var(--u)) Inter,system-ui,sans-serif;cursor:pointer;transition:transform .12s,background .2s,color .2s}
+.fbtn:active{transform:scale(.95)}.fbtn.on{background:rgba(217,217,217,.3);color:#fff}
+#dFb{left:calc(106*var(--u))}#xFb{left:calc(129*var(--u))}
+#detail .user,#xUser{height:calc(120*var(--u))}#detail .user.nofb,#xUser.nofb{height:calc(90*var(--u))}
+#detail #dTags{margin-top:calc(2*var(--u))}#xTags{margin-top:calc(2*var(--u))}
 /* ===== Mejoras de interfaz (aditivas; no cambian las medidas del .fig) ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{touch-action:manipulation}
@@ -792,7 +837,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 #list.tagin{animation:tagin .28s cubic-bezier(.22,.8,.25,1)}
 .cp{cursor:pointer;width:max-content;max-width:100%}.cpd{animation:cpd .35s ease-out}@keyframes cpd{0%{opacity:.35}100%{opacity:1}}
 #tpMsg{position:absolute;left:calc(30*var(--u));right:calc(30*var(--u));top:calc(330*var(--u));text-align:center;font:700 calc(20*var(--u))/1.3 Inter,system-ui,sans-serif;white-space:pre-line;display:none;opacity:.85}
-</style></head></style></head>
+</style></head>
 <body>
 <div id="app">
 
@@ -800,7 +845,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <section id="splash" class="screen on"><img src="img/logo.png" alt=""></section>
 
   <!-- Menu Inicio_Vertical (FYP de embeds random) -->
-  <section id="menu" class="screen bg-main" data-tabs="emb" data-bar>
+  <section id="menu" class="screen bg-main" data-tabs="emb" data-bar="">
     <div id="mnScrim"></div>
     <div id="mnSheet"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o" id="mnDl" style="top:calc(90*var(--u))">Descargar video</div><div class="o" id="mnMsg" style="top:calc(147*var(--u))">Ir al mensaje original</div><div class="o" id="mnIg" style="top:calc(204*var(--u))">Ignorar embed</div></div>
     <div id="ownScrim"></div>
@@ -815,19 +860,19 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div class="fTm" id="fTc">0:00</div><div class="fTm" id="fTd">0:00</div>
     <div id="fProg"><i></i></div>
     <div id="fSheet"><div id="fSin">
-      <div id="xId"></div><div id="xName" class="lx" style="letter-spacing:0"></div><div id="xBy"></div><div id="xTags"></div>
+      <div id="xId"></div><div id="xName" class="lx" style="letter-spacing:0"></div><div id="xBy"></div>
       <div id="xRow">
         <img class="xi" id="xH" src="img/heart.png" alt=""><div class="xn" id="nH">0</div>
         <img class="xi" id="xD" src="img/icon6.png" alt=""><div class="xn" id="nD">0</div>
         <img class="xi" id="xC" src="img/comment.png" alt=""><div class="xn" id="nC">0</div>
         <img class="xi" id="xS" src="img/share.png" alt=""><div class="xn" id="nS">0</div>
       </div>
-      <div id="xUser"><img id="xAv" src="img/logo.png" alt=""><div id="xNick" class="lx" style="letter-spacing:0"></div><div id="xAt" class="lx" style="letter-spacing:0"></div><div id="xJoin"></div></div>
+      <div id="xUser"><img id="xAv" src="img/logo.png" alt=""><div id="xNick" class="lx" style="letter-spacing:0"></div><div id="xAt" class="lx" style="letter-spacing:0"></div><div id="xJoin"></div><div class="fbtn" id="xFb">Seguir</div></div><div id="xTags"></div>
     </div></div>
   </section>
 
   <!-- Inicio de sesión con Discord: "Crear Cuenta" (primera vez) y "SINCUENTA" (pestaña Cuenta) -->
-  <section id="login" class="screen bg-main" data-tabs="cta" data-bar>
+  <section id="login" class="screen bg-main" data-tabs="cta" data-bar="">
     <img class="tico" id="lgUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="lgGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div id="lgT" class="ttl">Inicie sesión aquí</div>
     <div class="dbtn" id="lgDiscord"><img src="img/discord.png" alt=""><span>Iniciar sesión con<br>Discord</span></div>
@@ -837,9 +882,9 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
 
   <!-- Cuenta -->
-  <section id="account" class="screen bg-main" data-tabs="cta" data-bar>
+  <section id="account" class="screen bg-main" data-tabs="cta" data-bar="">
     <img class="tico" id="acUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
-    <div class="back flat" id="acBack" data-back></div>
+    <div class="back flat" id="acBack" data-back=""></div>
     <div id="acScroll"><div class="acw" id="acW">
       <div id="acBanner"></div>
       <img id="acAv" src="img/logo.png" alt="">
@@ -856,24 +901,24 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
 
   <!-- Eventos -->
-  <section id="events" class="screen bg-main" data-bar>
+  <section id="events" class="screen bg-main" data-bar="">
     <div id="evT">Aún no hay eventos disponibles...</div>
   </section>
 
   <!-- Notificaciones (menú: Embeds / Actividad) / NotificacionesSIN CUENTA -->
-  <section id="notifs" class="screen bg-main" data-bar>
-    <div class="back blue" data-back></div>
+  <section id="notifs" class="screen bg-main" data-bar="">
+    <div class="back blue" data-back=""></div>
     <div class="hdr" id="nfH">Notificaciones</div>
     <img class="tico" id="ntGear" src="img/gear.png" alt="" style="left:calc(354*var(--u));display:block">
-    <div class="nfCat" id="nfCatEmb"><div class="ct">Embeds</div><div class="cn" id="nfCntEmb"></div><img class="cv" src="img/logo.png" alt=""><div class="cs">Nuevo embed publicado!</div></div>
-    <div class="nfCat" id="nfCatAct"><div class="ct">Actividad</div><div class="cn" id="nfCntAct"></div><img class="cv" id="nfAvAct" src="img/logo.png" alt=""><div class="cs" id="nfPrevAct">Aún no hay actividad</div></div>
+    <div class="nfCat" id="nfCatEmb" style="top: calc(93*var(--u)); left: calc(7*var(--u)); width: calc(396*var(--u)); background-color: rgb(23, 28, 94);"><div class="ct">Embeds</div><div class="cn" id="nfCntEmb"></div><img class="cv" src="img/logo.png" alt=""><div class="cs" style="width: calc(317*var(--u));">Nuevo embed publicado!</div></div>
+    <div class="nfCat" id="nfCatAct" style="width: calc(396*var(--u)); left: calc(7*var(--u)); top: calc(200*var(--u)); background-color: rgb(23, 28, 94);"><div class="ct">Actividad</div><div class="cn" id="nfCntAct"></div><img class="cv" id="nfAvAct" src="img/logo.png" alt="" style="opacity: 1;"><div class="cs" id="nfPrevAct">Aún no hay actividad</div></div>
     <div id="nfNo">Requieres iniciar sesión</div>
     <div class="dbtn" id="nfBtn"><img src="img/discord.png" alt=""><span>Iniciar sesión con<br>Discord</span></div>
   </section>
 
   <!-- Actividad: lo que pasa con tus embeds (corazones, comentarios, copias, seguidores) -->
-  <section id="activity" class="screen bg-main" data-bar>
-    <div class="back blue" data-back></div>
+  <section id="activity" class="screen bg-main" data-bar="">
+    <div class="back blue" data-back=""></div>
     <div class="hdr" id="atH">Actividad</div>
     <img class="tico" id="atGear" src="img/gear.png" alt="" style="left:calc(354*var(--u));display:block">
     <div id="nfMark">Marcar leídas</div>
@@ -882,8 +927,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
 
   <!-- Embeds: Nuevos + Top (por veces que se usó el mismo enlace) -->
-  <section id="top" class="screen bg-main tn" data-bar>
-    <div class="back blue" data-back></div>
+  <section id="top" class="screen bg-main tn" data-bar="">
+    <div class="back blue" data-back=""></div>
     <div class="hdr" id="tpH">Embeds</div>
     <img class="tico" id="tpGear" src="img/gear.png" alt="" style="left:calc(354*var(--u));display:block">
     <div id="tpTabs"><b class="on" data-s="new">Nuevos</b><b data-s="top">Top</b></div>
@@ -893,7 +938,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
 
   <!-- Lista de Embeds / carga / CargaFallida -->
-  <section id="list" class="screen bg-main" data-tabs="bus" data-bar>
+  <section id="list" class="screen bg-main" data-tabs="bus" data-bar="">
     <div id="listScroll"><div id="grid"></div><div id="more"><img src="img/spinner.png" alt=""></div></div>
     <div id="sbTrack"><div id="sbThumb"></div></div>
     <div id="state">
@@ -907,7 +952,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div id="pkSw"><b class="on" data-s="all" role="button" aria-label="Embeds"><img src="img/tab_embeds.png" alt=""></b><b data-s="fav" role="button" aria-label="Favoritos"><img src="img/tab_fav.png" alt=""></b></div>
     <div class="search"><input id="q" type="text" placeholder="Buscar..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
     <img class="tico" id="lsUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="lsGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
-    <div class="back blue" id="listBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"/></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"/><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"/><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"/></g></svg></div>
+    <div class="back blue" id="listBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"></rect></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"></rect><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"></rect><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"></rect></g></svg></div>
   </section>
 
   <!-- Al Abrir Un Embed de la lista / Al abrir texto de más / Despues de deslizar -->
@@ -920,7 +965,6 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
         <div class="eid" id="dId"></div>
         <div class="name lx" id="dName"></div>
         <div class="by" id="dBy"></div>
-        <div id="dTags"></div>
         <div class="dstat" id="dStat">
           <img class="di" id="dsH" src="img/heart.png" alt="" style="left:calc(14*var(--u));width:calc(36*var(--u))"><div class="n" id="dnH" style="left:calc(55*var(--u))">0</div>
           <img class="di" id="dsD" src="img/icon6.png" alt="" style="left:calc(97*var(--u));width:calc(36*var(--u))"><div class="n" id="dnD" style="left:calc(138*var(--u))">0</div>
@@ -933,7 +977,9 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
           <div class="nick lx" id="dNick"></div>
           <div class="at lx" id="dAt"></div>
           <div class="join" id="dJoin"></div>
+          <div class="fbtn" id="dFb">Seguir</div>
         </div>
+        <div id="dTags"></div>
         <div class="dacts">
           <div class="act a1" id="dOpen"><img src="img/discord.png" alt=""><div>Mensaje original</div></div>
           <div class="act a2" id="dDl"><img src="img/download.png" alt=""><div id="dDlTx">Descargar vídeo</div></div>
@@ -946,7 +992,16 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div class="fade top" style="background:var(--navy)"></div>
     <div class="fade bot" id="dFadeB" style="background:var(--navy)"></div>
     <div class="search"><input id="q2" type="text" placeholder="Buscar..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
-    <div class="back flat" id="detBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"/></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"/><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"/><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"/></g></svg></div>
+    <div class="back flat" id="detBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"></rect></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"></rect><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"></rect><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"></rect></g></svg></div>
+  </section>
+
+  <!-- Al abrir embed MENU VERTICAL (zoom del embed: se entra separando dos dedos en el FYP; se sale juntándolos o con retroceder) -->
+  <section id="zoom" class="screen bg-black">
+    <div id="zmStage"><div id="zmBox"></div></div>
+    <div class="back flat" id="zmBack" data-back=""></div>
+    <div id="zmTrack"><div id="zmFill"></div></div>
+    <div class="zmT lx" id="zmTc" style="left:calc(20*var(--u))">0:00</div><div class="zmT lx" id="zmTd" style="right:calc(21*var(--u));text-align:right">0:00</div>
+    <div id="zmPill"><div id="zmPlay" role="button" aria-label="Pausar / reanudar"><i></i><i></i></div><div id="zmTri"></div><div id="zmDiv"></div><div id="zmSpB" role="button" aria-label="Velocidad"><div id="zmSp" class="lx">1x</div></div></div>
   </section>
 
   <!-- Al clickear embed -->
@@ -954,7 +1009,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div class="media" id="pMedia"></div>
     <div class="err lx" id="pErr">No se pudo reproducir<small>Toca para reportar el problema</small></div>
     <div class="fade top"></div>
-    <div class="back flat" id="plBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"/></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"/><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"/><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"/></g></svg></div>
+    <div class="back flat" id="plBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"></rect></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"></rect><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"></rect><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"></rect></g></svg></div>
     <div class="track" id="pTrack"><div class="fill" id="pFill"></div></div>
     <div id="plDots"><i></i><i></i><i></i></div>
     <div id="opScrim"></div>
@@ -972,7 +1027,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
       <img class="pv" id="cPv" alt=""><img class="vi" src="img/video.png" alt="">
       <div id="cOpts"><div class="cop" id="cOpG">Agregar video<br>de su galería<small>máx. 10 MB</small></div><div class="cop" id="cOpL">Copiar enlace</div></div>
       <textarea id="cUrl" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Pegue el enlace aquí"></textarea>
-      <div id="cFn"></div><input type="file" id="cFile" accept="video/*" hidden>
+      <div id="cFn"></div><input type="file" id="cFile" accept="video/*" hidden="">
     </div>
     <div id="cIA"><i></i>Mierd-IA (hecho con inteligencia artificial)</div>
     <input id="cTg" maxlength="120" placeholder="Más tags (ej: Semi-IA, Meme)" spellcheck="false" autocomplete="off">
@@ -999,7 +1054,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
       <img class="ic press" id="kGal" src="img/gallery.png" alt="">
       <div id="kSend"></div>
     </div>
-    <input type="file" id="kFile" accept="image/*" hidden>
+    <input type="file" id="kFile" accept="image/*" hidden="">
     <div id="kEmoji"><div class="et">Emojis</div><div id="kGrid"></div></div>
   </section>
   <!-- Hay una actualización: se abre al iniciar la app o desde Ajustes -> Actualizar la app -->
@@ -1014,7 +1069,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
   <!-- No hay actualizaciones disponibles (Ajustes -> Actualizar la app) -->
   <section id="noupdate" class="screen bg-main">
-    <div class="back flat" data-back></div>
+    <div class="back flat" data-back=""></div>
     <div class="upT">Todo al día</div>
     <div class="upN" id="nuName">App Para Hacer Cosas</div>
     <div class="upV" id="nuVer">Versión: -</div>
@@ -1024,7 +1079,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
   <!-- Ajustes (engranaje) -->
   <section id="settings" class="screen bg-main">
-    <div class="back flat" data-back></div>
+    <div class="back flat" data-back=""></div>
     <div class="hd lx">Ajustes</div>
     <div class="ajl">
       <div class="ln"></div>
@@ -1051,8 +1106,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
 
   <!-- Buscar usuario (lupa) -->
-  <section id="usearch" class="screen bg-main" data-bar>
-    <div class="back flat" data-back></div>
+  <section id="usearch" class="screen bg-main" data-bar="">
+    <div class="back flat" data-back=""></div>
     <div class="search"><input id="uq" type="text" placeholder="Buscar usuario..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
     <img class="tico" id="usGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div id="usList"></div>
@@ -1060,8 +1115,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   </section>
 
   <!-- Seguidores / Amigues (desde los contadores de la cuenta) -->
-  <section id="social" class="screen bg-main" data-bar>
-    <div class="back flat" data-back></div>
+  <section id="social" class="screen bg-main" data-bar="">
+    <div class="back flat" data-back=""></div>
     <div class="hd lx" id="scTitle">Seguidores</div>
     <div id="scTabs"><b data-s="friends">Amigues</b><b data-s="followers" class="on">Seguidores</b></div>
     <div id="scList"></div>
@@ -1070,7 +1125,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 
   <!-- Configuración de usuario -->
   <section id="uconfig" class="screen bg-main">
-    <div class="back flat" data-back></div>
+    <div class="back flat" data-back=""></div>
     <div class="hd lx">Configuración</div>
     <div id="ucBanner"></div>
     <img id="ucAv" src="img/logo.png" alt="">
@@ -1082,7 +1137,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div class="ucl lx" id="ucL3">Cambiar banner</div>
     <div class="ucb" id="ucB2"><img src="img/gallery.png" alt=""></div>
     <div id="ucOut" class="lx">Cerrar sesión</div>
-    <input type="file" id="ucFile" accept="image/*" hidden>
+    <input type="file" id="ucFile" accept="image/*" hidden="">
   </section>
 
 <style id="shCss">
@@ -1305,6 +1360,7 @@ function navMark() {   // resalta el botón de la barra de la pantalla actual
 function goBack() {
   if (rpOn) { rpClose(); return true; }
   if (shCtx) { shClose(); return true; }
+  if (current === "zoom") { zmExit(false); return true; }   // zoom del embed -> Menu Inicio_Vertical
   if (current === "list" && pickMode) { exitPick(); show(stack.pop() || "comments", false); return true; }
   if (current === "menu" && ($("menu").classList.contains("hold") || $("menu").classList.contains("ownop"))) { holdOff(); return true; }
   if (current === "social") {   // vuelve a la cuenta de la que vino (se vuelve a pintar: pudo cambiar al entrar a un perfil desde la lista)
@@ -1558,6 +1614,7 @@ function fillDetail(it, d) {
   $("dJoin").style.display = d.joined_at ? "" : "none";
   if (d.avatar) $("dAv").src = d.avatar;
   { const tk = fillDetail._t = (fillDetail._t || 0) + 1; apBind(uidOf(d, it), a => { if (tk !== fillDetail._t) return; if (a.nick) { $("dBy").textContent = "by " + a.nick; $("dNick").textContent = a.nick; } if (a.avatar) $("dAv").src = a.avatar; }); }
+  fbSet("dFb", uidOf(d, it));
   $("dOpen").style.display = d.message_url ? "" : "none";
   $("dCopy").style.display = d.content != null || d.message_url ? "" : "none";
   { const t = $("dTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }, true); if (tb) t.appendChild(tb); }
@@ -2390,12 +2447,119 @@ function fTitle(d) {
   el.innerHTML = esc(sh.text) + ' <span class="lk">más</span>';
   el.querySelector(".lk").onclick = e => { e.stopPropagation(); if (d === F.sl) fExpand(); };
 }
+/* ===== Botón Seguir (+) sobre la foto del autor — animación convertida de "follow.xml" (Alight Motion 1080x1080, 25 fps) =====
+   Los tiempos de cada keyframe del .xml son fracción de la duración de su capa; aquí ya van en ms. 1 u de diseño = 8,27 px de la escena.
+   Insignia (rect. redondeado) con "+" -> se encoge girando 180° -> reaparece con un check rojo y una explosión de 13 círculos -> se desvanece. */
+const FOL = new Map(), FOLP = new Map();   // uid -> ¿ya lo sigo?  /  cargas en curso
+const FOLT = 1740;                          // ms: fin de la animación (el grupo termina de desvanecerse)
+function folBez(x1, y1, x2, y2) {
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1, t = x;
+    for (let i = 0; i < 24; i++) { const cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t; if (cx < x) a = t; else b = t; t = (a + b) / 2; }
+    return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t; };
+}
+const FK = {   // [ms, valor, easing hacia este keyframe]
+  g: [[1380, 1], [1740, 0, folBez(0, .7458866, .64605093, 1)]],
+  s: [[220, 1], [620, 0, folBez(.4456688, 0, .703121, 1)], [660, 0], [1420, 1.019608, folBez(.18681528, -.041786373, .24248405, 1.2298249)]],
+  r: [[20, 0], [620, 180, folBez(.7768153, 0, .6990446, 1)]],
+  pr: [[20, 0], [620, -31.829254, folBez(.5211166, 0, .5075159, 1)]],
+  c3: [[260, 15], [740, 26, folBez(.3580255, 0, .7275796, 1)]],
+  c4: [[260, 15], [740, 26, folBez(.36, 0, .73, 1)]],
+  cs: [[340, .58], [660, 0, folBez(.19904459, 0, .6888535, 1)]],
+  co: [[460, 1], [860, 0]],
+  cd: [[20, 171], [380, 317], [740, 133, folBez(1, 0, .72484076, 1)]]
+};
+const folK = (T, k) => { if (T <= k[0][0]) return k[0][1];
+  for (let i = 1; i < k.length; i++) if (T <= k[i][0]) { const p = k[i - 1], q = k[i], u = (T - p[0]) / (q[0] - p[0]); return p[1] + (q[1] - p[1]) * (q[2] ? q[2](u) : u); }
+  return k[k.length - 1][1]; };
+const FCOL = [[0, 217, 217, 217], [700, 217, 217, 217], [940, 255, 181, 181], [1420, 255, 255, 255]];   // gris del diseño -> rosa -> blanco
+function folFill(T) { let i = 1; while (i < FCOL.length - 1 && T > FCOL[i][0]) i++; const p = FCOL[i - 1], q = FCOL[i], u = Math.max(0, Math.min(1, (T - p[0]) / (q[0] - p[0])));
+  return "rgb(" + [1, 2, 3].map(j => Math.round(p[j] + (q[j] - p[j]) * u)).join(",") + ")"; }
+const FN = 13;
+let folRnd = [];   // dispersión aleatoria (scatter): ángulo, distancia y tamaño distintos por copia, nuevos en cada animación
+function folReroll() { folRnd = Array.from({ length: FN }, () => ({ a: Math.random() * Math.PI * 2, r: .3 + Math.random() * .7, s: .55 + Math.random() * .6 })); }
+folReroll();
+function folHTML() {
+  let c = ""; for (let i = 0; i < FN; i++) c += '<circle r="50" fill="' + (i % 2 ? "#ff9898" : "#ff4444") + '"/>';
+  return '<svg viewBox="-91 -74.5 182 149"><g class="flfg"><g class="flfr"><g class="flfc" display="none">' + c + '</g>' +
+    '<rect class="flfb" x="-76.5" y="-60.5" width="153" height="121" rx="38" ry="38" fill="#d9d9d9"/>' +
+    '<g class="flfp"><rect x="-10" y="-35" width="20" height="70" rx="8" fill="#2b84a4"/><rect x="-10" y="-35" width="20" height="70" rx="8" fill="#2b84a4" transform="rotate(90)"/></g>' +
+    '<g class="flf3" display="none" transform="translate(-12.3 -1.8) scale(.98913) rotate(21.951)"><rect x="-10" y="-46" width="20" height="92" rx="10" ry="10" fill="#ff4444"/>' +
+    '<g class="flf4" transform="translate(0 -36) rotate(-58)"><rect x="-10" y="-10" width="20" height="65" rx="10" ry="10" fill="#ff4444"/></g></g></g></g></svg>';
+}
+function folDraw(svg, T) {
+  const q = s => svg.querySelector(s), R = q(".flfr");
+  q(".flfg").setAttribute("opacity", T >= FOLT ? 0 : folK(T, FK.g));
+  R.setAttribute("transform", "scale(" + folK(T, FK.s) + ") rotate(" + folK(T, FK.r) + ")");
+  q(".flfb").setAttribute("fill", folFill(T));
+  const P = q(".flfp"); P.setAttribute("display", T < 639 ? "" : "none"); P.setAttribute("transform", "rotate(" + folK(T, FK.pr) + ")");
+  const L = T - 680, k3 = q(".flf3");
+  k3.setAttribute("display", L >= 0 ? "" : "none");
+  if (L >= 0) { const r3 = Math.min(10, folK(L, FK.c3)), r4 = Math.min(10, folK(L, FK.c4)), a = k3.firstChild, b = q(".flf4").firstChild;
+    a.setAttribute("rx", r3); a.setAttribute("ry", r3); b.setAttribute("rx", r4); b.setAttribute("ry", r4); }
+  const C = q(".flfc"), on = L >= 0 && L <= 879; C.setAttribute("display", on ? "" : "none");
+  if (on) { const rad = folK(L, FK.cd), sc = folK(L, FK.cs), op = folK(L, FK.co);
+    [...C.children].forEach((c, i) => { const w = folRnd[i], d = rad * w.r; c.setAttribute("transform", "translate(" + (.0665 + Math.cos(w.a) * d).toFixed(1) + " " + (-1.467 + Math.sin(w.a) * d).toFixed(1) + ") scale(" + (sc * w.s).toFixed(3) + ")"); c.setAttribute("opacity", op); }); }
+}
+function folPlay(el, done) {
+  folReroll(); const svg = el.querySelector("svg"), t0 = performance.now(); let id = 0;
+  const step = now => { const T = now - t0; if (T >= FOLT) { folDraw(svg, FOLT); if (done) done(); return; } folDraw(svg, T); id = requestAnimationFrame(step); };
+  id = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(id);
+}
+function folSet(id, on) { if (id == null || id === "") return; FOL.set(String(id), !!on); folSyncAll(); }
+function folSync(d) {
+  const el = d.querySelector(".fol"); if (!el || el.classList.contains("run")) return;
+  const id = d._fid ? d._fid() : "", on = !!id && !fOwn(d._it) && !apMe(id) && FOL.get(id) === false;
+  if (on && !el.classList.contains("on")) { const sv = el.querySelector("svg"); if (sv) folDraw(sv, 0); }
+  el.classList.toggle("on", on);
+}
+function folSyncAll() { [...fS.children].forEach(d => { if (d._it) folSync(d); }); fbSyncAll(); }
+/* botón "Seguir" del diseño (detalle / MAS / comentarios): oculto si el autor eres tú */
+const FB = ["dFb", "xFb"];
+function fbSync(k) {
+  const b = $(k); if (!b) return; const id = b._id, me = !id || apMe(id), on = !me && FOL.get(id) === true;
+  b.style.display = me ? "none" : ""; b.parentNode.classList.toggle("nofb", me);
+  b.textContent = on ? "Siguiendo" : "Seguir"; b.classList.toggle("on", on);
+}
+function fbSyncAll() { FB.forEach(fbSync); }
+function fbSet(k, id) { const b = $(k); b._id = id ? String(id) : ""; if (b._id && !apMe(b._id)) folLoad(b._id); fbSync(k); }
+FB.forEach(k => { $(k).onclick = async e => {
+  e.stopPropagation(); const id = $(k)._id; if (!id) return;
+  if (!(Bot.auth && Bot.auth.user)) { try { await Bot.follow(id, true); } catch (er) { if (!er.needLogin) toast(errMsg(er)); } return; }
+  const was = FOL.get(id) === true; folSet(id, !was);
+  try { const r = await Bot.follow(id, !was); if (r && typeof r.is_following === "boolean") folSet(id, r.is_following); }
+  catch (er) { folSet(id, was); if (!er.needLogin) toast(errMsg(er)); }
+}; });
+function folLoad(id) {   // ¿ya sigo a este autor? (usa la misma cola con límite que las fotos de perfil)
+  if (FOL.has(id) || FOLP.has(id)) return;
+  FOLP.set(id, 1); apQ.push(async () => { try { const r = await Bot.userProfile(id); if (!FOL.has(id)) FOL.set(id, !!(r && r.is_following)); } catch (e) {} FOLP.delete(id); folSyncAll(); }); apPump();
+}
+function folInit(d, it) {
+  const el = document.createElement("div"); el.className = "fol"; el.innerHTML = folHTML(); d.appendChild(el);
+  const svg = el.querySelector("svg"); folDraw(svg, 0);
+  d._fid = () => uidOf(d._d || {}, it);
+  const id0 = d._fid(); if (id0 && !fOwn(it)) folLoad(id0);
+  el.onclick = async e => {
+    e.stopPropagation(); const id = d._fid(); if (!id || el.classList.contains("run")) return;
+    if (!(Bot.auth && Bot.auth.user)) { try { await Bot.follow(id, true); } catch (er) { if (!er.needLogin) toast(errMsg(er)); } return; }   // sin sesión: solo pide iniciarla
+    el.classList.add("run");
+    let stop = () => {}; const anim = new Promise(res => { stop = folPlay(el, res); });
+    let ok = true;
+    try { const r = await Bot.follow(id, true); if (r && typeof r.is_following === "boolean") ok = r.is_following; }
+    catch (er) { ok = false; if (!er.needLogin) toast(errMsg(er)); }
+    if (!ok) { stop(); folDraw(svg, 0); el.classList.remove("run"); folSync(d); return; }   // falló: vuelve el "+"
+    await anim;
+    el.classList.remove("run"); folSet(id, true);   // ya lo sigues: el botón desaparece
+  };
+  folSync(d);
+}
 function fSlide(it) {
   const d = document.createElement("div"); d.className = "fs"; d._it = it;
   d.innerHTML = '<div class="fm"><img class="ft" alt=""></div><div class="fp"><i></i><i></i></div><img class="fav" src="img/logo.png" alt=""><div class="fti lx"></div><div class="fby"></div>' +
     '<img class="fi f-h" src="img/heart.png" alt=""><div class="fc c-h"></div><img class="fi f-d" src="img/icon6.png" alt=""><div class="fc c-d"></div><img class="fi f-c" src="img/comment.png" alt=""><div class="fc c-c"></div><img class="fi f-s" src="img/share.png" alt=""><div class="fc c-s"></div>' +
     '<img class="fi f-f" src="img/favorito.png" alt="Guardar en favoritos"><div class="fc c-f"></div><img class="fi f-o" src="img/opciones.png" alt="Opciones">';
   setThumb(d.querySelector(".ft"), it); if (it._pre) d._d = it._pre;
+  folInit(d, it);
   { const tb = tagBox(it, true); if (tb) d.appendChild(tb); }
   d.querySelector(".fby").textContent = "by " + (it.username || "User");
   apBind(uidOf(it), a => { d._ap = a; if (a.nick) d.querySelector(".fby").textContent = "by " + a.nick; if (a.avatar) d.querySelector(".fav").src = a.avatar; });
@@ -2470,7 +2634,7 @@ function fStop() {
   const pg = $("fProg"); if (pg) { pg.style.display = "none"; pg.firstElementChild.style.width = "0"; } $("menu").classList.remove("pg"); ["fProg", "fTc", "fTd"].forEach(id => { $(id).style.opacity = ""; }); $("fTc").textContent = $("fTd").textContent = "0:00";
 }
 /* El video del menú solo suena/se mueve mientras se ve el menú (o los comentarios encima). Si cargas y sales antes de que termine, igual termina de cargar, pero queda en pausa. */
-const fCanPlay = () => !document.hidden && (current === "menu" || (current === "comments" && F.k));
+const fCanPlay = () => !document.hidden && (current === "menu" || current === "zoom" || (current === "comments" && F.k));
 function fPlay(sl, m) {
   if (!m || !m.url || m.isImage) return;
   const v = document.createElement("video"), it = sl._it;
@@ -2483,7 +2647,7 @@ function fPlay(sl, m) {
     if (retried) { if (S.noMedia && F.sl === sl) fDrop(sl); return; } retried = true;
     try { const d = await api("/api/embeds/" + it.id + "?fresh=1", 2); if (F.vid !== v) return; v.src = d.media.url; if (fCanPlay()) v.play().catch(() => {}); } catch (e) {}
   };
-  v.src = m.url; sl.querySelector(".fm").appendChild(v); F.vid = v;
+  v.src = m.url; sl.querySelector(".fm").appendChild(v); F.vid = v; if (current === "zoom" && F.sl === sl) zmAttach();
   if (fCanPlay()) v.play().catch(() => { v.muted = true; F.mutedByForce = true; v.play().catch(() => {}); });
 }
 /* alto exacto en píxeles enteros: con alto fraccionario cada embed se corría un poco y se veía el de arriba */
@@ -2616,6 +2780,7 @@ function fExpand() {
   $("xNick").textContent = d.nickname || d.global_name || it.username || "Usuario";
   $("xAt").textContent = "@" + (d.user_username || it.username || "usuario");
   { const ap = a => { if (F.sl !== sl) return; if (a.nick) { $("xBy").textContent = "by " + a.nick; $("xNick").textContent = a.nick; } if (a.avatar) $("xAv").src = a.avatar; }; apBind(uidOf(d, it), ap); }
+  fbSet("xFb", uidOf(d, it));
   $("xJoin").textContent = d.joined_at ? "Unido el " + dmy(d.joined_at, true) : ""; $("xJoin").style.display = d.joined_at ? "" : "none";
   F.x = true; $("menu").classList.add("x"); fSyncH(); fS.scrollTop = F.idx * fS.clientHeight;
 }
@@ -2646,8 +2811,8 @@ function fOnShow(id) {
   if (id === "notifs") nfHubOpen();
   if (id === "activity") nfOpen();
   if (id !== "player" && vid) vid.pause();
-  if (id !== "menu") { if (F.vid) F.vid.pause(); }
-  else { if (F.vid && fCanPlay()) F.vid.play().catch(() => {}); if (F.sl) fSocial(F.sl); }
+  if (id !== "menu") { if (F.vid && id !== "zoom") F.vid.pause(); }   // el zoom sigue reproduciendo el mismo video
+  else { if (F.vid && fCanPlay() && !F.zkeep) F.vid.play().catch(() => {}); if (F.sl) fSocial(F.sl); }
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => [...fS.children].forEach(fTitle));
 
@@ -2733,7 +2898,7 @@ function openAccount(nopush, other) {
     if (acOther) apBind(u.id, a => { if (run !== acRun || !acOther) return; if (a.nick) $("acNick").textContent = a.nick; if (a.avatar) $("acAv").src = a.avatar; });
     { const b = bannerOf(p, u.id); $("acBanner").style.backgroundImage = b ? "url(" + b + ")" : ""; }
     const j = p.joined_at || u.since; $("acJoin").textContent = j ? "Unido el " + dmy(j, true) : "";
-    if (acOther) acFollowUI(!!p.is_following);
+    if (acOther) { acFollowUI(!!p.is_following); if (typeof p.is_following === "boolean") folSet(acOther.id, p.is_following); }
     acLocal();
     if (Array.isArray(p.embeds)) acMineSet(p.embeds); else if (!acOther) loadMine(u);
   }).catch(() => { if (run !== acRun) return; if (u.since) $("acJoin").textContent = "En la app desde " + dmy(u.since, true); if (!acOther) loadMine(u); });
@@ -2780,9 +2945,9 @@ $("lgDiscord").onclick = doLogin;
 $("lgSkip").onclick = () => { try { localStorage.setItem("login_skipped", "1"); } catch (e) {} loginStop(); if (!appStarted) enterApp(); else show(stack.pop() || "menu", false); };
 $("acOut").onclick = async () => {
   if (!acOther) { openConfig(); return; }
-  const was = !!acOther.is_following; acFollowUI(!was);
-  try { const r = await Bot.follow(acOther.id, !was); if (typeof r.is_following === "boolean") acFollowUI(r.is_following); if (r.followers != null) $("stS").textContent = "Seguidores:\n" + num(r.followers); }
-  catch (e) { acFollowUI(was); if (!e.needLogin) toast(errMsg(e)); }
+  const was = !!acOther.is_following; acFollowUI(!was); folSet(acOther.id, !was);
+  try { const r = await Bot.follow(acOther.id, !was); if (typeof r.is_following === "boolean") acFollowUI(r.is_following); folSet(acOther.id, typeof r.is_following === "boolean" ? r.is_following : !was); if (r.followers != null) $("stS").textContent = "Seguidores:\n" + num(r.followers); }
+  catch (e) { acFollowUI(was); folSet(acOther.id, was); if (!e.needLogin) toast(errMsg(e)); }
 };
 
 /* ---------- Actualizaciones ----------
@@ -3060,7 +3225,7 @@ const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").c
   fS.addEventListener("click", e => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
   let wl = 0;   // rueda del mouse / trackpad: un embed por impulso
   fS.addEventListener("wheel", e => {
-    if (!lock()) return; e.preventDefault(); const n = Date.now(); if (n < wl || Math.abs(e.deltaY) < 6) return; wl = n + 520;
+    if (!lock() || e.ctrlKey) return; e.preventDefault(); const n = Date.now(); if (n < wl || Math.abs(e.deltaY) < 6) return; wl = n + 520;
     snapTo((anim ? tgt : Math.round(fS.scrollTop / H())) + (e.deltaY > 0 ? 1 : -1), 300);
   }, { passive: false });
 })();
@@ -3137,9 +3302,9 @@ function usRow(u, p) {
   else {
     let on = !!p.is_following; const up = () => { fb.textContent = on ? "Siguiendo" : "Seguir"; }; up();
     fb.onclick = async e => {
-      e.stopPropagation(); const was = on; on = !on; up();
-      try { const r = await Bot.follow(p.id, on); if (typeof r.is_following === "boolean") { on = r.is_following; up(); } }
-      catch (er) { on = was; up(); if (!er.needLogin) toast(errMsg(er)); }
+      e.stopPropagation(); const was = on; on = !on; up(); folSet(p.id, on);
+      try { const r = await Bot.follow(p.id, on); if (typeof r.is_following === "boolean") { on = r.is_following; up(); } folSet(p.id, on); }
+      catch (er) { on = was; up(); folSet(p.id, on); if (!er.needLogin) toast(errMsg(er)); }
     };
   }
   d.onclick = () => openUser(Object.assign({}, u, p, { id: p.id || u.id }));
@@ -3268,6 +3433,195 @@ $("kList").addEventListener("pointerdown", () => $("kSort").classList.remove("op
   else show("login", false);                  // nuevo: el inicio de sesión sale primero
 })();
 
+/* ================= Zoom del embed con dos dedos (.fig "Al abrir embed MENU VERTICAL" / "PAUSE") =================
+   FYP: separar dos dedos sobre el embed -> el embed crece y se entra a la pantalla de zoom (mismo video, sin recargar).
+   Zoom: pellizcar acerca/aleja (1x a 4x; con un dedo se mueve el embed ya acercado). Juntar los dedos estando en 1x, o el botón de retroceder, vuelve al FYP.
+   Abajo: barra de progreso (se puede arrastrar), pausa/play y la velocidad (toca "1x": 1x > 1.25x > 1.5x > 2x > 0.5x > 0.75x). Al salir la velocidad vuelve a 1x. */
+const Z = { on: false, exiting: false, v: null, im: null, s: 1, s0: 1, tx: 0, ty: 0, seek: false, rates: [1, 1.25, 1.5, 2, 0.5, 0.75] };
+let zmBlock = 0;   // tras un pellizco se ignoran los "click" un momento (el dedo que se levanta no debe pausar ni pulsar nada)
+const ZE = [["timeupdate", zmTick], ["loadedmetadata", zmTick], ["durationchange", zmTick], ["play", zmSync], ["pause", zmSync], ["ratechange", zmSync]];
+const zmDims = () => {
+  const b = $("zmBox"), W = b.clientWidth || 1, H = b.clientHeight || 1, v = Z.v, im = Z.im;
+  const nw = v ? v.videoWidth : im ? im.naturalWidth : 0, nh = v ? v.videoHeight : im ? im.naturalHeight : 0;
+  if (!nw || !nh) return { W, H, rw: W, rh: H };
+  const k = Math.min(W / nw, H / nh); return { W, H, rw: nw * k, rh: nh * k };
+};
+function zmPaint(anim) {
+  const b = $("zmBox"); b.style.transition = anim ? "transform .2s cubic-bezier(.2,.8,.2,1)" : "none";
+  b.style.transform = "translate(" + Z.tx + "px," + Z.ty + "px) scale(" + Z.s + ")";
+}
+function zmClamp() {   // el embed acercado no se puede sacar de su recuadro; en 1x queda centrado
+  if (Z.s <= 1) { Z.tx = Z.ty = 0; return; }
+  const d = zmDims(), lx = Math.max(0, (Z.s * d.rw - d.W) / 2), ly = Math.max(0, (Z.s * d.rh - d.H) / 2);
+  Z.tx = Math.max(-lx, Math.min(lx, Z.tx)); Z.ty = Math.max(-ly, Math.min(ly, Z.ty));
+}
+function zmTick() {
+  const v = Z.v; if (!v) return; const du = v.duration || 0;
+  if (!Z.seek) $("zmFill").style.width = (du ? Math.min(100, v.currentTime / du * 100) : 0) + "%";
+  $("zmTc").textContent = fmtTime(v.currentTime); $("zmTd").textContent = fmtTime(du);
+}
+function zmSync() {   // icono pausa/play + texto de la velocidad
+  const v = Z.v; $("zoom").classList.toggle("ps", !!(v && v.paused));
+  const t = (Math.round((v ? v.playbackRate : 1) * 100) / 100) + "x", sp = $("zmSp"); sp.textContent = t; sp.className = "lx" + (t.length > 4 ? " s2" : t.length > 2 ? " s1" : "");
+}
+function zmAttach() {   // el video del FYP se traslada a la pantalla de zoom (mismo elemento: no se vuelve a cargar)
+  const v = F.vid; if (!v || !Z.on || Z.v === v) return;
+  const was = !v.paused; Z.v = v; Z.im = null;
+  const b = $("zmBox"); b.innerHTML = ""; b.appendChild(v);
+  $("zoom").classList.remove("img");
+  ZE.forEach(([n, f]) => v.addEventListener(n, f));
+  if (was) v.play().catch(() => {});   // mover el elemento puede pausarlo en algunos navegadores
+  zmSync(); zmTick();
+}
+function zmOpen() {
+  const sl = F.sl; if (!sl || Z.on || current !== "menu") return;
+  const m = (sl._d && sl._d.media) || {}, b = $("zmBox"), z = $("zoom");
+  b.innerHTML = ""; b.style.cssText = ""; Z.s = Z.s0 = 1; Z.tx = Z.ty = 0; Z.on = true; Z.exiting = false; Z.v = Z.im = null; Z.seek = false;
+  z.classList.remove("ps"); z.classList.add("img");   // sin controles hasta que haya video (las imágenes nunca los tienen)
+  if (F.vid) zmAttach();
+  else {   // imagen (o video que aún no carga): se muestra la imagen
+    const im = document.createElement("img"), ft = sl.querySelector("img.ft"); im.alt = ""; im.draggable = false; im.src = m.url || (ft && ft.src) || "";
+    if (m.url && ft && ft.src) im.onerror = () => { im.onerror = null; im.src = ft.src; };
+    b.appendChild(im); Z.im = im;
+  }
+  show("zoom"); zmPaint(false); zmSync(); zmTick();
+}
+function zmDetach() {
+  const v = Z.v; Z.on = false;
+  if (v) {
+    ZE.forEach(([n, f]) => v.removeEventListener(n, f));
+    const was = !v.paused; try { v.playbackRate = 1; } catch (e) {}
+    const fm = F.sl && F.sl.querySelector(".fm");
+    if (fm && F.vid === v) fm.appendChild(v); else v.remove();
+    if (was) v.play().catch(() => {});
+  }
+  const b = $("zmBox"); b.innerHTML = ""; b.style.cssText = ""; Z.v = Z.im = null; Z.s = Z.s0 = 1; Z.tx = Z.ty = 0;
+}
+function zmExit(anim) {
+  if (!Z.on || Z.exiting) return; Z.exiting = true;
+  const fin = () => {
+    const v = Z.v; zmDetach();
+    F.zkeep = !!(v && v.paused);   // si lo dejaste en pausa, sigue en pausa al volver
+    if (current === "zoom") show(stack.pop() || "menu", false);
+    F.zkeep = false; Z.exiting = false; zmBlock = Date.now() + 350;
+  };
+  if (anim) {
+    const b = $("zmBox"); b.style.transition = "transform .18s ease-out,opacity .18s";
+    b.style.transform = "translate(" + Z.tx + "px," + Z.ty + "px) scale(" + Math.min(Z.s, .8) * .9 + ")"; b.style.opacity = "0"; setTimeout(fin, 170);
+  } else fin();
+}
+function zmToggle() {
+  const v = Z.v; if (!v) return;
+  if (F.mutedByForce) { v.muted = false; F.mutedByForce = false; if (!v.paused) return; }
+  v.paused ? v.play().catch(() => {}) : v.pause();
+}
+$("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---- FYP: separar dos dedos sobre el embed ---- */
+(function () {
+  const pts = new Map(); let on = false, d0 = 1, last = 1, fm = null;
+  const two = () => { const a = [...pts.values()]; return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; };
+  const ok = () => current === "menu" && F.sl && !Z.on && !F.x && !F.k && !$("menu").classList.contains("hold") && !$("menu").classList.contains("ownop");
+  function reset(instant) {   // el embed vuelve a su tamaño
+    if (!fm) return; const f = fm; fm = null;
+    f.style.transition = instant ? "none" : "transform .2s ease-out"; f.style.transform = "";
+    setTimeout(() => { f.style.transition = f.style.transformOrigin = f.style.willChange = ""; }, 230);
+  }
+  fS.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size >= 2) e.stopPropagation();   // el 2.º dedo no pulsa nada ni arrastra el FYP
+    if (pts.size === 2 && ok()) {
+      on = true; window.__pz = true; window.__hz = true; holdOff(); clearTimeout(fLast.timer); fLast.timer = 0;
+      const t = two(); d0 = Math.max(20, t.d); last = 1; fm = F.sl.querySelector(".fm");
+      const r = fm.getBoundingClientRect(); fm.style.transformOrigin = (t.x - r.left) + "px " + (t.y - r.top) + "px"; fm.style.transition = "none"; fm.style.willChange = "transform";
+    }
+  }, true);
+  window.addEventListener("pointermove", e => {
+    const p = pts.get(e.pointerId); if (!p) return; p.x = e.clientX; p.y = e.clientY;
+    if (!on || pts.size < 2 || !fm) return;
+    const k = two().d / d0; last = k;
+    const sc = Math.max(1, Math.min(1.6, 1 + (k - 1) * 0.9));   // el embed crece siguiendo a los dedos
+    fm.style.transform = sc > 1.001 ? "scale(" + sc + ")" : "";
+    if (k >= 1.3) { on = false; reset(true); zmBlock = Date.now() + 500; zmOpen(); }   // ya se separaron lo suficiente: se entra sin esperar a soltar
+  }, true);
+  const up = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
+    if (on && pts.size < 2) {
+      on = false; const k = last; reset(false); zmBlock = Date.now() + 400;
+      if (k >= 1.12 && e.type !== "pointercancel") zmOpen();   // soltó con el embed ya agrandado
+    }
+    if (!pts.size) { window.__pz = false; window.__hz = false; }
+  };
+  window.addEventListener("pointerup", up, true); window.addEventListener("pointercancel", up, true);
+  // trackpad (Ctrl + rueda): separar = acercar
+  fS.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); if (ok() && e.deltaY < -4) { zmBlock = Date.now() + 300; zmOpen(); } }, { passive: false });
+})();
+
+/* ---- Zoom: pellizcar, mover, tocar para pausar ---- */
+(function () {
+  const st = $("zmStage"), pts = new Map();
+  let mode = "", d0 = 1, c0 = null, lx = 0, ly = 0, sx = 0, sy = 0, moved = false, t0 = 0, acc = 0, accT = 0;
+  const info = () => { const a = [...pts.values()]; return a.length > 1 ? { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) } : { x: a[0].x, y: a[0].y, d: 0 }; };
+  const ctr = () => { const r = st.getBoundingClientRect(), b = $("zmBox"); return { x: r.left + b.offsetLeft + b.clientWidth / 2, y: r.top + b.offsetTop + b.clientHeight / 2 }; };
+  function pinchStart() {   // se recuerda qué punto del embed está bajo los dedos para que el zoom salga de ahí
+    const m = info(), c = ctr(); mode = "pinch"; moved = true; d0 = Math.max(20, m.d); Z.s0 = Z.s;
+    c0 = { x: (m.x - c.x - Z.tx) / Z.s, y: (m.y - c.y - Z.ty) / Z.s };
+  }
+  st.addEventListener("pointerdown", e => {
+    if (!Z.on || Z.exiting || (e.pointerType === "mouse" && e.button !== 0)) return;
+    try { st.setPointerCapture(e.pointerId); } catch (_) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { mode = "pan"; moved = false; t0 = performance.now(); sx = lx = e.clientX; sy = ly = e.clientY; }
+    else if (pts.size === 2) pinchStart();
+  });
+  st.addEventListener("pointermove", e => {
+    const p = pts.get(e.pointerId); if (!p || !Z.on) return; p.x = e.clientX; p.y = e.clientY;
+    if (mode === "pinch" && pts.size >= 2) {
+      const m = info(), c = ctr(), min = Z.s0 > 1.05 ? 1 : 0.5;   // desde 1x se puede pasar por debajo (= salir); desde más zoom el piso es 1x
+      const s1 = Math.max(min, Math.min(4, Z.s0 * m.d / d0));
+      Z.s = s1; Z.tx = (m.x - c.x) - c0.x * s1; Z.ty = (m.y - c.y) - c0.y * s1; zmClamp(); zmPaint(false);
+    } else if (mode === "pan" && pts.size === 1) {
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) moved = true;
+      if (moved && Z.s > 1) { Z.tx += e.clientX - lx; Z.ty += e.clientY - ly; zmClamp(); zmPaint(false); }
+      lx = e.clientX; ly = e.clientY;
+    }
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return; const wasPinch = mode === "pinch"; pts.delete(e.pointerId);
+    try { st.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (wasPinch) {
+      if (pts.size >= 2) return;
+      if (Z.s < 0.85 && Z.s0 <= 1.05 && e.type !== "pointercancel") { pts.clear(); mode = ""; zmExit(true); return; }   // juntó los dedos estando en 1x: sale
+      Z.s = Math.max(1, Math.min(4, Z.s)); zmClamp(); zmPaint(true);
+      if (pts.size === 1) { const a = [...pts.values()][0]; mode = "pan"; moved = true; lx = sx = a.x; ly = sy = a.y; } else mode = "";
+      return;
+    }
+    if (mode === "pan" && !pts.size) { mode = ""; if (!moved && e.type === "pointerup" && performance.now() - t0 < 450) zmToggle(); }   // toque = pausa / reanuda
+  };
+  st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+  st.addEventListener("wheel", e => {   // trackpad: Ctrl + rueda acerca/aleja; alejar estando en 1x sale
+    e.preventDefault(); if (!Z.on || Z.exiting) return;
+    if (!e.ctrlKey) { if (Z.s > 1) { Z.tx -= e.deltaX; Z.ty -= e.deltaY; zmClamp(); zmPaint(false); } return; }
+    if (Z.s <= 1.001 && e.deltaY > 0) { const n = Date.now(); if (n - accT > 350) acc = 0; accT = n; acc += e.deltaY; if (acc > 40) { acc = 0; zmExit(true); } return; }
+    const c = ctr(), s1 = Math.max(1, Math.min(4, Z.s * Math.exp(-e.deltaY * 0.012)));
+    const px = (e.clientX - c.x - Z.tx) / Z.s, py = (e.clientY - c.y - Z.ty) / Z.s;
+    Z.s = s1; Z.tx = (e.clientX - c.x) - px * s1; Z.ty = (e.clientY - c.y) - py * s1; zmClamp(); zmPaint(false);
+  }, { passive: false });
+  // barra de progreso (tocar o arrastrar)
+  const tr = $("zmTrack");
+  const seek = e => {
+    const v = Z.v; if (!v || !v.duration) return;
+    const r = tr.getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    v.currentTime = p * v.duration; $("zmFill").style.width = p * 100 + "%"; $("zmTc").textContent = fmtTime(p * v.duration);
+  };
+  tr.addEventListener("pointerdown", e => { Z.seek = true; try { tr.setPointerCapture(e.pointerId); } catch (_) {} seek(e); });
+  tr.addEventListener("pointermove", e => { if (Z.seek) seek(e); });
+  ["pointerup", "pointercancel"].forEach(ev => tr.addEventListener(ev, () => { Z.seek = false; }));
+  $("zmPlay").onclick = zmToggle;
+  $("zmSpB").onclick = () => { const v = Z.v; if (!v) return; const i = Z.rates.indexOf(v.playbackRate); v.playbackRate = Z.rates[(i + 1) % Z.rates.length]; };
+})();
+
 /* ================= Swipe Buscador <-> FYP (estilo TikTok) =================
    La pantalla sigue al dedo; la barra de abajo y las pestañas se quedan quietas (se dibujan en una capa aparte
    mientras arrastras) y la pastilla de las pestañas se desplaza a la vez. Al soltar, termina con inercia o vuelve. */
@@ -3278,7 +3632,7 @@ $("kList").addEventListener("pointerdown", () => $("kSort").classList.remove("op
   const app = $("app"), EASE = "cubic-bezier(.22,.8,.25,1)", DUR = 280;
   app.addEventListener("pointerdown", e => {
     on = false; axis = "";
-    if (busy || !okScreen() || (e.pointerType === "mouse" && e.button !== 0) || typingNow()) return;
+    if (busy || !e.isPrimary || !okScreen() || (e.pointerType === "mouse" && e.button !== 0) || typingNow()) return;   // el 2.º dedo (pellizco) no empieza un swipe
     if (e.target.closest && e.target.closest("#fProg,#sbTrack,.bar b,.tabs b,.tico,#mnSheet,#ownSheet,#fSheet,input,textarea")) return;
     on = true; sx = e.clientX; sy = e.clientY; st = performance.now(); pid = e.pointerId; window.__hz = false;
   }, true);
@@ -3622,4 +3976,5 @@ setTimeout(nfRefresh, 4000);
   // el zoom por doble toque se evita con CSS (touch-action:manipulation); ya NO se cancela touchend, porque eso anulaba el 2.º toque del doble toque (like)
 })();
 </script>
+
 </body></html>

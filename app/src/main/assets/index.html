@@ -1101,6 +1101,12 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+/* Si un texto trae un "\n" escrito literalmente (barra + n), se muestra como un espacio. Vale para todo lo que se pinta con textContent / esc() / shorten(). */
+(function () {
+  const d = Object.getOwnPropertyDescriptor(Node.prototype, "textContent"); if (!d || !d.set) return;
+  Object.defineProperty(Node.prototype, "textContent", { configurable: true, enumerable: d.enumerable, get: d.get,
+    set(v) { d.set.call(this, typeof v === "string" && v.indexOf("\\n") > -1 ? v.replace(/\\n/g, " ") : v); } });
+})();
 const API = (window.APP_CONFIG && APP_CONFIG.API) || "";
 const KEY = (window.APP_CONFIG && APP_CONFIG.API_KEY) || "";
 const native = window.Native || null;
@@ -1183,7 +1189,7 @@ document.body.appendChild(hidden);
 function measure(text, cls) { hidden.className = cls; hidden.textContent = text; return hidden.getBoundingClientRect().width; }
 /* Recorta "texto largo" -> "texto lar..." para que (con el sufijo) quepa en maxW. */
 function shorten(text, cls, maxW, suffix = "") {
-  text = String(text || "").replace(/\s+/g, " ").trim();
+  text = String(text || "").replace(/\\n/g, " ").replace(/\s+/g, " ").trim();
   if (measure(text, cls) <= maxW) return { text, cut: false };
   let lo = 0, hi = text.length;
   while (lo < hi) {
@@ -1192,7 +1198,7 @@ function shorten(text, cls, maxW, suffix = "") {
   }
   return { text: text.slice(0, lo).trimEnd() + "...", cut: true };
 }
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/\\n/g, " ").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* ---------- componentes compartidos (tabs, barra de abajo, flecha atrás) ---------- */
 const BACK_SVG = '<svg viewBox="0 0 38 38"><rect x=".5" y=".5" width="37" height="37" rx="11.5" fill="#182236" stroke="#fff" stroke-opacity=".22"/><g transform="translate(9 11.1875)"><rect width="11.5091" height="2.896" rx="1.448" transform="matrix(.7342 -.6789 .7342 .6789 0 7.8133)" fill="#fff"/><rect width="11.5091" height="2.8939" rx="1.447" transform="matrix(.7342 .6789 -.7342 .6789 2.1248 5.847)" fill="#fff"/><rect x="7.5" y="6.25" width="12.5" height="3.3047" rx="1.652" fill="#fff"/></g></svg>';
@@ -2482,6 +2488,19 @@ $("acOut").onclick = async () => {
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
 const APP_VERSION = "0.0.012";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+/* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
+   más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
+function instVersion() {
+  try {
+    if (window.Native) for (const k of ["getVersion", "getAppVersion", "appVersion", "versionName"]) {
+      let x = typeof Native[k] === "function" ? Native[k]() : Native[k]; x = String(x || "").match(/\d+(?:\.\d+)+/);
+      if (x) return x[0];
+    }
+  } catch (e) {}
+  let v = APP_VERSION;
+  try { const h = localStorage.getItem("upd_installed"); if (h && verCmp(h, v) > 0) v = h; } catch (e) {}
+  return v;
+}
 const GH_REPO = "tehpro6/App-Para-Hacer-Cosas";
 const APK_NAME = "appparahacercosas.apk";
 const APK_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/" + APK_NAME;   // enlace fijo al .apk del último release
@@ -2587,9 +2606,10 @@ async function updCheck(manual) {
   try {
     const info = await verLatest();
     if (!info || !info.version) throw new Error("sin versión");
-    console.log("[update] app " + APP_VERSION + " · última publicada " + info.version);
-    if (verCmp(info.version, APP_VERSION) > 0) { if (manual || (current !== "update" && updSkip !== info.version)) updOpen(info); }
-    else if (manual) { $("nuVer").textContent = "Versión: " + APP_VERSION; if (info.name) $("nuName").textContent = info.name; show("noupdate"); }
+    const IV = instVersion();
+    console.log("[update] app " + IV + " (APP_VERSION " + APP_VERSION + ") · última publicada " + info.version);
+    if (verCmp(info.version, IV) > 0) { if (manual || (current !== "update" && updSkip !== info.version)) updOpen(info); }
+    else if (manual) { $("nuVer").textContent = "Versión: " + IV; if (info.name) $("nuName").textContent = info.name; show("noupdate"); }
   } catch (e) {
     console.warn("[update] no se pudo comprobar:", e);
     if (manual) toast("No se pudo buscar actualizaciones: " + String(e.message || e).slice(0, 80));
@@ -2606,7 +2626,7 @@ $("nuOk").onclick = () => goBack();
 $("upGo").onclick = async () => {
   const b = $("upGo"); if (b.classList.contains("busy")) return; b.classList.add("busy"); b.textContent = "Descargando...";
   const info = updInfo || {};
-  try { await updInstall(info, t => { b.textContent = t; }); }
+  try { await updInstall(info, t => { b.textContent = t; }); try { if (info.version) localStorage.setItem("upd_installed", info.version); } catch (e) {} }
   catch (e) { toast("No se pudo descargar: " + String(e.message || e).slice(0, 80)); }
   setTimeout(() => { b.classList.remove("busy"); b.textContent = "Actualizar"; }, 2500);
 };

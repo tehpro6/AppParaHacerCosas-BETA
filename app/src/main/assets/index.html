@@ -387,6 +387,7 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 .bar .bA::after{width:calc(40.449*var(--u));height:calc(8.764*var(--u));margin:calc(-4.38*var(--u)) 0 0 calc(-20.2*var(--u))}
 #plus{display:none!important}
 #list.pick .bar{display:none}
+.bar b.bA,html.light .bar b.bA{background:#e51ae9;box-shadow:none}.bar b.bA:active{transform:scale(.92)}
 .bar .bA::before{width:calc(8.764*var(--u));height:calc(40.449*var(--u));margin:calc(-20.2*var(--u)) 0 0 calc(-4.38*var(--u))}
 .bar .bA::after{width:calc(40.449*var(--u));height:calc(8.764*var(--u));margin:calc(-4.38*var(--u)) 0 0 calc(-20.2*var(--u))}
 #fScroll{position:absolute;left:0;right:0;top:calc(109*var(--u));bottom:calc(137*var(--u));overflow:hidden;touch-action:none;scrollbar-width:none;background:#000;overscroll-behavior:contain}
@@ -638,6 +639,7 @@ body{align-items:stretch;padding:env(safe-area-inset-top,0px) env(safe-area-inse
 #comments .sheet{background:var(--bg-main);box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0,0,0,.55),inset 0 1px 0 rgba(160,175,255,.22);overflow:hidden}
 #comments .sheet::before{content:"";position:absolute;left:50%;top:calc(-0*var(--u));transform:translateX(-50%);width:calc(120*var(--u));height:calc(4*var(--u));margin-top:calc(0*var(--u));border-radius:calc(4*var(--u));background:rgba(255,255,255,.28);opacity:0}
 #comments .kt,#kList,#kPill,#kAtt,#kSort{z-index:2}
+#comments.peek{background:none;pointer-events:none}#comments.peek>*{pointer-events:auto}
 #comments.over .sheet{-webkit-backdrop-filter:blur(calc(14*var(--u)));backdrop-filter:blur(calc(14*var(--u)))}
 #kList{padding-left:calc(14*var(--u));padding-right:calc(14*var(--u))}
 .ci{padding:calc(12*var(--u)) calc(14*var(--u)) calc(12*var(--u));margin-bottom:calc(10*var(--u));border-radius:calc(20*var(--u));background:rgba(255,255,255,.07);border:1px solid rgba(160,175,255,.12);-webkit-backdrop-filter:blur(calc(6*var(--u)));backdrop-filter:blur(calc(6*var(--u)))}
@@ -855,7 +857,6 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 
   <!-- Eventos -->
   <section id="events" class="screen bg-main" data-bar>
-    <div class="back blue" data-back></div>
     <div id="evT">Aún no hay eventos disponibles...</div>
   </section>
 
@@ -951,7 +952,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <!-- Al clickear embed -->
   <section id="player" class="screen bg-black">
     <div class="media" id="pMedia"></div>
-    <div class="err lx" id="pErr">No se pudo reproducir</div>
+    <div class="err lx" id="pErr">No se pudo reproducir<small>Toca para reportar el problema</small></div>
     <div class="fade top"></div>
     <div class="back flat" id="plBack"><svg viewBox="0 0 38 38"><defs><clipPath id="ic"><rect x="0" y="0" width="32" height="25"/></clipPath></defs><g transform="translate(3 6)" clip-path="url(#ic)"><rect width="18.4146" height="4.6337" rx="2.3168" transform="matrix(.7342 -.6789 .7342 .6789 0 12.5013)" fill="#fff"/><rect width="18.4146" height="4.6302" rx="2.3151" transform="matrix(.7342 .6789 -.7342 .6789 3.3997 9.3553)" fill="#fff"/><rect x="12" y="10" width="20" height="5.2875" rx="2.64" fill="#d9d9d9"/></g></svg></div>
     <div class="track" id="pTrack"><div class="fill" id="pFill"></div></div>
@@ -1084,6 +1085,59 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <input type="file" id="ucFile" accept="image/*" hidden>
   </section>
 
+<style id="shCss">
+#toast{z-index:120}
+/* ---- hoja "Compartir" (.fig: 412x488, negra, r=25; asoma 352 desde abajo) ---- */
+#shOv{position:absolute;inset:0;z-index:110;background:rgba(0,0,0,.2);display:none;opacity:0;transition:opacity .2s}
+#shOv.on{display:block}#shOv.in{opacity:1}
+#shBox{position:absolute;left:0;right:0;bottom:0;height:calc(calc(352*var(--u)) + env(safe-area-inset-bottom,0px));background:#000;border-radius:calc(25*var(--u)) calc(25*var(--u)) 0 0;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);touch-action:none;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#shOv.in #shBox{transform:none}
+#shIc{position:absolute;left:calc(20*var(--u));top:calc(32*var(--u));width:calc(34*var(--u));height:calc(31*var(--u))}
+#shTitle{position:absolute;left:calc(64*var(--u));top:calc(34*var(--u));font-weight:800;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
+#shGrid{position:absolute;inset:0}
+.shI{position:absolute;width:calc(66*var(--u));display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.shI i{position:relative;display:flex;align-items:center;justify-content:center;width:calc(43*var(--u));height:calc(43*var(--u));box-sizing:border-box;border-radius:calc(16*var(--u));overflow:hidden;font-style:normal;font-weight:700;font-size:calc(20*var(--u));color:#fff;transition:transform .12s,background .15s}
+.shI i img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.shI.ln i{border:1px solid #fff}
+.shI.ln i img{width:calc(30*var(--u));height:calc(30*var(--u));object-fit:contain}
+.shI.ln.on i{background:rgba(255,255,255,.22)}
+.shI.ln.fv.on i img{filter:brightness(0) saturate(100%) invert(82%) sepia(61%) saturate(1180%) hue-rotate(356deg) brightness(103%)}
+.shI:active i{transform:scale(.9)}
+.shI span{margin-top:calc(2*var(--u));width:100%;text-align:center;font-weight:500;font-size:calc(9*var(--u));line-height:calc(11*var(--u))}
+.shI.mas i{background:#fff}
+.shI.mas i::before,.shI.mas i::after{content:"";position:absolute;left:50%;top:50%;background:#000;border-radius:calc(4*var(--u))}
+.shI.mas i::before{width:calc(6.5*var(--u));height:calc(24.5*var(--u));margin:U(-12.25) 0 0 U(-3.25)}
+.shI.mas i::after{width:calc(24.5*var(--u));height:calc(6.5*var(--u));margin:U(-3.25) 0 0 U(-12.25)}
+/* ---- "Reportar" (.fig: fondo desenfocado + panel 385x322 con borde blanco) ---- */
+#rpOv{position:absolute;inset:0;z-index:112;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(calc(9*var(--u)));backdrop-filter:blur(calc(9*var(--u)));display:none;opacity:0;transition:opacity .2s}
+#rpOv.on{display:block}#rpOv.in{opacity:1}
+#rpBox{position:absolute;left:calc(13*var(--u));width:calc(385*var(--u));top:50%;transform:translateY(-50%);height:calc(282*var(--u));box-sizing:border-box;border:1px solid #fff;border-radius:calc(25*var(--u));background:linear-gradient(180deg,#0d0c2a,#050412);color:#fff;font-family:"Lexend Local","Lexend",system-ui,sans-serif;font-weight:600}
+#rpBox>*{position:absolute}
+#rpT{left:0;right:0;top:calc(17*var(--u));text-align:center;font-size:calc(32*var(--u));line-height:calc(40*var(--u))}
+.rpL{left:calc(32*var(--u));font-size:calc(14*var(--u));line-height:calc(18*var(--u))}
+#rpSel{left:calc(27*var(--u));top:calc(72*var(--u));width:calc(331*var(--u));height:calc(23*var(--u));border-radius:calc(6*var(--u));background:#355798;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rpSelTx{left:calc(5*var(--u));right:calc(30*var(--u));top:0;line-height:calc(23*var(--u));font-size:calc(14*var(--u));color:rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rpSelTx.v{color:#fff}
+#rpSel>*{position:absolute}
+#rpArrow{right:calc(10*var(--u));top:calc(8*var(--u));width:0;height:0;border-left:calc(7*var(--u)) solid transparent;border-right:calc(7*var(--u)) solid transparent;border-top:calc(9*var(--u)) solid #d9d9d9;transition:transform .15s}
+#rpSel.open #rpArrow{transform:rotate(180deg)}
+#rpMsg{left:calc(32*var(--u));top:calc(133*var(--u));width:calc(306*var(--u));height:calc(39*var(--u));box-sizing:border-box;border:0;border-radius:calc(6*var(--u));background:#d9d9d9;padding:0 calc(10*var(--u));font-family:inherit;font-weight:600;font-size:calc(14*var(--u));color:#000;outline:0}
+#rpMsg::placeholder{color:rgba(0,0,0,.5);opacity:1}
+#rpSend{left:calc(27*var(--u));top:calc(196*var(--u));width:calc(331*var(--u));height:calc(40*var(--u));border:0;border-radius:calc(6*var(--u));background:#355798;color:#fff;font-family:inherit;font-weight:600;font-size:calc(16*var(--u));opacity:.45;pointer-events:none;transition:opacity .15s}
+#rpSend.ok{opacity:1;pointer-events:auto}
+#rpList{left:calc(27*var(--u));top:calc(100*var(--u));width:calc(331*var(--u));box-sizing:border-box;border-radius:calc(6*var(--u));background:#355798;padding:calc(5*var(--u));display:none;z-index:2}
+#rpList.on{display:block}
+#rpList div{padding:calc(3*var(--u));color:#89edff;font-size:calc(14*var(--u));line-height:calc(18*var(--u));cursor:pointer;border-radius:calc(4*var(--u))}
+#rpList div:active{background:rgba(255,255,255,.14)}
+/* ---- chip de descarga (.fig: 90x40, arriba a la izquierda) ---- */
+#dlChip{position:absolute;left:calc(9*var(--u));top:calc(10*var(--u));width:calc(90*var(--u));height:calc(40*var(--u));border-radius:calc(7*var(--u));background:#4f77c2;box-shadow:0 calc(4*var(--u)) calc(4*var(--u)) rgba(0,0,0,.25);z-index:118;display:none;align-items:center;justify-content:center;color:#fff;font-family:"Lexend Local","Lexend",system-ui,sans-serif;font-weight:600;font-size:calc(18*var(--u));pointer-events:none}
+#dlChip.on{display:flex}
+#player .err{pointer-events:auto;cursor:pointer}
+#player .err small{display:block;font-size:calc(14*var(--u));opacity:.8;margin-top:calc(6*var(--u))}
+</style>
+<div id="shOv"><div id="shBox"><img id="shIc" src="img/share.png" alt=""><div id="shTitle">Compartir</div><div id="shGrid"></div></div></div>
+<div id="rpOv"><div id="rpBox"><div id="rpT">Reportar</div><div class="rpL" style="top:calc(54*var(--u))">Selecciona</div><div id="rpSel"><div id="rpSelTx">Elige un problema...</div><i id="rpArrow"></i></div><div class="rpL" style="top:calc(112*var(--u))">o Escriba aquí</div><input id="rpMsg" type="text" maxlength="300" placeholder="Escriba su problema" autocomplete="off"><button id="rpSend" type="button">Enviar reporte</button><div id="rpList"></div></div></div>
+<div id="dlChip"><span id="dlPct">0%</span></div>
   <div id="toast"></div>
 </div>
 
@@ -1227,7 +1281,8 @@ function goBar(id) {
 }
 function goTab(t) {
   if (t === "bus") { if (current === "list") return; stack.length = 0; show("list", false); if (!items.length && !loading) loadList(true); }
-  else if (t === "emb") { if (current === "menu") { fReset(); return; } stack.length = 0; show("menu", false); }
+  else if (t === "emb") { if (current === "usearch") return;   // buscar usuario: la casa no hace nada, solo se sale retrocediendo
+    if (current === "menu") { fReset(); return; } stack.length = 0; show("menu", false); }
   else { if (current === "login" || (current === "account" && !acOther)) return; stack.length = 0; if (Bot.auth.token) openAccount(true); else goLogin(true); }
 }
 
@@ -1248,6 +1303,8 @@ function navMark() {   // resalta el botón de la barra de la pantalla actual
     document.querySelectorAll(".bar b[data-g]").forEach(b => b.classList.toggle("cur", b.dataset.g === g)); } catch (e) {}
 }
 function goBack() {
+  if (rpOn) { rpClose(); return true; }
+  if (shCtx) { shClose(); return true; }
   if (current === "list" && pickMode) { exitPick(); show(stack.pop() || "comments", false); return true; }
   if (current === "menu" && ($("menu").classList.contains("hold") || $("menu").classList.contains("ownop"))) { holdOff(); return true; }
   if (current === "social") {   // vuelve a la cuenta de la que vino (se vuelve a pintar: pudo cambiar al entrar a un perfil desde la lista)
@@ -1549,13 +1606,201 @@ async function dFav() {   // guardar en favoritos (privado)
     toast(on ? "Guardado en favoritos" : "Quitado de favoritos"); favCache = null;
   } catch (e) { if (cur === it) dStats(s); if (!e.needLogin) toast(errMsg(e)); }
 }
-async function dShare() {   // copia el mensaje original y suma 1 al contador
-  const it = cur; if (!it) return; dPop("dsS");
-  let d = detail; if (!d) { try { d = detail = await api("/api/embeds/" + it.id, 2); } catch (e) { toast("No se pudo copiar"); return; } }
-  const text = d.content || d.message_url || ""; if (!text) { toast("No hay mensaje para copiar"); return; }
-  copyText(text); toast("Mensaje copiado");
-  const n = dS.shares != null ? dS.shares : (it.shares || 0); dStats({ ...dS, shares: n + 1 });
+/* ===== Compartir: hoja del .fig "Menu Inicio_Vertical COMPARTIR" =====
+   Fila 1: redes (Discord, WhatsApp, Grindr, Facebook, TikTok, Más). Fila 2: Añadir a Favorito, Copiar enlace,
+   Abrir mensaje original, Descargar embed, Ignorar, Reportar error. Posiciones x/y tomadas del .fig. */
+const SH_R1 = [
+  { k: "discord", n: "Discord", x: 20, c: "#5865f2", g: "D" },
+  { k: "whatsapp", n: "WhatsApp", x: 85, c: "#25d366", g: "W" },
+  { k: "grindr", n: "Grindr", x: 146, c: "#f5c400", g: "G" },
+  { k: "facebook", n: "Facebook", x: 207, c: "#1877f2", g: "f" },
+  { k: "tiktok", n: "TikTok", x: 272, c: "#161823", g: "T" },
+  { k: "more", n: "Más", x: 333 }
+];
+const SH_R2 = [
+  { k: "fav", n: "Añadir a Favorito", x: 20, i: "fav" },
+  { k: "copy", n: "Copiar enlace", x: 82, i: "copy" },
+  { k: "open", n: "Abrir mensaje original", x: 146, i: "open" },
+  { k: "dl", n: "Descargar embed", x: 207, i: "download" },
+  { k: "ign", n: "Ignorar", x: 268, i: "ignore" },
+  { k: "rep", n: "Reportar error", x: 333, i: "report" }
+];
+/* íconos de redes: img/*red social en minúsculas*.png (si no existe el archivo, queda la letra de color) */
+const SH_ICON_NAMES = ["img/%.png"];
+let shCtx = null, shDragged = false;
+function shIconImg(box, a) {
+  let i = 0; const img = new Image(); img.alt = ""; img.draggable = false;
+  img.onerror = () => { if (++i < SH_ICON_NAMES.length) img.src = SH_ICON_NAMES[i].replace("%", a.k.toLowerCase()); else { img.remove(); box.style.background = a.c; box.textContent = a.g; if (a.k === "grindr") box.style.color = "#000"; } };
+  img.src = SH_ICON_NAMES[0].replace("%", a.k.toLowerCase()); box.appendChild(img);
+}
+(function () {
+  const g = $("shGrid");
+  const mk = (a, top, cls) => {
+    const d = document.createElement("div"); d.className = "shI " + cls; d.dataset.k = a.k;
+    d.style.left = "calc(" + (a.x + 21.5 - 33) + "*var(--u))"; d.style.top = "calc(" + top + "*var(--u))";
+    d.innerHTML = "<i></i><span></span>"; d.lastChild.textContent = a.n;
+    d.onclick = ev => { ev.stopPropagation(); if (shDragged) return; shAct(a.k); };
+    g.appendChild(d); return d;
+  };
+  SH_R1.forEach(a => { const d = mk(a, 80, a.k === "more" ? "mas" : "rs"); if (a.k !== "more") shIconImg(d.firstChild, a); });
+  SH_R2.forEach(a => { const d = mk(a, 194, "ln" + (a.k === "fav" ? " fv" : "")); const im = new Image(); im.alt = ""; im.draggable = false; im.src = "img/share_" + a.i + ".png"; d.firstChild.appendChild(im); });
+  $("shOv").onclick = ev => { if (ev.target === $("shOv")) shClose(); };
+  /* arrastrar la hoja hacia abajo para cerrarla */
+  const b = $("shBox"); let y0 = null, dy = 0;
+  b.addEventListener("pointerdown", e => { y0 = e.clientY; dy = 0; });
+  b.addEventListener("pointermove", e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); if (dy > 6) { b.style.transition = "none"; b.style.transform = "translateY(" + dy + "px)"; } });
+  const end = () => {
+    if (y0 == null) return; const d = dy; y0 = null; dy = 0; b.style.transition = "";
+    if (d > 6) { shDragged = true; setTimeout(() => { shDragged = false; }, 80); }
+    if (d > 70) { b.style.transform = "translateY(100%)"; shClose(); setTimeout(() => { b.style.transform = ""; }, 320); } else b.style.transform = "";
+  };
+  b.addEventListener("pointerup", end); b.addEventListener("pointercancel", end);
+})();
+/* pone al día el icono/etiqueta de Favorito e Ignorar según el estado real del embed */
+function shSync() {
+  if (!shCtx) return; const g = $("shGrid"), it = shCtx.it;
+  const fav = !!(shCtx.isFav && shCtx.isFav()), ign = !!(it && ignSet().has(String(it.id)));
+  const f = g.querySelector('[data-k="fav"]'), n = g.querySelector('[data-k="ign"]');
+  f.classList.toggle("on", fav); f.lastChild.textContent = fav ? "Quitar de Favorito" : "Añadir a Favorito";
+  n.classList.toggle("on", ign); n.lastChild.textContent = ign ? "Dejar de ignorar" : "Ignorar";
+}
+function shOpen(ctx) { shCtx = ctx; shSync(); const o = $("shOv"); o.classList.add("on"); void o.offsetWidth; o.classList.add("in"); }
+function shClose() { const o = $("shOv"); o.classList.remove("in"); shCtx = null; setTimeout(() => { if (!shCtx) o.classList.remove("on"); }, 260); }
+/* enlace del embed: el primer https:// del mensaje original; si no hay, el del medio o el del mensaje de Discord */
+function shUrl(d) {
+  const m = ((d && d.content) || "").match(/https?:\/\/[^\s)\]>]+/);
+  return (m && m[0]) || (d && d.media && d.media.url) || (d && d.message_url) || "";
+}
+/* TikTok / Grindr aceptan sobre todo el video descargado; Discord y "Más" el enlace. Devuelve true (compartido), null (canceló) o false (no se pudo) */
+async function shNative(url, d, it, k) {
+  const fileFirst = k === "tiktok" || k === "grindr";
+  const tryFile = async () => {
+    if (!(navigator.canShare && navigator.share && d.media && d.media.url)) return false;
+    try {
+      toast("Descargando video...");
+      const r = await fetch(d.media.url); if (!r.ok) return false;
+      const b = await r.blob();
+      const f = new File([b], d.media.filename || ("embed-" + it.id + ".mp4"), { type: b.type || (d.media.isImage ? "image/png" : "video/mp4") });
+      if (!navigator.canShare({ files: [f] })) return false;
+      await navigator.share({ files: [f] }); return true;
+    } catch (e) { return e && e.name === "AbortError" ? null : false; }
+  };
+  const tryLink = async () => {
+    try {
+      if (native && typeof native.share === "function") { native.share(url); return true; }
+      if (navigator.share) { await navigator.share({ url }); return true; }
+    } catch (e) { return e && e.name === "AbortError" ? null : false; }
+    return false;
+  };
+  let r = fileFirst ? await tryFile() : await tryLink();
+  if (r === false) r = fileFirst ? await tryLink() : await tryFile();
+  if (r === false) { copyText(url); toast("Enlace copiado"); return true; }   // sin compartir nativo: se copia el enlace solo
+  return r;
+}
+/* ignorar embed (mismo efecto que "Ignorar embed" del menú largo; también deja de ignorar) */
+function shIgnore(it, afterDrop) {
+  const id = String(it.id), cur = (S.ign || []).map(String);
+  if (cur.includes(id)) { S.ign = cur.filter(x => x !== id); saveS(); toast("Ya no se ignora este embed"); return; }
+  if (F.dis.has(it.id)) { toast("Ya estaba ignorado (corazón roto)"); return; }
+  cur.push(id); S.ign = cur.slice(-3000); saveS();
+  if (S.showIgn) toast("Embed ignorado (lo ves porque activaste \"Mostrar embeds ignorados\")"); else { toast("Embed ignorado"); if (afterDrop) afterDrop(); }
+}
+async function shAct(k) {
+  const ctx = shCtx; if (!ctx) return;
+  if (k === "fav") {   // se queda abierta la hoja: el icono se pinta de amarillo y la etiqueta cambia
+    if (!ctx.toggleFav) return;
+    const p = ctx.toggleFav(); shSync(); Promise.resolve(p).then(() => { if (shCtx === ctx) shSync(); }, () => { if (shCtx === ctx) shSync(); }); return;
+  }
+  shClose();
+  if (k === "rep") { rpShow(ctx.it); return; }
+  if (k === "ign") { shIgnore(ctx.it, ctx.afterIgnore); return; }
+  if (k === "dl") { shDownload(ctx); return; }
+  let d; try { d = await ctx.getD(); } catch (e) { toast("No se pudo compartir"); return; }
+  if (k === "open") { if (d && d.message_url) openExternal(d.message_url); else toast("No hay mensaje original"); return; }
+  const url = shUrl(d); if (!url) { toast("No hay enlace para compartir"); return; }
+  const enc = encodeURIComponent(url), go = u => { if (native && native.open) native.open(u); else location.href = u; return true; };
+  let done = false;
+  if (k === "copy") { copyText("[.](" + url + ")"); toast("Enlace copiado"); done = true; }
+  else if (k === "whatsapp") done = go("https://wa.me/?text=" + enc);
+  else if (k === "facebook") done = go("https://www.facebook.com/sharer/sharer.php?u=" + enc);
+  else done = await shNative(url, d, ctx.it, k);   // discord, tiktok, grindr, más
+  if (done) ctx.bump();                              // cuenta como compartido (también al copiar el enlace)
+}
+/* ===== Descargar embed: chip azul arriba a la izquierda con el % (.fig "ESE ELEMENTO SIEMPRE ES PARA INDICAR Q ESTA DESCARGANDO UN VIDEO") ===== */
+let dlBusy = false, dlTimer = 0;
+function dlShow(p) { $("dlChip").classList.add("on"); $("dlPct").textContent = p == null ? "…" : Math.max(0, Math.min(100, Math.round(p))) + "%"; }
+function dlEnd(delay) { clearTimeout(dlTimer); dlTimer = setTimeout(() => { $("dlChip").classList.remove("on"); dlBusy = false; }, delay || 0); }
+/* si el shell nativo descarga por su cuenta, puede llamar window.shDlProgress(0..100) para mover el chip */
+window.shDlProgress = p => { if (!dlBusy) return; clearTimeout(dlTimer); dlShow(p); if (p >= 100) dlEnd(700); else dlTimer = setTimeout(() => dlEnd(0), 15000); };
+async function shDownload(ctx) {
+  if (dlBusy) { toast("Ya se está descargando un video"); return; }
+  const it = ctx.it; let d = null;
+  try { d = await api("/api/embeds/" + it.id + "?fresh=1", 2); } catch (e) { try { d = await ctx.getD(); } catch (e2) {} }
+  const m = d && d.media; if (!m || !m.url) { toast("No se pudo descargar"); return; }
+  const name = m.filename || ("embed-" + it.id + (m.isImage ? ".png" : ".mp4"));
+  dlBusy = true; dlShow(0);
+  if (native && native.download) { native.download(m.url, name); dlEnd(2500); return; }
+  try {
+    const r = await fetch(m.url); if (!r.ok) throw new Error("http " + r.status);
+    const total = +r.headers.get("content-length") || 0, rd = r.body && r.body.getReader; let blob;
+    if (rd) {
+      const reader = r.body.getReader(), parts = []; let got = 0;
+      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; dlShow(total ? Math.min(99, got / total * 100) : null); }
+      blob = new Blob(parts, { type: r.headers.get("content-type") || (m.isImage ? "image/png" : "video/mp4") });
+    } else blob = await r.blob();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+    dlShow(100); toast("Descarga lista"); dlEnd(900);
+  } catch (e) { dlEnd(0); toast("No se pudo descargar; se abre el enlace"); openExternal(m.url); }
+}
+/* ===== Reportar error: panel "Reportar" del .fig (lista de problemas + texto libre) → bot (/api/report) ===== */
+const RP_OPTS = ["400 - El embed no funciona", "770 - El embed está borrado, pero aún sale disponible", "653 - Tarda mucho en cargar", "653 - La miniatura del video no carga"];
+let rpIt = null, rpSel = null, rpOn = false, rpBusy = false;
+function rpCheck() { $("rpSend").classList.toggle("ok", !!(rpSel || $("rpMsg").value.trim())); }
+function rpList(open) { $("rpList").classList.toggle("on", open); $("rpSel").classList.toggle("open", open); }
+function rpShow(it) {
+  if (!it) return; rpIt = it; rpSel = null; rpOn = true; rpBusy = false;
+  $("rpSelTx").textContent = "Elige un problema..."; $("rpSelTx").classList.remove("v"); $("rpMsg").value = ""; $("rpSend").textContent = "Enviar reporte"; rpList(false); rpCheck();
+  const o = $("rpOv"); o.classList.add("on"); void o.offsetWidth; o.classList.add("in");
+}
+function rpClose() { const o = $("rpOv"); rpOn = false; rpIt = null; o.classList.remove("in"); $("rpMsg").blur(); setTimeout(() => { if (!rpOn) o.classList.remove("on"); }, 260); }
+(function () {
+  const l = $("rpList");
+  RP_OPTS.forEach(t => { const d = document.createElement("div"); d.textContent = t; d.onclick = ev => { ev.stopPropagation(); rpSel = { label: t, status: +(t.match(/^\d+/) || [0])[0] || undefined }; $("rpSelTx").textContent = t; $("rpSelTx").classList.add("v"); rpList(false); rpCheck(); }; l.appendChild(d); });
+  $("rpSel").onclick = ev => { ev.stopPropagation(); rpList(!l.classList.contains("on")); };
+  $("rpMsg").oninput = rpCheck;
+  $("rpMsg").onfocus = () => rpList(false);
+  $("rpBox").onclick = () => rpList(false);
+  $("rpOv").onclick = ev => { if (ev.target === $("rpOv")) rpClose(); };
+  $("rpSend").onclick = async () => {
+    const it = rpIt, msg = $("rpMsg").value.trim(); if (!it || rpBusy || !(rpSel || msg)) return;
+    rpBusy = true; $("rpSend").textContent = "Enviando...";
+    try { await reportProblem(it, rpSel ? rpSel.status : undefined, "compartir", { reason: rpSel ? rpSel.label : undefined, message: msg || undefined }); toast("Reporte enviado, gracias"); rpClose(); }
+    catch (e) { toast("No se pudo enviar el reporte"); $("rpSend").textContent = "Enviar reporte"; }
+    rpBusy = false;
+  };
+})();
+/* ===== Reportar un problema: el bot lo manda al canal (sin cifrar, sin borrar); si es el error 400 va a EMBED_LINK_ERROR ===== */
+async function reportProblem(it, status, where, extra) {
+  const tk = Bot.auth && Bot.auth.token, h = { "Content-Type": "application/json" };
+  if (tk) { h.Authorization = "Bearer " + tk; h["x-session"] = tk; }
+  const r = await fetch(withKey("/api/report"), { method: "POST", headers: h, body: JSON.stringify({ embed_id: it && it.id, title: it && it.title, status: status || undefined, where: where || "", ...(extra || {}) }) });
+  if (!r.ok) throw new Error("http " + r.status);
+  return r.json();
+}
+$("pErr").onclick = async ev => {
+  ev.stopPropagation(); const e = $("pErr"), it = cur; if (!it || e._busy) return; e._busy = true;
+  try { await reportProblem(it, 0, "reproductor"); toast("Problema reportado, gracias"); } catch (er) { toast("No se pudo enviar el reporte"); }
+  e._busy = false;
+};
+async function dBump(it) {   // +1 compartido (detalle)
+  const n = dS.shares != null && cur === it ? dS.shares : (it.shares || 0);
+  if (cur === it) dStats({ ...dS, shares: n + 1 });
   try { const r = await Bot.share(it.id); if (cur === it && r && r.shares != null) dStats({ ...dS, shares: r.shares }); } catch (e) { if (cur === it) dStats({ ...dS, shares: n }); }
+}
+function dShare() {   // botón compartir: "Al Abrir Un Embed de la lista" y "Al Abrir Un Embed en los comentarios" (modo pick)
+  const it = cur; if (!it) return; dPop("dsS");
+  shOpen({ it, bump: () => dBump(it), isFav: () => !!dS.favorited, toggleFav: () => dFav(), getD: async () => { if (cur === it && detail) return detail; const d = await api("/api/embeds/" + it.id, 2); if (cur === it) detail = d; return d; } });
 }
 $("dsH").onclick = dHeart; $("dsD").onclick = dDislike; $("dsF").onclick = dFav; $("dsS").onclick = dShare;
 $("dsC").onclick = () => { if (!$("detail").classList.contains("pick")) $("dCom").click(); };
@@ -1637,10 +1882,10 @@ async function openPlayer() {
   if (plCanPlay()) v.play().catch(() => {});
 }
 const plLast = { timer: 0, until: 0 };
-function plTap(ev) {   // reproductor: toque = pausa/reanuda; doble toque = like con la animación
+function plTap(ev) {   // reproductor: toque = abre las opciones; doble toque = like con la animación
   const now = Date.now(), L = plLast;
   if (L.timer || now < L.until) { clearTimeout(L.timer); L.timer = 0; L.until = now + 450; plDouble(ev); return; }
-  L.timer = setTimeout(() => { L.timer = 0; if (vid) vid.paused ? vid.play().catch(() => {}) : vid.pause(); }, 280);
+  L.timer = setTimeout(() => { L.timer = 0; $("player").classList.add("op"); }, 280);
 }
 function plDouble(ev) {
   if (!cur) return;
@@ -1867,6 +2112,65 @@ function openComments() {
   Bot.emojis().then(kFillEmojis).catch(e => { $("kGrid").innerHTML = '<div class="msg">No se pudieron cargar los emojis.<br>Revisa EMOJI_GUILD_ID en el .env del bot.</div>'; });
 }
 $("kList").addEventListener("scroll", () => { const l = $("kList"); if (kNext && l.scrollTop + l.clientHeight > l.scrollHeight - 80) kLoad(false); });
+/* Deslizar hacia abajo para cerrar los comentarios (como TikTok): la hoja sigue al dedo; al soltar, si pasó el umbral o fue un deslizamiento rápido, se cierra; si no, vuelve a su sitio. En la lista solo arranca si ya está arriba del todo. */
+(function () {
+  const C = $("comments"), sheet = C.querySelector(".sheet"), L = $("kList");
+  const moving = () => [sheet, $("kPill"), $("kAtt"), $("kEAtt"), $("kThumbBox")].filter(Boolean);
+  let peeked = false;   // se encendió el menú principal debajo para que se vea al deslizar
+  const SKIP = "#kSort,.ca,.cf,.ked,textarea,input,[contenteditable],.rb,.ci .im,.ci .emb";
+  let sy = 0, st = 0, dy = 0, armed = false, drag = false, last = 0, lt = 0, vy = 0, swallow = false;
+  const unit = () => (C.clientWidth || 412) / 412;
+  function put(y, anim) {
+    moving().forEach(el => { el.style.transition = anim ? "transform .24s cubic-bezier(.2,.8,.2,1)" : "none"; el.style.transform = y ? "translate3d(0," + y + "px,0)" : ""; });
+  }
+  function clear() { moving().forEach(el => { el.style.transition = ""; el.style.transform = ""; el.style.willChange = ""; }); }
+  function start(y, t) {
+    drag = false; dy = 0; vy = 0; armed = false;
+    if (current !== "comments" || C.classList.contains("typing") || C.classList.contains("emo")) return;
+    if (t && t.closest && t.closest(SKIP)) return;
+    if (t && L.contains(t) && L.scrollTop > 0) return;
+    armed = true; sy = y; last = y; lt = performance.now(); st = lt;
+  }
+  function move(y, ev) {
+    if (!armed) return;
+    dy = y - sy;
+    if (!drag) {
+      if (dy < -8) { armed = false; return; }
+      if (dy > 8) {
+        drag = true; moving().forEach(el => el.style.willChange = "transform");
+        if (!C.classList.contains("over")) { C.classList.add("peek"); $("menu").classList.add("on"); peeked = true; }   // desde el detalle: debajo aparece el menú principal
+      } else return;
+    }
+    if (ev.cancelable) ev.preventDefault();
+    const now = performance.now(); if (now > lt) vy = (y - last) / (now - lt); last = y; lt = now;
+    put(Math.max(0, dy - 8), false);
+  }
+  function end() {
+    if (!armed) return; armed = false;
+    if (!drag) return;
+    drag = false; swallow = true; setTimeout(() => { swallow = false; }, 60);
+    const y = Math.max(0, dy - 8);
+    if (y > 110 * unit() || vy > 0.6) {
+      put(C.clientHeight, true);
+      setTimeout(() => {
+        if (C.classList.contains("over")) goBack();
+        else { peeked = false; stack.length = 0; show("menu", false); }   // la pantalla de comentarios se convierte en el menú principal
+        C.classList.remove("peek"); clear();
+      }, 230);
+    } else {
+      put(0, true);
+      setTimeout(() => { clear(); C.classList.remove("peek"); if (peeked) { peeked = false; if (current !== "menu") $("menu").classList.remove("on"); } }, 260);
+    }
+  }
+  sheet.addEventListener("touchstart", e => start(e.touches[0].clientY, e.target), { passive: true });
+  sheet.addEventListener("touchmove", e => move(e.touches[0].clientY, e), { passive: false });
+  sheet.addEventListener("touchend", end); sheet.addEventListener("touchcancel", end);
+  let md = false;   // ratón (escritorio)
+  sheet.addEventListener("mousedown", e => { if (e.button !== 0) return; md = true; start(e.clientY, e.target); });
+  window.addEventListener("mousemove", e => { if (md) move(e.clientY, e); });
+  window.addEventListener("mouseup", () => { if (md) { md = false; end(); } });
+  sheet.addEventListener("click", e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
 $("kThumbBox").onclick = () => goBack();
 kIn.addEventListener("input", kUpd);
 kIn.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); kSend(); } });
@@ -2284,19 +2588,17 @@ async function fDislike(sl) {   // corazón roto = dislike (se puede quitar); da
       r && r.hearted != null ? { hearted: !!r.hearted, hearts: r.hearts != null ? r.hearts : (sl._s || s).hearts } : null);
   } catch (e) { apply(was, s.dislikes || 0, { hearted: wasHeart, hearts: s.hearts || 0 }); if (!e.needLogin) toast(errMsg(e)); }
 }
-/* compartir: copia el mensaje original y suma 1 al contador de veces copiado */
-async function fShare(sl) {
-  const it = sl._it;
-  [sl.querySelector(".f-s"), $("xS")].forEach(e => { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); });
-  let d = sl._d;
-  if (!d) { try { d = sl._d = await api("/api/embeds/" + it.id, 2); } catch (e) { toast("No se pudo copiar"); return; } }
-  const text = d.content || d.message_url || "";
-  if (!text) { toast("No hay mensaje para copiar"); return; }
-  copyText(text); toast("Mensaje copiado");
-  const s = sl._s || { hearts: it.hearts || 0, comments: it.comments || 0 }, n = (s.shares != null ? s.shares : it.shares || 0);
+/* compartir: abre el panel de redes; cada vez que se comparte (o se copia el enlace) suma 1 */
+async function fBump(sl) {
+  const it = sl._it, s = sl._s || { hearts: it.hearts || 0, comments: it.comments || 0 }, n = (s.shares != null ? s.shares : it.shares || 0);
   fCounts(sl, { ...s, shares: n + 1 });
   try { const r = await Bot.share(it.id); if (r && r.shares != null) fCounts(sl, { ...(sl._s || s), shares: r.shares }); }
   catch (e) { fCounts(sl, { ...(sl._s || s), shares: n }); }
+}
+function fShare(sl) {
+  const it = sl._it;
+  [sl.querySelector(".f-s"), $("xS")].forEach(e => { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); });
+  shOpen({ it, bump: () => fBump(sl), isFav: () => !!(sl._s && sl._s.favorited), toggleFav: () => fFav(sl), afterIgnore: () => fDrop(sl, true), getD: async () => sl._d || (sl._d = await api("/api/embeds/" + it.id, 2)) });
 }
 function fComments(sl) { cur = sl._it; if (F.x) fCollapse(); openComments(); }
 
@@ -3229,7 +3531,7 @@ function nfText(i) {
   const t = '«' + esc(i.title || "") + '»', who = '<b>' + esc(i.un || "Alguien") + '</b>';
   if (i.t === "heart" && i.un) return who + ' dio corazón a tu embed ' + t;
   if (i.t === "heart") return 'Tu embed ' + t + ' recibió <b>' + i.n + '</b> ' + (i.n === 1 ? "corazón" : "corazones");
-  if (i.t === "share") return 'Copiaron el mensaje de tu embed ' + t + ' (<b>' + i.n + '</b> ' + (i.n === 1 ? "vez" : "veces") + ')';
+  if (i.t === "share") return 'Compartieron tu embed ' + t + ' (<b>' + i.n + '</b> ' + (i.n === 1 ? "vez" : "veces") + ')';
   if (i.t === "follow") return who + ' empezó a seguirte';
   const q = i.tx ? ': “' + Bot.renderText(i.tx) + '”' : "";
   if (!i.un) return 'Tu embed ' + t + ' tiene <b>' + (i.n || 1) + '</b> comentario(s) nuevo(s)';

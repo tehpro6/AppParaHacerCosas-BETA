@@ -101,6 +101,8 @@ window.Bot = (function () {
     addTags: (id, add) => post("/api/embeds/" + id + "/tags", { add }),
     removeTag: (id, remove) => post("/api/embeds/" + id + "/tags", { remove }),
     embedSocial: id => get("/api/embeds/" + id + "/social"),
+    /** Quién dio corazón a un embed TUYO: { items:[{ user_id, username, nickname, avatar, created_at, is_me }] }. Requiere GET /api/embeds/:id/hearts en el bot. */
+    embedHearts: id => get("/api/embeds/" + id + "/hearts", { tries: 1 }),
     /** Se copió el mensaje original: suma 1 al contador de copias. Devuelve { shares }. */
     share: id => post("/api/embeds/" + id + "/share"),
     /** Guarda / quita el embed de tus favoritos (privado). Devuelve { favorited }. */

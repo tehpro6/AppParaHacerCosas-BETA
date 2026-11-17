@@ -134,6 +134,8 @@ window.Bot = (function () {
       if (file.size > 10 * 1024 * 1024) return Promise.reject(new Error("El video supera los 10 MB"));
       return call("POST", "/api/videos?name=" + encodeURIComponent(file.name || "video"), undefined, { raw: file, type: file.type || "video/mp4", tries: 1 });
     },
+    /** Top de embeds por cuántas veces se usó el mismo enlace: { items:[{ id, title, username, user_id, uses }] }. Requiere GET /api/embeds/top (destacados.js). */
+    topEmbeds: (limit = 15) => get("/api/embeds/top?limit=" + limit, { tries: 2 }),
     imageSrc: p => url(p),
   };
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=overlays-content">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,6 +56,20 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 
 /* ---------- Pantalla de carga al inicio ---------- */
 #splash{background:#000}
+/* ---------- Actualizaciones ---------- */
+#update,#noupdate{font-family:Inter,system-ui,sans-serif;color:#fff;text-align:center}
+#update .upT,#noupdate .upT{position:absolute;left:calc(27*var(--u));width:calc(358*var(--u));top:calc(45*var(--u));font-weight:600;font-size:calc(32*var(--u));line-height:calc(39*var(--u))}
+#update .upN,#noupdate .upN{position:absolute;left:calc(27*var(--u));width:calc(358*var(--u));top:calc(129*var(--u));font-weight:600;font-size:calc(16*var(--u));line-height:calc(19*var(--u))}
+#update .upV,#noupdate .upV{position:absolute;left:calc(27*var(--u));width:calc(358*var(--u));top:calc(154*var(--u));font-weight:600;font-size:calc(16*var(--u));line-height:calc(19*var(--u))}
+#update .upL,#noupdate .upL{position:absolute;left:calc(121*var(--u));top:calc(186*var(--u));width:calc(171*var(--u));height:calc(171*var(--u));border-radius:calc(17*var(--u));object-fit:cover}
+#update .upD,#noupdate .upD{position:absolute;left:calc(14*var(--u));top:calc(392*var(--u));width:calc(384*var(--u));height:calc(330*var(--u));overflow-y:auto;scrollbar-width:none;font-weight:400;font-size:calc(20*var(--u));line-height:calc(24*var(--u));white-space:pre-wrap;word-break:break-word}
+#update .upD::-webkit-scrollbar{display:none}
+.upB{position:absolute;left:0;width:100%;padding:calc(5*var(--u)) 0;text-align:center;font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u));cursor:pointer;transition:opacity .15s}
+.upB.busy{opacity:.5;pointer-events:none}
+#upGo,#nuOk{top:calc(737*var(--u));color:#43e3ff}#upLater{top:calc(783*var(--u));color:#b23030}
+#noupdate .back{left:calc(6*var(--u));top:calc(6*var(--u))}
+html.light #upGo,html.light #nuOk,html.light #rwUpd{color:#0a7bb0!important}
+html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.light #noupdate .upN,html.light #update .upV,html.light #noupdate .upV,html.light #update .upD,html.light #noupdate .upD{color:#14123a}
 #splash img{position:absolute;left:calc(87*var(--u));top:50%;margin-top:calc(-119*var(--u));width:calc(238*var(--u));height:calc(238*var(--u));border-radius:calc(17*var(--u))}
 
 /* ---------- Menú inicio ---------- */
@@ -188,10 +202,12 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 #cPub.off{opacity:.45}#cPub.busy{opacity:.7;pointer-events:none}
 
 .tagbox{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:calc(4*var(--u));pointer-events:none}
-.tagia{position:relative;height:calc(20*var(--u));box-sizing:border-box;padding:0 calc(8*var(--u)) 0 calc(11*var(--u));border-radius:calc(4*var(--u));background:#3647b1;color:#89b8ff;font:500 calc(11*var(--u))/calc(20*var(--u)) Inter,system-ui,sans-serif;white-space:nowrap}
-.tagia::before{content:"";position:absolute;left:calc(3*var(--u));top:calc(7*var(--u));width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:#89b8ff}
+.tagia{position:relative;height:calc(20*var(--u));box-sizing:border-box;padding:0 calc(8*var(--u)) 0 calc(11*var(--u));border-radius:calc(4*var(--u));background:#a4a4a4;color:#000;font:500 calc(11*var(--u))/calc(20*var(--u)) Inter,system-ui,sans-serif;white-space:nowrap}
+.tagia::before{content:"";position:absolute;left:calc(3*var(--u));top:calc(7*var(--u));width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:#fff}
+/* Tag IA (Mierd-IA / Semi-IA): azul. Cualquier otro tag usa el diseño TagNAME: gris #a4a4a4, texto negro, punto blanco */
+.tagia.ia{background:#3647b1;color:#89b8ff}.tagia.ia::before{background:#89b8ff}
 .card .tagbox{left:calc(8*var(--u));top:calc(8*var(--u));max-width:calc(154*var(--u))}
-.fs .tagbox{left:calc(61*var(--u));bottom:calc(98*var(--u));max-width:calc(290*var(--u))}
+.fs .tagbox{left:calc(61*var(--u));bottom:calc(98*var(--u));max-width:calc(290*var(--u));gap:calc(8*var(--u))}
 #cTg{position:absolute;left:calc(77*var(--u));top:calc(652*var(--u));width:calc(297*var(--u));box-sizing:border-box;padding:calc(10*var(--u)) calc(14*var(--u));border:0;outline:0;border-radius:calc(16*var(--u));background:rgba(217,217,217,.15);color:#fff;font:600 calc(15*var(--u))/1.2 Inter,system-ui,sans-serif;transition:top .35s;-webkit-user-select:text;user-select:text}
 #cTg::placeholder{color:rgba(255,255,255,.55)}
 #create.filled #cTg{top:calc(612*var(--u))}
@@ -249,6 +265,12 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 #kSend::after{content:"";position:absolute;left:calc(10*var(--u));top:calc(9*var(--u));width:calc(10*var(--u));height:calc(10*var(--u));border-top:calc(3*var(--u)) solid #fff;border-right:calc(3*var(--u)) solid #fff;transform:rotate(45deg) translate(calc(-2*var(--u)),calc(2*var(--u)))}
 #kAtt{position:absolute;left:calc(26*var(--u));top:calc(752*var(--u));width:calc(87*var(--u));height:calc(87*var(--u));border-radius:calc(15*var(--u));overflow:hidden;display:none;animation:fup .25s ease-out}
 #kAtt img{width:100%;height:100%;object-fit:cover}
+#kRep{position:absolute;right:calc(10*var(--u));bottom:100%;margin-bottom:calc(6*var(--u));display:none;align-items:center;gap:calc(8*var(--u));max-width:calc(250*var(--u));padding:calc(6*var(--u)) calc(8*var(--u)) calc(6*var(--u)) calc(12*var(--u));border-radius:calc(16*var(--u));background:rgba(25,25,60,.95);color:#fff;font-weight:600;font-size:calc(12*var(--u));line-height:calc(16*var(--u));animation:fup .2s ease-out}
+#kRep.on{display:flex}#kRep span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kRep b{flex:none;width:calc(20*var(--u));height:calc(20*var(--u));border-radius:50%;background:rgba(255,255,255,.2);text-align:center;line-height:calc(19*var(--u));font-size:calc(14*var(--u));cursor:pointer}
+.ci.rp{margin-left:calc(30*var(--u))}
+.ci .rt{margin:calc(2*var(--u)) 0 0 calc(42*var(--u));font-size:calc(12*var(--u));font-weight:600;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .rb{margin-left:calc(12*var(--u));font-weight:700;cursor:pointer;opacity:.85}.ci .rb:active{opacity:.5}
 #kAtt b{position:absolute;right:calc(4*var(--u));top:calc(4*var(--u));width:calc(22*var(--u));height:calc(22*var(--u));border-radius:50%;background:rgba(0,0,0,.65);text-align:center;font-size:calc(16*var(--u));line-height:calc(21*var(--u))}
 #kEmoji{position:absolute;left:0;top:calc(575*var(--u));width:100%;bottom:0;background:#d9d9d9;border-radius:calc(20*var(--u)) calc(20*var(--u)) 0 0;color:#000;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:6}
 #comments.emo #kEmoji{transform:none}
@@ -261,6 +283,56 @@ body{font-family:"Inter",system-ui,sans-serif;color:#fff;display:flex;justify-co
 .act.a3 .cc{width:calc(52*var(--u));height:calc(52*var(--u));border-radius:50%;background:#202c5c;display:flex;align-items:center;justify-content:center}
 .act.a3 .cc img{width:calc(30*var(--u));height:calc(30*var(--u));border-radius:0;transform:none}
 .act.a3{margin-top:calc(16*var(--u))}.act.a3 div{margin-top:calc(11*var(--u))}
+
+
+/* ===== Modo escribir: solo se puede comentar (teclado o emojis). La app NO se mueve; solo sube la barra de comentar ===== */
+html.kbd #app{height:var(--appH)}
+#kBlock{position:absolute;inset:0;z-index:3;display:none;background:rgba(0,0,0,.3);touch-action:none;animation:in .2s ease-out}
+#comments.typing #kBlock{display:block}
+#comments.typing #kPill,#comments.typing #kAtt,#comments.typing #kEAtt{z-index:4}
+#comments.typing:not(.emo) #kPill{top:auto;bottom:calc(var(--kbB,0px) + 8*var(--u));transition:none}
+#comments.typing:not(.emo) #kAtt,#comments.typing:not(.emo) #kEAtt{top:auto;bottom:calc(var(--kbB,0px) + var(--pillH,46px) + 18*var(--u))}
+#comments.typing:not(.emo) #kList{bottom:calc(var(--kbB,0px) + var(--pillH,46px) + 24*var(--u))}
+
+
+/* ===== Detalle (lista y comentarios): mismo diseño que "Menu Inicio_Vertical con MAS" + favorito + tags ===== */
+#detail .dc{width:calc(412*var(--u));padding:calc(105*var(--u)) 0 calc(150*var(--u)) 0}
+#detail .vbox{width:100%;height:calc(346*var(--u));border-radius:0;background:#000;cursor:pointer}
+#detail .vbox img{object-fit:contain}
+#detail .dsh{position:relative;z-index:2;margin-top:calc(-36*var(--u));min-height:calc(560*var(--u));background:var(--bg-main);border-radius:calc(30*var(--u)) calc(30*var(--u)) 0 0;box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0,0,0,.55),inset 0 1px 0 rgba(160,175,255,.22);padding-bottom:calc(40*var(--u))}
+html.light #detail .dsh{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0,0,0,.15)}
+#detail .date{display:none}
+#detail .eid{margin:calc(49*var(--u)) 0 0 calc(21*var(--u));font-weight:600;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
+#detail .name{margin:calc(3*var(--u)) 0 0 calc(14*var(--u));width:calc(384*var(--u));font-weight:400;font-size:calc(24*var(--u));line-height:calc(30*var(--u))}
+#detail .name.one{height:calc(40*var(--u));line-height:calc(40*var(--u))}
+#detail .by{margin:calc(4*var(--u)) 0 0 calc(14*var(--u));font-size:calc(13*var(--u));line-height:calc(16*var(--u))}
+#dTags{margin:calc(12*var(--u)) 0 0 calc(14*var(--u));width:calc(384*var(--u))}
+#dTags:empty{display:none}
+#dTags .tagbox{position:static;max-width:none;gap:calc(8*var(--u));pointer-events:none}
+#dTags .tagia{height:calc(26*var(--u));padding:0 calc(10*var(--u)) 0 calc(18*var(--u));border-radius:calc(6*var(--u));font-size:calc(14*var(--u));line-height:calc(26*var(--u))}
+#dTags .tagia::before{left:calc(6*var(--u));top:calc(9*var(--u));width:calc(8*var(--u));height:calc(8*var(--u))}
+#detail .dstat{margin:calc(20*var(--u)) 0 0 0;width:100%;height:calc(32*var(--u))}
+#detail .dstat .di{position:absolute;top:0;height:calc(32*var(--u));object-fit:contain;pointer-events:auto;cursor:pointer;transition:transform .15s}
+#detail .dstat .di::after{content:"";position:absolute;inset:-10px}
+#detail .dstat .di:active{transform:scale(.88)}
+#detail .dstat .di.pop{animation:pop .32s cubic-bezier(.2,.9,.3,1.6)}
+#detail .dstat .n{font-weight:800;font-size:calc(20*var(--u));top:calc(4*var(--u))}
+#dsD.on{filter:brightness(0) invert(23%) sepia(96%) saturate(5500%) hue-rotate(350deg) brightness(95%)}
+#dsF.on{filter:brightness(0) saturate(100%) invert(82%) sepia(61%) saturate(1180%) hue-rotate(356deg) brightness(103%)}
+#detail .dstat+.user,#detail.pick .dstat+.user{margin-top:calc(40*var(--u))}
+#detail .user{width:calc(380*var(--u));margin-left:calc(23*var(--u))}
+#detail .user .av{width:calc(90*var(--u));height:calc(90*var(--u))}
+#detail .user .nick{left:calc(106*var(--u))}
+#detail .dacts{display:flex;gap:calc(26*var(--u));margin:calc(26*var(--u)) 0 0 calc(23*var(--u));align-items:flex-start}
+#detail .dacts .act{margin:0;width:calc(96*var(--u));text-align:center}
+#detail .dacts .act img,#detail .dacts .act .cc{margin:0 auto}
+#detail .dacts .act div{margin-top:calc(8*var(--u));white-space:normal;font-size:calc(14*var(--u));line-height:calc(17*var(--u))}
+#detail .dacts .act.a3 .cc{display:flex}
+#detail .dacts .act.a3 div:last-child{margin-top:calc(8*var(--u))}
+#detail .copy{margin:calc(22*var(--u)) 0 0 calc(43*var(--u))}
+#detail.pick .dstat{display:block}
+#detail.pick #dCom,#detail.pick #dsC,#detail.pick #dnC{display:none}
+#detail.pick #dsC{pointer-events:none}
 
 /* ---------- Opciones (reproductor) ---------- */
 #plDots{position:absolute;left:calc(352*var(--u));top:calc(14*var(--u));width:calc(52*var(--u));height:calc(92*var(--u));cursor:pointer;z-index:5}
@@ -314,9 +386,9 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 #list.pick .bar{display:none}
 .bar .bA::before{width:calc(8.764*var(--u));height:calc(40.449*var(--u));margin:calc(-20.2*var(--u)) 0 0 calc(-4.38*var(--u))}
 .bar .bA::after{width:calc(40.449*var(--u));height:calc(8.764*var(--u));margin:calc(-4.38*var(--u)) 0 0 calc(-20.2*var(--u))}
-#fScroll{position:absolute;left:0;right:0;top:calc(109*var(--u));bottom:calc(137*var(--u));overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;background:#000;overscroll-behavior:contain}
+#fScroll{position:absolute;left:0;right:0;top:calc(109*var(--u));bottom:calc(137*var(--u));overflow:hidden;touch-action:none;scrollbar-width:none;background:#000;overscroll-behavior:contain}
 #fScroll::-webkit-scrollbar{display:none}
-.fs{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.fs{position:relative;height:100%;overflow:hidden}
 .fm{position:absolute;inset:0;background:#000;cursor:pointer}
 .fm img.ft,.fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .fm img.ft{opacity:0;transition:opacity .3s}.fm img.ft.ok{opacity:1}
@@ -358,6 +430,7 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 #xName{margin:calc(3*var(--u)) 0 0 calc(14*var(--u));width:calc(384*var(--u));font-weight:400;font-size:calc(24*var(--u));line-height:calc(30*var(--u));word-break:break-word;-webkit-user-select:text;user-select:text}
 #xName .lk{display:block;font-size:calc(20*var(--u))}
 #xBy{margin:calc(4*var(--u)) 0 0 calc(14*var(--u));font-weight:400;font-size:calc(13*var(--u));line-height:calc(16*var(--u))}
+#xTags{margin:calc(12*var(--u)) 0 0 calc(14*var(--u));width:calc(384*var(--u))}#xTags:empty{display:none}#xTags .tagbox{position:static;max-width:none;gap:calc(8*var(--u))}#xTags .tagia{height:calc(26*var(--u));padding:0 calc(10*var(--u)) 0 calc(18*var(--u));border-radius:calc(6*var(--u));font-size:calc(14*var(--u));line-height:calc(26*var(--u))}#xTags .tagia::before{left:calc(6*var(--u));top:calc(9*var(--u));width:calc(8*var(--u));height:calc(8*var(--u))}
 #xRow{position:relative;height:calc(32*var(--u));margin-top:calc(10*var(--u))}
 .xi{position:absolute;top:0;height:calc(32*var(--u));width:calc(39*var(--u));cursor:pointer;object-fit:contain}
 .xn{position:absolute;top:calc(3*var(--u));font-weight:800;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
@@ -433,7 +506,6 @@ html.light .ci .ca svg{stroke:#14123a}
 html.light .ci .ca b,html.light .ci .cf b,html.light .ci .ked .kbt b{background:rgba(0,0,0,.1)}
 html.light .ci .ked .kbt b.ok{background:var(--btn)}
 html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0,0,0,.15)}
-html.hidenomedia .card.nomedia{display:none}
 .tico{position:absolute;top:calc(28*var(--u));width:calc(43*var(--u));height:calc(43*var(--u));cursor:pointer;z-index:7;transition:opacity .15s,transform .15s}
 .tico:active{opacity:.6;transform:scale(.92)}
 /* Lupa (buscar usuario) y engranaje: solo donde los marca el .fig */
@@ -450,11 +522,16 @@ html.hidenomedia .card.nomedia{display:none}
 .ajl .ck{position:absolute;left:calc(17*var(--u));top:calc(14*var(--u));width:calc(15*var(--u));height:calc(15*var(--u));border-radius:50%;border:calc(2*var(--u)) solid rgba(217,217,217,.7);transition:background .2s}
 .ajl .ck.on{background:#d9d9d9;border-color:#d9d9d9}
 #cpBox{display:none;position:relative;height:calc(99*var(--u))}#cpBox.open{display:block}
-#svBox{display:none;padding:calc(6*var(--u)) calc(24*var(--u)) calc(14*var(--u)) calc(44*var(--u))}#svBox.open{display:block}
-#svBox input{display:block;width:100%;box-sizing:border-box;margin:calc(8*var(--u)) 0 0;height:calc(38*var(--u));padding:0 calc(12*var(--u));border-radius:calc(10*var(--u));border:calc(1.5*var(--u)) solid rgba(217,217,217,.45);background:rgba(217,217,217,.12);color:inherit;font:500 calc(15*var(--u))/calc(38*var(--u)) Inter,system-ui,sans-serif;outline:none}
-#svBox .sb{display:inline-block;margin:calc(10*var(--u)) calc(8*var(--u)) 0 0;padding:0 calc(14*var(--u));height:calc(32*var(--u));border-radius:calc(10*var(--u));background:#d9d9d9;color:#000;font:700 calc(14*var(--u))/calc(32*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
-#svBox .sb:active{transform:scale(.95)}
-#svBox .svh{margin-top:calc(8*var(--u));font:500 calc(13*var(--u))/calc(18*var(--u)) Inter,system-ui,sans-serif;opacity:.85;white-space:pre-line;word-break:break-all}
+#tgBox{display:none;padding:calc(6*var(--u)) calc(24*var(--u)) calc(14*var(--u)) calc(44*var(--u))}#tgBox.open{display:block}
+#tgBox input{display:block;width:100%;box-sizing:border-box;margin:calc(8*var(--u)) 0 0;height:calc(38*var(--u));padding:0 calc(12*var(--u));border-radius:calc(10*var(--u));border:calc(1.5*var(--u)) solid rgba(217,217,217,.45);background:rgba(217,217,217,.12);color:inherit;font:500 calc(15*var(--u))/calc(38*var(--u)) Inter,system-ui,sans-serif;outline:none}
+#tgBox .sb{display:inline-block;margin:calc(10*var(--u)) calc(8*var(--u)) 0 0;padding:0 calc(14*var(--u));height:calc(32*var(--u));border-radius:calc(10*var(--u));background:#d9d9d9;color:#000;font:700 calc(14*var(--u))/calc(32*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
+#tgBox .sb:active{transform:scale(.95)}
+#tgBox .tgl{margin-top:calc(10*var(--u))}
+#tgBox .tgc{display:inline-block;margin:calc(6*var(--u)) calc(6*var(--u)) 0 0;padding:0 calc(12*var(--u));height:calc(28*var(--u));border-radius:calc(14*var(--u));background:rgba(217,217,217,.25);font:600 calc(14*var(--u))/calc(28*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
+#tgBox #tgList .tgc::after{content:' \2715';opacity:.7}
+#tgBox #tgAll .tgc.on{background:#d9d9d9;color:#000}
+#tgBox .tgc i{font-style:normal;opacity:.6;margin-left:calc(5*var(--u));font-size:calc(12*var(--u))}
+#tgBox .svh{margin-top:calc(8*var(--u));font:500 calc(13*var(--u))/calc(18*var(--u)) Inter,system-ui,sans-serif;opacity:.85;white-space:pre-line;word-break:break-all}
 #cpBox .md{position:absolute;top:calc(2*var(--u));width:calc(61*var(--u));height:calc(24*var(--u));border-radius:calc(6*var(--u));text-align:center;font:500 calc(16*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
 #cpBox .md.on{background:rgba(217,217,217,.25)}
 #mdDark{left:calc(41*var(--u))}#mdLight{left:calc(127*var(--u))}
@@ -619,7 +696,6 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 .dstat img{position:absolute;top:0;height:calc(32*var(--u));object-fit:contain;pointer-events:none}
 .dstat .n{position:absolute;top:calc(3*var(--u));font-weight:400;font-size:calc(24*var(--u));line-height:calc(29*var(--u));white-space:nowrap}
 .dstat+.user{margin-top:calc(32*var(--u))}
-#detail.pick .dstat{display:none}
 #detail.pick .dstat+.user{margin-top:calc(44*var(--u))}
 /* Al Abrir Un Embed en los comentarios: detalle en modo selección, con "+" para agregar */
 #dAdd{display:none;position:absolute;left:calc(176*var(--u));bottom:calc(26*var(--u));width:calc(61*var(--u));height:calc(60*var(--u));border-radius:50%;background:#d9d9d9;cursor:pointer;z-index:6;box-shadow:0 calc(4*var(--u)) calc(12*var(--u)) rgba(0,0,0,.4)}
@@ -640,7 +716,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <!-- Menu Inicio_Vertical (FYP de embeds random) -->
   <section id="menu" class="screen bg-main" data-tabs="emb" data-bar>
     <div id="mnScrim"></div>
-    <div id="mnSheet"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o" id="mnDl" style="top:calc(90*var(--u))">Descargar video</div><div class="o" id="mnMsg" style="top:calc(147*var(--u))">Ir al mensaje original</div></div>
+    <div id="mnSheet"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o" id="mnDl" style="top:calc(90*var(--u))">Descargar video</div><div class="o" id="mnMsg" style="top:calc(147*var(--u))">Ir al mensaje original</div><div class="o" id="mnIg" style="top:calc(204*var(--u))">Ignorar embed</div></div>
     <div id="ownScrim"></div>
     <div id="ownSheet"><div class="h">Opciones</div>
       <div class="ob" id="ownEd"><img src="img/editar.png" alt=""></div><div class="ol" id="ownLe">Editar embed</div>
@@ -652,7 +728,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div id="fState" class="lx"></div>
     <div id="fProg"><i></i></div>
     <div id="fSheet"><div id="fSin">
-      <div id="xId"></div><div id="xName" class="lx" style="letter-spacing:0"></div><div id="xBy"></div>
+      <div id="xId"></div><div id="xName" class="lx" style="letter-spacing:0"></div><div id="xBy"></div><div id="xTags"></div>
       <div id="xRow">
         <img class="xi" id="xH" src="img/heart.png" alt=""><div class="xn" id="nH">0</div>
         <img class="xi" id="xD" src="img/icon6.png" alt=""><div class="xn" id="nD">0</div>
@@ -731,21 +807,32 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <img class="tico" id="dtUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="dtGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div id="dScroll"><div class="dc">
       <div class="vbox" id="dVideo"><img id="dThumb" alt=""></div>
-      <div class="date lx" id="dDate"></div>
-      <div class="eid" id="dId"></div>
-      <div class="name lx" id="dName"></div>
-      <div class="by" id="dBy"></div>
-      <div class="dstat" id="dStat"><img id="dsH" src="img/heart.png" alt="" style="left:calc(21*var(--u));width:calc(39*var(--u))"><div class="n" id="dnH" style="left:calc(73*var(--u))">0</div><img id="dsD" src="img/icon6.png" alt="" style="left:calc(112*var(--u));width:calc(39*var(--u))"><div class="n" id="dnD" style="left:calc(163*var(--u))">0</div><img id="dsC" src="img/comment.png" alt="" style="left:calc(214*var(--u));width:calc(34*var(--u))"><div class="n" id="dnC" style="left:calc(258*var(--u))">0</div><img id="dsS" src="img/share.png" alt="" style="left:calc(319*var(--u));width:calc(35*var(--u))"><div class="n" id="dnS" style="left:calc(364*var(--u))">0</div></div>
-      <div class="user" id="dUser">
-        <img class="av" id="dAv" alt="">
-        <div class="nick lx" id="dNick"></div>
-        <div class="at lx" id="dAt"></div>
-        <div class="join" id="dJoin"></div>
+      <div class="dsh">
+        <div class="date lx" id="dDate"></div>
+        <div class="eid" id="dId"></div>
+        <div class="name lx" id="dName"></div>
+        <div class="by" id="dBy"></div>
+        <div id="dTags"></div>
+        <div class="dstat" id="dStat">
+          <img class="di" id="dsH" src="img/heart.png" alt="" style="left:calc(14*var(--u));width:calc(36*var(--u))"><div class="n" id="dnH" style="left:calc(55*var(--u))">0</div>
+          <img class="di" id="dsD" src="img/icon6.png" alt="" style="left:calc(97*var(--u));width:calc(36*var(--u))"><div class="n" id="dnD" style="left:calc(138*var(--u))">0</div>
+          <img class="di" id="dsC" src="img/comment.png" alt="" style="left:calc(180*var(--u));width:calc(32*var(--u))"><div class="n" id="dnC" style="left:calc(221*var(--u))">0</div>
+          <img class="di" id="dsS" src="img/share.png" alt="" style="left:calc(263*var(--u));width:calc(32*var(--u))"><div class="n" id="dnS" style="left:calc(304*var(--u))">0</div>
+          <img class="di" id="dsF" src="img/favorito.png" alt="Guardar en favoritos" style="left:calc(346*var(--u));width:calc(33*var(--u))"><div class="n" id="dnF" style="left:calc(383*var(--u))">0</div>
+        </div>
+        <div class="user" id="dUser">
+          <img class="av" id="dAv" alt="">
+          <div class="nick lx" id="dNick"></div>
+          <div class="at lx" id="dAt"></div>
+          <div class="join" id="dJoin"></div>
+        </div>
+        <div class="dacts">
+          <div class="act a1" id="dOpen"><img src="img/discord.png" alt=""><div>Mensaje original</div></div>
+          <div class="act a2" id="dDl"><img src="img/download.png" alt=""><div id="dDlTx">Descargar vídeo</div></div>
+          <div class="act a3" id="dCom"><div class="cc"><img src="img/comment.png" alt=""></div><div>Comentarios</div></div>
+        </div>
+        <div class="copy" id="dCopy"><span class="lx" id="dCopyTx">COPIAR MENSAJE ORIGINAL</span></div>
       </div>
-      <div class="copy" id="dCopy"><span class="lx" id="dCopyTx">COPIAR MENSAJE ORIGINAL</span></div>
-      <div class="act a1" id="dOpen"><img src="img/discord.png" alt=""><div>Abrir Mensaje Original</div></div>
-      <div class="act a2" id="dDl"><img src="img/download.png" alt=""><div id="dDlTx">Descargar vídeo</div></div>
-      <div class="act a3" id="dCom"><div class="cc"><img src="img/comment.png" alt=""></div><div>Comentarios</div></div>
     </div></div>
     <div id="dAdd" role="button" aria-label="Agregar embed al comentario"></div>
     <div class="fade top" style="background:var(--navy)"></div>
@@ -780,7 +867,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
       <div id="cFn"></div><input type="file" id="cFile" accept="video/*" hidden>
     </div>
     <div id="cIA"><i></i>Mierd-IA (hecho con inteligencia artificial)</div>
-    <input id="cTg" maxlength="120" placeholder="Más tags (separados por coma)" spellcheck="false" autocomplete="off">
+    <input id="cTg" maxlength="120" placeholder="Más tags (ej: Semi-IA, Meme)" spellcheck="false" autocomplete="off">
     <div class="cbtn lx" id="cDel" style="letter-spacing:0">BORRAR</div>
     <div class="cbtn lx off" id="cPub" style="letter-spacing:0">PUBLICAR</div>
   </section>
@@ -793,9 +880,11 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
       <div id="kSort"><b>De recientes a viejo</b><b>Más viejo a reciente</b><b>Con contenido multimedia</b><b>Del creador</b></div>
       <div id="kList"></div><div id="kEmpty">Sé el primero en comentar</div>
     </div>
+    <div id="kBlock"></div>
     <div id="kAtt"><img alt=""><b id="kAttX">×</b></div>
     <div id="kEAtt"><img class="t" alt=""><i class="pl"></i><b id="kEAttX">×</b></div>
     <div id="kPill">
+      <div id="kRep"><span></span><b aria-label="Cancelar respuesta">×</b></div>
       <div id="kIn" contenteditable="true" data-ph="Comenta aquí..." enterkeyhint="send"></div>
       <img class="ic press" id="kEmb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 27' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='21' height='17' rx='4'/%3E%3Cpath d='M11 10.2v6.6l5.6-3.3z' fill='%23000'/%3E%3C/svg%3E" alt="Adjuntar embed">
       <img class="ic press" id="kEmo" src="img/emoji.png" alt="" style="filter:none">
@@ -804,6 +893,26 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     </div>
     <input type="file" id="kFile" accept="image/*" hidden>
     <div id="kEmoji"><div class="et">Emojis</div><div id="kGrid"></div></div>
+  </section>
+  <!-- Hay una actualización: se abre al iniciar la app o desde Ajustes -> Actualizar la app -->
+  <section id="update" class="screen bg-main">
+    <div class="upT">¿Desea instalar la nueva actualización?</div>
+    <div class="upN" id="upName">App Para Hacer Cosas</div>
+    <div class="upV" id="upVer">Versión: -</div>
+    <img class="upL" src="img/logo.png" alt="">
+    <div class="upD" id="upNotes"></div>
+    <div class="upB" id="upGo">Actualizar</div>
+    <div class="upB" id="upLater">Más tarde</div>
+  </section>
+  <!-- No hay actualizaciones disponibles (Ajustes -> Actualizar la app) -->
+  <section id="noupdate" class="screen bg-main">
+    <div class="back flat" data-back></div>
+    <div class="upT">Todo al día</div>
+    <div class="upN" id="nuName">App Para Hacer Cosas</div>
+    <div class="upV" id="nuVer">Versión: -</div>
+    <img class="upL" src="img/logo.png" alt="">
+    <div class="upD" style="text-align:center;top:calc(400*var(--u))">No hay actualizaciones disponibles.<br>Ya tienes la última versión de la app.</div>
+    <div class="upB" id="nuOk">Aceptar</div>
   </section>
   <!-- Ajustes (engranaje) -->
   <section id="settings" class="screen bg-main">
@@ -818,13 +927,16 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
       <div class="ln"></div>
       <div class="rw lx" id="rwIgn"><i class="ck"></i>Mostrar embeds ignorados</div>
       <div class="ln"></div>
-      <div class="rw lx" id="rwSrv">Servidor del bot</div>
-      <div id="svBox">
-        <div class="svh" id="svNow"></div>
-        <input id="svUrl" type="text" placeholder="http://192.168.1.10:3000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <input id="svKey" type="text" placeholder="Clave de la API (si tu bot la usa)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-        <div class="sb" id="svTest">Probar y guardar</div><div class="sb" id="svReset">Usar el de siempre</div>
-        <div class="svh" id="svMsg"></div>
+      <div class="rw lx" id="rwUpd" style="color:#74d5ff">Actualizar la app</div>
+      <div class="ln"></div>
+      <div class="rw lx" id="rwTg">Ocultar tags en el FYP</div>
+      <div id="tgBox">
+        <div class="svh">Los embeds con estos tags no te saldrán en el FYP. En el buscador se siguen viendo.</div>
+        <input id="tgIn" type="text" placeholder="Tag a ocultar (ej: IA, Meme)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+        <div class="sb" id="tgAdd">Agregar</div>
+        <div class="tgl" id="tgList"></div>
+        <div class="svh" style="margin-top:calc(16*var(--u))">Tags disponibles (toca para ocultar / mostrar):</div>
+        <div class="tgl" id="tgAll"><div class="svh">Cargando...</div></div>
       </div>
       <div class="ln"></div>
     </div>
@@ -874,8 +986,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 (function () {
   var C = window.APP_CONFIG = window.APP_CONFIG || {}; C.API_DEFAULT = C.API || ""; C.KEY_DEFAULT = C.API_KEY || "";
   try {
-    var u = localStorage.getItem("api_url_override");
-    if (u) { C.API = u.replace(/\/+$/, ""); C.API_KEY = localStorage.getItem("api_key_override") || ""; }
+    localStorage.removeItem("api_url_override"); localStorage.removeItem("api_key_override");   // la opción "Servidor del bot" ya no existe
   } catch (e) {}
 })();
 </script>
@@ -1011,6 +1122,7 @@ function show(id, push = true) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
   if (pickMode && id !== "list" && id !== "detail" && id !== "player" && id !== "comments") exitPick();
   current = id; navMark();
+  if (id !== "comments") { try { kExit(); } catch (e) {} }
   if (id === "comments" && $("comments").classList.contains("over")) $("menu").classList.add("on");
   if (typeof fOnShow === "function") fOnShow(id);
 }
@@ -1025,12 +1137,13 @@ function goBack() {
     const o = scOwner; if (stack[stack.length - 1] === "account") { stack.pop(); openAccount(true, o); } else show(stack.pop() || "account", false);
     return true;
   }
+  if (current === "update" || current === "noupdate") { show(stack.pop() || "menu", false); return true; }   // "Más tarde" / volver
   if (current === "settings" || current === "usearch" || current === "uconfig") { show(stack.pop() || (current === "uconfig" ? "account" : "list"), false); return true; }
   if (current === "menu" && F.x) { fCollapse(); return true; }
   if (current === "events" || current === "notifs") { show(stack.pop() || "menu", false); return true; }
   if (current === "login" || current === "account") { loginStop(); if (!appStarted) enterApp(); else show(stack.pop() || "menu", false); return true; }
   if (current === "player" && $("player").classList.contains("op")) { $("player").classList.remove("op"); return true; }
-  if (current === "comments") { if ($("comments").classList.contains("emo")) { $("comments").classList.remove("emo"); return true; } show(stack.pop() || "detail", false); return true; }
+  if (current === "comments") { if ($("comments").classList.contains("typing")) { kExit(); return true; } show(stack.pop() || "detail", false); return true; }
   if (current === "create") { show(stack.pop() || "list", false); return true; }
   if (current === "player" && kDirectPlayer) { stopPlayer(); kDirectPlayer = false; if (kReturn) { cur = kReturn; kReturn = null; } show(stack.pop() || "comments", false); return true; }
   if (current === "player") { stopPlayer(); show(stack.pop() || "detail", false); return true; }
@@ -1110,7 +1223,7 @@ function setThumb(img, it, now) {   // now=true: sin esperar a que se vea (imág
 function tagBox(it) {   // una pastilla por tag ("IA" se muestra como "Tag IA")
   const l = (it && it.tags) || []; if (!l.length) return null;
   const b = document.createElement("div"); b.className = "tagbox";
-  l.forEach(t => { const g = document.createElement("div"); g.className = "tagia"; g.textContent = t === "IA" ? "Mierd-IA" : t; b.appendChild(g); });
+  l.forEach(t => { const g = document.createElement("div"); g.className = "tagia" + (t === "IA" || t === "Semi-IA" ? " ia" : ""); g.textContent = t === "IA" ? "Mierd-IA" : t; b.appendChild(g); });
   return b;
 }
 function makeCard(it) {
@@ -1127,11 +1240,38 @@ function makeCard(it) {
   d._it = it;
   return d;
 }
+/* ---------- Búsqueda por tags ----------
+   El buscador ya filtra por título/usuario en el bot; aquí se suma el nombre de los tags (parcial, sin mayúsculas; "IA" también se encuentra como "Mierd-IA").
+   Se arma un índice en memoria con todos los embeds (se refresca cada 2 min) y se filtra en el teléfono. */
+const tagName = t => (t === "IA" ? "Mierd-IA" : String(t));
+function tagMatch(it, ql) {
+  const tags = ((it && it.tags) || []).map(t => (String(t) + " " + tagName(t)).toLowerCase());
+  if (!tags.length) return false;
+  const k = ql.replace(/^(tag:|#)/, "").trim(); if (!k) return false;
+  if (tags.some(t => t.includes(k))) return true;
+  const terms = k.split(/\s+/).filter(Boolean);
+  return terms.length > 1 && terms.every(w => tags.some(t => t.includes(w)));
+}
+let tagIdxP = null, tagIdxT = 0, shownIds = new Set();
+function tagIndex() {
+  if (tagIdxP && Date.now() - tagIdxT < 120000) return tagIdxP;
+  tagIdxT = Date.now();
+  const run = (async () => {
+    const map = new Map(); let pg = 1, tot = 1;
+    while (pg <= tot && pg <= 40) { const d = await api("/api/embeds?limit=60&page=" + pg, 2); (d.items || []).forEach(it => map.set(String(it.id), it)); tot = d.pages || 1; pg++; }
+    return map;
+  })();
+  tagIdxP = run; run.catch(() => { if (tagIdxP === run) { tagIdxP = null; tagIdxT = 0; } });
+  return run;
+}
+async function tagSearch(text) {
+  const ql = text.toLowerCase(); try { const m = await tagIndex(); return [...m.values()].filter(it => tagMatch(it, ql)); } catch (e) { return []; }
+}
 async function loadList(reset) {
   $("list").classList.toggle("found", !!q);   // lupa+engranaje solo con resultados de búsqueda (.fig: "Lista de Embeds encontrados")
   if (loading) return; loading = true;
   const my = reset ? ++gen : gen;
-  if (reset) { page = 1; items = []; $("grid").innerHTML = ""; $("listScroll").scrollTop = 0; setState("load"); }
+  if (reset) { page = 1; items = []; shownIds = new Set(); $("grid").innerHTML = ""; $("listScroll").scrollTop = 0; setState("load"); }
   else $("more").style.display = "flex";
   try {
     let data;
@@ -1139,14 +1279,24 @@ async function loadList(reset) {
       if (!Bot.auth.token) { toast("Inicia sesión para ver tus favoritos"); data = { items: [], total: 0, pages: 1 }; }
       else {
         if (!favCache || reset) favCache = await Bot.myFavorites();
-        const ql = q.toLowerCase(), all = (favCache.items || []).filter(it => !ql || (it.title || "").toLowerCase().includes(ql) || (it.username || "").toLowerCase().includes(ql));
+        const ql = q.toLowerCase(), all = (favCache.items || []).filter(it => !ql || (it.title || "").toLowerCase().includes(ql) || (it.username || "").toLowerCase().includes(ql) || tagMatch(it, ql));
         data = { items: all, total: all.length, pages: 1 };
       }
     } else data = await api("/api/embeds?limit=20&page=" + page + "&q=" + encodeURIComponent(q));
     if (my !== gen) { loading = false; return; }
     pages = data.pages;
-    data.items.forEach(it => { items.push(it); $("grid").appendChild(makeCard(it)); });
-    setState(data.total ? null : "empty");
+    const base = (pickMode && pickSrc === "fav") ? data.items : hideIgn(data.items);   // ignorados fuera (salvo en tus favoritos)
+    const fresh = q ? base.filter(it => !shownIds.has(String(it.id))) : base;   // sin repetir los que ya salieron por tag
+    fresh.forEach(it => { shownIds.add(String(it.id)); items.push(it); $("grid").appendChild(makeCard(it)); });
+    setState(data.total || items.length ? null : "empty");
+    if (q && reset && !(pickMode && pickSrc === "fav")) {   // además: embeds cuyo tag coincide con lo buscado (llegan sin frenar los demás resultados)
+      const qq = q; tagSearch(qq).then(list => {
+        if (my !== gen || qq !== q) return;
+        const extra = hideIgn(list).filter(it => !shownIds.has(String(it.id))); if (!extra.length) return;
+        extra.forEach(it => { shownIds.add(String(it.id)); items.push(it); $("grid").appendChild(makeCard(it)); });
+        setState(null); sb();
+      });
+    }
   } catch (e) {
     if (my !== gen) { loading = false; return; }
     if (reset || !items.length) setState("fail");
@@ -1209,17 +1359,62 @@ function fillDetail(it, d) {
   if (d.avatar) $("dAv").src = d.avatar;
   $("dOpen").style.display = d.message_url ? "" : "none";
   $("dCopy").style.display = d.content != null || d.message_url ? "" : "none";
+  { const t = $("dTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }); if (tb) t.appendChild(tb); }
   media = d.media || null;
   $("dDlTx").textContent = media && media.isImage ? "Descargar imagen" : "Descargar vídeo";
 }
 function dGoUser() { const it = cur || {}, d = detail || {}; openUser({ id: uidOf(d, it), username: d.user_username || it.username, nickname: d.nickname || d.global_name, avatar: d.avatar }); }
 ["dAv", "dNick", "dAt"].forEach(i => { const e = $(i); e.style.cursor = "pointer"; e.onclick = dGoUser; });
+let dS = {};   // estado social del embed abierto (corazón, corazón roto, favorito...)
 function dStats(s) {   // contadores del detalle: valores del listado y luego los reales del bot
-  s = s || {}; const it = cur || {}, g = k => (s[k] != null ? s[k] : it[k]);
-  $("dsH").src = s.hearted ? "img/heart_red.png" : "img/heart.png";
+  dS = s ? { ...s } : {}; const it = cur || {}, g = k => (dS[k] != null ? dS[k] : it[k]);
+  $("dsH").src = dS.hearted ? "img/heart_red.png" : "img/heart.png";
+  $("dsD").classList.toggle("on", dS.disliked != null ? !!dS.disliked : F.dis.has(it.id));
+  $("dsF").classList.toggle("on", !!dS.favorited);
   $("dnH").textContent = cnt(g("hearts")); $("dnD").textContent = cnt(g("dislikes"));
-  $("dnC").textContent = cnt(g("comments")); $("dnS").textContent = cnt(g("shares"));
+  $("dnC").textContent = cnt(g("comments")); $("dnS").textContent = cnt(g("shares")); $("dnF").textContent = cnt(g("favorites"));
 }
+const dPop = id => { const e = $(id); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); };
+async function dHeart() {
+  const it = cur; if (!it) return; const s = { ...dS }, on = !s.hearted, wasDis = s.disliked != null ? !!s.disliked : F.dis.has(it.id);
+  const opt = { ...s, hearted: on, hearts: Math.max(0, (s.hearts != null ? s.hearts : it.hearts || 0) + (on ? 1 : -1)) };
+  if (on && wasDis) { opt.disliked = false; opt.dislikes = Math.max(0, (s.dislikes != null ? s.dislikes : (it.dislikes || 0)) - 1); F.dis.delete(it.id); }
+  dStats(opt); dPop("dsH");
+  try {
+    const r = await Bot.heart(it.id, on); if (cur !== it) return; const n = { ...dS, hearted: r.hearted, hearts: r.hearts };
+    if (r.disliked != null) { n.disliked = !!r.disliked; if (r.dislikes != null) n.dislikes = r.dislikes; if (n.disliked) F.dis.add(it.id); else F.dis.delete(it.id); }
+    dStats(n);
+  } catch (e) { if (wasDis) F.dis.add(it.id); if (cur === it) dStats(s); toast(errMsg(e)); }
+}
+async function dDislike() {
+  const it = cur; if (!it) return; const s = { ...dS }, was = s.disliked != null ? !!s.disliked : F.dis.has(it.id), on = !was, wasHeart = !!s.hearted;
+  const dn = s.dislikes != null ? s.dislikes : (it.dislikes || 0), hn = s.hearts != null ? s.hearts : (it.hearts || 0);
+  const apply = (d, n, extra) => { if (d) F.dis.add(it.id); else F.dis.delete(it.id); dStats({ ...dS, disliked: d, dislikes: n, ...(extra || {}) }); };
+  apply(on, Math.max(0, dn + (on ? 1 : -1)), on && wasHeart ? { hearted: false, hearts: Math.max(0, hn - 1) } : null); dPop("dsD");
+  try {
+    const r = await Bot.dislike(it.id, on); if (cur !== it) return;
+    apply(r && r.disliked != null ? !!r.disliked : on, r && r.dislikes != null ? r.dislikes : Math.max(0, dn + (on ? 1 : -1)), r && r.hearted != null ? { hearted: !!r.hearted, hearts: r.hearts != null ? r.hearts : dS.hearts } : null);
+  } catch (e) { if (cur === it) apply(was, dn, { hearted: wasHeart, hearts: hn }); if (!e.needLogin) toast(errMsg(e)); }
+}
+async function dFav() {   // guardar en favoritos (privado)
+  const it = cur; if (!it) return; const s = { ...dS }, was = !!s.favorited, on = !was;
+  dStats({ ...s, favorited: on, favorites: Math.max(0, (s.favorites != null ? s.favorites : it.favorites || 0) + (on ? 1 : -1)) }); dPop("dsF");
+  try {
+    const r = await Bot.favorite(it.id, on); if (cur !== it) return;
+    dStats({ ...dS, favorited: r && r.favorited != null ? !!r.favorited : on, ...(r && r.favorites != null ? { favorites: r.favorites } : {}) });
+    toast(on ? "Guardado en favoritos" : "Quitado de favoritos"); favCache = null;
+  } catch (e) { if (cur === it) dStats(s); if (!e.needLogin) toast(errMsg(e)); }
+}
+async function dShare() {   // copia el mensaje original y suma 1 al contador
+  const it = cur; if (!it) return; dPop("dsS");
+  let d = detail; if (!d) { try { d = detail = await api("/api/embeds/" + it.id, 2); } catch (e) { toast("No se pudo copiar"); return; } }
+  const text = d.content || d.message_url || ""; if (!text) { toast("No hay mensaje para copiar"); return; }
+  copyText(text); toast("Mensaje copiado");
+  const n = dS.shares != null ? dS.shares : (it.shares || 0); dStats({ ...dS, shares: n + 1 });
+  try { const r = await Bot.share(it.id); if (cur === it && r && r.shares != null) dStats({ ...dS, shares: r.shares }); } catch (e) { if (cur === it) dStats({ ...dS, shares: n }); }
+}
+$("dsH").onclick = dHeart; $("dsD").onclick = dDislike; $("dsF").onclick = dFav; $("dsS").onclick = dShare;
+$("dsC").onclick = () => { if (!$("detail").classList.contains("pick")) $("dCom").click(); };
 function openDetail(it) {
   cur = it; expanded = false; media = null; detail = null;
   setThumb($("dThumb"), it, true);
@@ -1262,14 +1457,16 @@ $("dDl").onclick = async () => {
 };
 
 /* ---------- reproductor ---------- */
-let vid = null, dragging = false;
+let vid = null, dragging = false, plRun = 0;
+const plCanPlay = () => current === "player" && !document.hidden;   // el reproductor solo suena mientras se está viendo
 $("dVideo").onclick = () => openPlayer();
 async function openPlayer() {
-  show("player");
+  show("player"); const my = ++plRun;
   const box = $("pMedia"); box.innerHTML = ""; $("pErr").style.display = "none";
   $("pFill").style.width = "0"; $("pCur").textContent = "0:00"; $("pDur").textContent = "0:00";
   let m = media;
   if (!m) { try { const d = await api("/api/embeds/" + cur.id, 2); detail = d; m = media = d.media; } catch (e) {} }
+  if (my !== plRun || current !== "player") return;   // saliste antes de que cargara: el dato queda guardado, pero no se crea ni suena el video
   if (!m || !m.url) { $("pErr").style.display = "block"; return; }
   $("player").classList.toggle("img", !!m.isImage);
   if (m.isImage) { const im = new Image(); im.src = m.url; im.onerror = () => $("pErr").style.display = "block"; box.appendChild(im); return; }
@@ -1280,14 +1477,14 @@ async function openPlayer() {
   v.onerror = async () => {
     if (retried) { $("pErr").style.display = "block"; return; }
     retried = true; // enlace caducado: pide uno nuevo al bot
-    try { const d = await api("/api/embeds/" + cur.id + "?fresh=1", 2); media = d.media; v.src = d.media.url; v.play().catch(() => {}); }
+    try { const d = await api("/api/embeds/" + cur.id + "?fresh=1", 2); media = d.media; if (vid !== v) return; v.src = d.media.url; if (plCanPlay()) v.play().catch(() => {}); }
     catch (e) { $("pErr").style.display = "block"; }
   };
   v.ontimeupdate = () => { if (!dragging) upd(); };
   v.onloadedmetadata = upd; v.ondurationchange = upd;
   v.onclick = () => { v.paused ? v.play() : v.pause(); };
   v.src = m.url; box.appendChild(v); vid = v;
-  v.play().catch(() => {});
+  if (plCanPlay()) v.play().catch(() => {});
 }
 function upd() {
   if (!vid) return;
@@ -1295,7 +1492,7 @@ function upd() {
   $("pFill").style.width = (d ? Math.min(100, t / d * 100) : 0) + "%";
   $("pCur").textContent = fmtTime(t); $("pDur").textContent = fmtTime(d);
 }
-function stopPlayer() { if (vid) { try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {} } vid = null; $("pMedia").innerHTML = ""; }
+function stopPlayer() { plRun++; if (vid) { try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (e) {} } vid = null; $("pMedia").innerHTML = ""; }
 function seekTo(ev) {
   if (!vid || !vid.duration) return;
   const r = $("pTrack").getBoundingClientRect(), x = (ev.touches ? ev.touches[0].clientX : ev.clientX);
@@ -1399,6 +1596,12 @@ function kRestore(id) {   // recupera lo que se iba a escribir en este embed
 }
 const ICO_EDIT = '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const ICO_DEL = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+let kReply = null;   // { id, username } del comentario al que se está respondiendo
+function kSetReply(r) {
+  kReply = r || null; const b = $("kRep"); b.classList.toggle("on", !!kReply);
+  if (kReply) b.querySelector("span").textContent = "Respondiendo a @" + kReply.username;
+}
+$("kRep").querySelector("b").onclick = () => kSetReply(null);
 function kMine(c) { const u = Bot.auth.user; return !!(u && c.user_id != null && String(c.user_id) === String(u.id)); }
 function kItem(c) {
   const d = document.createElement("div"); d.className = "ci"; d.dataset.id = c.id;
@@ -1408,6 +1611,8 @@ function kItem(c) {
     (c.text ? '<div class="tx">' + Bot.renderText(c.text) + "</div>" : "") +
     (c.image ? '<img class="im" alt="" src="' + Bot.imageSrc(c.image) + '">' : "") + '<div class="dt"></div>';
   d.querySelector(".un").textContent = nm;
+  if (c.parent_id) d.classList.add("rp");
+  if (c.parent_id && c.reply_to && c.reply_to.username) { const rt = document.createElement("div"); rt.className = "rt"; rt.textContent = "↪ en respuesta a @" + c.reply_to.username; d.querySelector(".un").insertAdjacentElement("afterend", rt); }
   const avUrl = kMine(c) && S.avatar ? S.avatar : c.avatar;   // foto de Discord del autor (la mía, si la cambié en Configuración)
   if (avUrl) { const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onload = () => d.querySelector(".av").appendChild(im); im.src = avUrl; }   // si falla, queda la inicial
   [".av", ".un"].forEach(sel => { const e = d.querySelector(sel); e.style.cursor = "pointer"; e.onclick = ev => { ev.stopPropagation(); openUser({ id: uidOf(c), username: c.username }); }; });
@@ -1422,6 +1627,9 @@ function kItem(c) {
     dt.parentNode.insertBefore(card, dt);
   }
   if (c.edited || c.edited_at) { const e = document.createElement("i"); e.textContent = "· editado"; dt.appendChild(e); }
+  const rb = document.createElement("span"); rb.className = "rb"; rb.setAttribute("role", "button"); rb.textContent = "Responder";
+  rb.onclick = ev => { ev.stopPropagation(); kSetReply({ id: c.id, username: nm }); kIn.focus(); };
+  dt.appendChild(rb);
   const ed = d.querySelector(".ed"), del = d.querySelector(".del");
   if (ed) ed.onclick = () => kEdit(c, d);
   if (del) del.onclick = () => kAskDelete(c, d);
@@ -1439,7 +1647,7 @@ function kAskDelete(c, d) {
     try {
       await Bot.deleteComment(c.id);
       d.classList.remove("busy"); d.classList.add("out");
-      setTimeout(() => { kAll = kAll.filter(x => x.id !== c.id); kKeepScroll(kRender); }, 250);
+      setTimeout(() => { kAll = kAll.filter(x => x.id !== c.id && x.parent_id !== c.id); if (kReply && kReply.id === c.id) kSetReply(null); kKeepScroll(kRender); }, 250);
       toast("Comentario borrado");
     } catch (e) { d.classList.remove("busy"); f.remove(); toast(errMsg(e)); }
   };
@@ -1480,8 +1688,8 @@ async function kLoad(reset) {
   kBusy = false;
 }
 function openComments() {
-  setThumb($("kThumb"), cur, true); kRestore(cur.id); if (kReturn) kDirty = true;
-  $("comments").classList.remove("emo"); $("kList").innerHTML = ""; $("kEmpty").style.display = "none"; kAll = []; kMode = 0; $("kSort").classList.remove("open"); kUpd();
+  kSetReply(null); setThumb($("kThumb"), cur, true); kRestore(cur.id); if (kReturn) kDirty = true;
+  kExit(); $("comments").classList.remove("emo"); $("kList").innerHTML = ""; $("kEmpty").style.display = "none"; kAll = []; kMode = 0; $("kSort").classList.remove("open"); kUpd();
   if (current === "menu" && F.sl) {   // se abre encima del video del menú, que sigue reproduciéndose
     stack.push("menu"); current = "comments"; F.k = true;
     $("menu").classList.add("k"); fS.scrollTop = F.idx * fS.clientHeight;
@@ -1501,10 +1709,13 @@ async function kSend() {
   $("kSend").classList.remove("on");
   const sent = kEmb;
   try {
-    const c = await Bot.addComment(cur.id, { text, imageId: kImg, embedId: sent ? sent.id : null });
+    const rep = kReply, c = await Bot.addComment(cur.id, { text, imageId: kImg, embedId: sent ? sent.id : null, parentId: rep ? rep.id : null });
     if (sent && !c.embed) c.embed = sent;
+    if (rep && !c.parent_id) toast("Tu bot aún no guarda respuestas: se publicó como comentario normal");
+    kSetReply(null);
     kIn.innerHTML = ""; kImg = null; kImgSrc = ""; $("kAtt").style.display = "none"; kEmb = null; kEAttUI();
-    kAll.unshift(c); kRender(); $("kList").scrollTop = 0;
+    kAll.unshift(c); kRender(); kExit();
+    const mine = $("kList").querySelector('.ci[data-id="' + c.id + '"]'); if (mine) mine.scrollIntoView({ block: "nearest" }); else $("kList").scrollTop = 0;
   } catch (e) { toast(errMsg(e)); }
   kUpd();
 }
@@ -1524,9 +1735,43 @@ function kFillEmojis(list) {
     g.appendChild(im);
   });
 }
-$("kEmo").onclick = () => $("comments").classList.toggle("emo");
+/* ----- modo escribir ----- */
+const kCom = $("comments"), kRoot = document.documentElement;
+let kFoc = false, kKeep = false, kKbSeen = false, kFull = window.innerHeight;
+window.addEventListener("resize", () => { if (!kFoc) kFull = window.innerHeight; });
+function kKbd() {   // altura del teclado respecto a la app (que queda fija)
+  const vv = window.visualViewport; let b = 0;
+  if (kFoc && vv) b = Math.max(0, Math.round(kFull - (vv.offsetTop + vv.height)));
+  if (b > 80) kKbSeen = true;
+  kCom.style.setProperty("--kbB", b + "px");
+  if (kFoc && vv && (vv.offsetTop > 0 || window.scrollY > 0)) window.scrollTo(0, 0);   // el navegador no debe desplazar la app
+  if (kFoc && kKbSeen && b < 60) kExit();   // el teclado se cerró (p. ej. botón atrás de Android)
+}
+function kTypingUI() {
+  const on = kFoc || kCom.classList.contains("emo");
+  kCom.classList.toggle("typing", on);
+  if (kFoc) { kRoot.style.setProperty("--appH", kFull + "px"); kRoot.classList.add("kbd"); } else kRoot.classList.remove("kbd");
+  if (on) $("kSort").classList.remove("open");
+  kKbd();
+}
+function kExit() {   // salir del modo escribir: cierra teclado y emojis, vuelve todo a la normalidad
+  if (!kFoc && !kCom.classList.contains("emo") && !kCom.classList.contains("typing")) return;
+  kKeep = false; kFoc = false; kKbSeen = false; kCom.classList.remove("emo");
+  if (document.activeElement === kIn) kIn.blur();
+  kTypingUI();
+}
+kIn.addEventListener("focus", () => { kFoc = true; kKbSeen = false; kCom.classList.remove("emo"); kTypingUI(); });
+kIn.addEventListener("blur", () => { if (kKeep) return; kFoc = false; kKbSeen = false; kTypingUI(); });
+if (window.visualViewport) { visualViewport.addEventListener("resize", kKbd); visualViewport.addEventListener("scroll", kKbd); }
+if (window.ResizeObserver) new ResizeObserver(() => kCom.style.setProperty("--pillH", $("kPill").offsetHeight + "px")).observe($("kPill"));
+["kEmo", "kGal", "kEmb", "kSend"].forEach(id => { const el = $(id); if (el) el.addEventListener("pointerdown", () => { kKeep = true; setTimeout(() => { kKeep = false; }, 700); }); });
+$("kBlock").addEventListener("click", e => { e.stopPropagation(); kExit(); });
+$("kEmo").onclick = () => {
+  if (kCom.classList.contains("emo")) { kCom.classList.remove("emo"); kIn.focus({ preventScroll: true }); }   // cerrar emojis -> vuelve el teclado
+  else { kCom.classList.add("emo"); kFoc = false; kKbSeen = false; kKeep = false; if (document.activeElement === kIn) kIn.blur(); kTypingUI(); }
+};
 // imagen de la galería del teléfono
-$("kGal").onclick = () => $("kFile").click();
+$("kGal").onclick = () => { kExit(); $("kFile").click(); };
 $("kFile").onchange = async () => {
   const f = $("kFile").files[0]; $("kFile").value = ""; if (!f) return;
   toast("Subiendo imagen...");
@@ -1594,6 +1839,7 @@ $("dCom").onclick = openComments;
 /* ================= FYP: embeds al azar (Menu Inicio_Vertical) ================= */
 const F = { pages: 0, used: new Set(), seen: new Set(), dis: new Set(), idx: -1, sl: null, vid: null, tok: 0, busy: false, x: false, err: false, mutedByForce: false };
 const fS = $("fScroll");
+let fBusy = false;   // arrastrando / animando el cambio de embed: no activar hasta que termine
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const cnt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(n || 0);
 function fMsg(t) { const s = $("fState"); s.textContent = t || ""; s.style.display = t ? "block" : "none"; }
@@ -1607,13 +1853,36 @@ async function fMore() {
       if (!left.length) { F.used.clear(); F.seen.clear(); for (let p = 1; p <= F.pages; p++) left.push(p); }
       const r = await api("/api/embeds?limit=12&page=" + left[Math.floor(Math.random() * left.length)]);
       F.pages = r.pages; F.used.add(r.page);
-      shuffle(r.items.filter(it => !F.seen.has(it.id) && (S.showIgn || !F.dis.has(it.id)))).forEach(it => { F.seen.add(it.id); fS.appendChild(fSlide(it)); added++; });
+      const my = F.tok, cand = shuffle(hideIgn(r.items).filter(it => !F.seen.has(it.id) && !fBlocked(it)));
+      cand.forEach(it => F.seen.add(it.id));
+      const ok = S.noMedia ? await fWithMedia(cand) : cand;   // "No mostrar embeds sin multimedia": solo en el FYP
+      if (my !== F.tok) { F.busy = false; return 0; }          // el FYP se reinició mientras se comprobaba
+      ok.forEach(it => { fS.appendChild(fSlide(it)); added++; });
     }
   } catch (e) { F.err = true; }
   F.busy = false;
   if (F.again && !F.err) { F.again = false; fMore(); }
   return added;
 }
+/* Tags ocultos (Ajustes -> "Ocultar tags en el FYP"). "IA" y "Mierd-IA" son el mismo tag. */
+const tgKey = t => { t = String(t).trim().toLowerCase(); return t === "mierd-ia" ? "ia" : t; };
+function fBlocked(it) { const b = S.fypBlock; if (!b || !b.length) return false; const set = new Set(b.map(tgKey)); return ((it && it.tags) || []).some(t => set.has(tgKey(t))); }
+/* Embeds ignorados: los que marcaste con "Ignorar embed" (se guardan en tu cuenta) + los de corazón roto. Se ocultan en FYP y buscador salvo con "Mostrar embeds ignorados". */
+const ignSet = () => { const s = new Set((S.ign || []).map(String)); F.dis.forEach(id => s.add(String(id))); return s; };
+const hideIgn = list => { if (S.showIgn) return list; const g = ignSet(); return g.size ? list.filter(it => !g.has(String(it.id))) : list; };
+/* Embeds cuyo enlace no da multimedia (no se puede ver/descargar): se descartan solo del FYP. Si la consulta falla se deja pasar. */
+async function fWithMedia(items) {
+  const res = await Promise.all(items.map(it => api("/api/embeds/" + it.id, 2).then(d => (d && d.media && d.media.url) ? { it, d } : null, () => ({ it, d: null }))));
+  return res.filter(Boolean).map(x => { if (x.d) x.it._pre = x.d; return x.it; });
+}
+function fDrop(sl, force) {   // quita del FYP un embed (sin multimedia con la opción activada, o ignorado)
+  if (!(force || S.noMedia) || !sl || sl.parentNode !== fS) return;
+  const i = Array.prototype.indexOf.call(fS.children, sl); if (i < F.idx) return;
+  const cur = sl === F.sl; sl.remove();
+  if (cur) { if (!fS.children.length) { fReset(); return; } fActivate(Math.min(i, fS.children.length - 1)); fS.scrollTop = F.idx * fS.clientHeight; }
+  if (fS.children.length - F.idx <= 4) fMore();
+}
+function fRefresh() { if (fS.children.length || F.err) fReset(); }
 async function fReset() {
   fStop(); F.tok++; F.idx = -1; F.sl = null; fS.innerHTML = ""; F.used.clear(); F.seen.clear(); fS.scrollTop = 0;
   fMsg("Cargando...");
@@ -1634,7 +1903,7 @@ function fSlide(it) {
   d.innerHTML = '<div class="fm"><img class="ft" alt=""></div><div class="fp"><i></i><i></i></div><img class="fav" src="img/logo.png" alt=""><div class="fti lx"></div><div class="fby"></div>' +
     '<img class="fi f-h" src="img/heart.png" alt=""><div class="fc c-h"></div><img class="fi f-d" src="img/icon6.png" alt=""><div class="fc c-d"></div><img class="fi f-c" src="img/comment.png" alt=""><div class="fc c-c"></div><img class="fi f-s" src="img/share.png" alt=""><div class="fc c-s"></div>' +
     '<img class="fi f-f" src="img/favorito.png" alt="Guardar en favoritos"><div class="fc c-f"></div><img class="fi f-o" src="img/opciones.png" alt="Opciones">';
-  setThumb(d.querySelector(".ft"), it);
+  setThumb(d.querySelector(".ft"), it); if (it._pre) d._d = it._pre;
   { const tb = tagBox(it); if (tb) d.appendChild(tb); }
   d.querySelector(".fby").textContent = "by " + (it.username || "User");
   d.querySelector(".c-h").textContent = cnt(it.hearts); d.querySelector(".c-d").textContent = cnt(it.dislikes); d.querySelector(".c-s").textContent = cnt(it.shares); d.querySelector(".c-c").textContent = cnt(it.comments); d.querySelector(".c-f").textContent = cnt(it.favorites);
@@ -1664,6 +1933,8 @@ function fStop() {
   $("menu").classList.remove("ps");
   const pg = $("fProg"); if (pg) { pg.style.display = "none"; pg.firstElementChild.style.width = "0"; }
 }
+/* El video del menú solo suena/se mueve mientras se ve el menú (o los comentarios encima). Si cargas y sales antes de que termine, igual termina de cargar, pero queda en pausa. */
+const fCanPlay = () => !document.hidden && (current === "menu" || (current === "comments" && F.k));
 function fPlay(sl, m) {
   if (!m || !m.url || m.isImage) return;
   const v = document.createElement("video"), it = sl._it;
@@ -1673,13 +1944,13 @@ function fPlay(sl, m) {
   v.onpause = () => { sl.classList.add("paused"); $("menu").classList.add("ps"); }; v.onplay = () => { sl.classList.remove("paused"); $("menu").classList.remove("ps"); };
   let retried = false;
   v.onerror = async () => {
-    if (retried) return; retried = true;
-    try { const d = await api("/api/embeds/" + it.id + "?fresh=1", 2); v.src = d.media.url; v.play().catch(() => {}); } catch (e) {}
+    if (retried) { if (S.noMedia && F.sl === sl) fDrop(sl); return; } retried = true;
+    try { const d = await api("/api/embeds/" + it.id + "?fresh=1", 2); if (F.vid !== v) return; v.src = d.media.url; if (fCanPlay()) v.play().catch(() => {}); } catch (e) {}
   };
   v.src = m.url; sl.querySelector(".fm").appendChild(v); F.vid = v;
-  v.play().catch(() => { v.muted = true; F.mutedByForce = true; v.play().catch(() => {}); });
+  if (fCanPlay()) v.play().catch(() => { v.muted = true; F.mutedByForce = true; v.play().catch(() => {}); });
 }
-fS.addEventListener("scroll", () => { clearTimeout(F.st); F.st = setTimeout(() => { const h = fS.clientHeight; if (!h || F.x || F.k) return; const i = Math.round(fS.scrollTop / h); if (i !== F.idx) fActivate(i); }, 90); }, { passive: true });
+fS.addEventListener("scroll", () => { clearTimeout(F.st); F.st = setTimeout(() => { const h = fS.clientHeight; if (!h || F.x || F.k || fBusy) return; const i = Math.round(fS.scrollTop / h); if (i !== F.idx) fActivate(i); }, 90); }, { passive: true });
 const fOwn = it => { const u = Bot.auth.user; const id = it && (it.user_id != null ? it.user_id : it.userId); return !!(u && id != null && String(id) === String(u.id)); };
 let delArm = 0;
 $("ownDl").onclick = $("ownLd").onclick = async () => {   // 1.er toque pide confirmar, 2.º toque (en 4 s) borra
@@ -1712,7 +1983,7 @@ function fActivate(i) {
   fStop(); F.idx = i; F.sl = sl; cur = sl._it; F.mutedByForce = false;
   if (i >= fS.children.length - 4) fMore();
   const my = ++F.tok, it = sl._it;
-  api("/api/embeds/" + it.id, 2).then(d => { if (my !== F.tok) return; sl._d = d; if (d.avatar) sl.querySelector(".fav").src = d.avatar; fPlay(sl, d.media); }).catch(() => {});
+  api("/api/embeds/" + it.id, 2).then(d => { if (my !== F.tok) return; sl._d = d; if (d.avatar) sl.querySelector(".fav").src = d.avatar; if (S.noMedia && !(d.media && d.media.url)) { fDrop(sl); return; } fPlay(sl, d.media); }).catch(() => {});
   fSocial(sl);
 }
 function fSocial(sl) { const my = F.tok; Bot.embedSocial(sl._it.id).then(s => { if (sl === F.sl && my === F.tok) fCounts(sl, s); }).catch(() => {}); }
@@ -1784,6 +2055,7 @@ function fExpand() {
   $("xName").innerHTML = Bot.renderText((it.title || "SIN NOMBRE").replace(/\s+/g, " ").trim()) + '<span class="lk" id="xLess">menos</span>';
   $("xLess").onclick = fCollapse; $("fSheet").scrollTop = 0;
   $("xBy").textContent = "by " + (it.username || "User");
+  { const t = $("xTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }); if (tb) t.appendChild(tb); }
   $("xH").src = s.hearted ? "img/heart_red.png" : "img/heart.png";
   $("xD").classList.toggle("on", F.dis.has(it.id)); $("nS").textContent = cnt(s.shares != null ? s.shares : it.shares); $("nD").textContent = cnt(s.dislikes != null ? s.dislikes : it.dislikes); $("nH").textContent = cnt(s.hearts != null ? s.hearts : it.hearts); $("nC").textContent = cnt(s.comments != null ? s.comments : it.comments);
   $("xAv").src = d.avatar || "img/logo.png";
@@ -1817,14 +2089,15 @@ function fOnShow(id) {
   if (id === "comments" && F.k) return;   // comentarios sobre el video: no se pausa
   if (id === "login") $("login").classList.toggle("first", !appStarted);
   if (id === "notifs") $("notifs").classList.toggle("out", !Bot.auth.token);
+  if (id !== "player" && vid) vid.pause();
   if (id !== "menu") { if (F.vid) F.vid.pause(); }
-  else { if (F.vid) F.vid.play().catch(() => {}); if (F.sl) fSocial(F.sl); }
+  else { if (F.vid && fCanPlay()) F.vid.play().catch(() => {}); if (F.sl) fSocial(F.sl); }
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => [...fS.children].forEach(fTitle));
 
 /* ================= Cuentas (Discord) ================= */
 let appStarted = false, loginRun = 0;
-function enterApp() { appStarted = true; show("menu", false); fReset(); loadMyDislikes(); }
+function enterApp() { appStarted = true; show("menu", false); fReset(); loadMyDislikes(); pullSettings(); setTimeout(() => updCheck(false), 800); }
 function loadMyDislikes() { if (Bot.auth.token) Bot.myDislikes().then(r => (r.ids || []).forEach(id => F.dis.add(id))).catch(() => {}); }
 function lgWait(t, spin) { $("lgWait").textContent = t || ""; $("lgSpin").style.display = spin ? "block" : "none"; }
 function loginStop() { loginRun++; $("lgDiscord").classList.remove("busy"); lgWait(""); }
@@ -1909,7 +2182,7 @@ function openAccount(nopush, other) {
   }).catch(() => { if (run !== acRun) return; if (u.since) $("acJoin").textContent = "En la app desde " + dmy(u.since, true); if (!acOther) loadMine(u); });
   Bot.userSocial(u.id).then(r => {
     if (run !== acRun || current !== "account") return;
-    setStats(gv(r, "friends", "mutuals", "following"), gv(r, "followers"), gv(r, "likes", "hearts", "likes_received", "hearts_received"));
+    setStats(gv(r, "friends", "mutuals"), gv(r, "followers"), gv(r, "likes", "hearts", "likes_received", "hearts_received"));
   }).catch(() => {});
 }
 async function loadMine(u) {
@@ -1943,7 +2216,7 @@ async function doLogin() {
 function onLogged(u) {
   loginRun++; $("lgDiscord").classList.remove("busy"); lgWait("");
   toast("Sesión iniciada como " + ((u && (u.global_name || u.username)) || "tu cuenta"));
-  loadMyDislikes();
+  loadMyDislikes(); setSrvOff = false; pullSettings();
   if (!appStarted) enterApp(); else if (stack.length) show(stack.pop(), false); else openAccount(true);
 }
 $("lgDiscord").onclick = doLogin;
@@ -1955,15 +2228,85 @@ $("acOut").onclick = async () => {
   catch (e) { acFollowUI(was); if (!e.needLogin) toast(errMsg(e)); }
 };
 
+/* ---------- Actualizaciones ----------
+   La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
+   ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
+   con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
+const APP_VERSION = "0.0.67.1";
+let updInfo = null, updBusy = false;
+function verCmp(a, b) {   // >0 si a es más nueva que b (compara "0.0.67.1" número a número)
+  const x = String(a || "0").split(".").map(n => parseInt(n, 10) || 0), y = String(b || "0").split(".").map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; }
+  return 0;
+}
+function updOpen(info) {
+  updInfo = info; $("upVer").textContent = "Versión: " + info.version; if (info.name) $("upName").textContent = info.name;
+  $("upNotes").textContent = info.notes || "Hay una nueva versión disponible con mejoras y arreglos."; $("upNotes").scrollTop = 0;
+  $("upGo").classList.remove("busy"); $("upGo").textContent = "Actualizar";
+  show("update");
+}
+/** manual=false: al abrir la app (solo avisa si hay algo nuevo). manual=true: desde Ajustes (siempre responde con una pantalla). */
+async function updCheck(manual) {
+  if (updBusy) return; updBusy = true;
+  const row = $("rwUpd"), label = row.textContent; if (manual) row.textContent = "Buscando actualizaciones...";
+  try {
+    const info = await Bot.appVersion();
+    if (!info || !info.version) throw new Error("sin versión");
+    if (verCmp(info.version, APP_VERSION) > 0) { if (manual || current !== "update") updOpen(info); }
+    else if (manual) { $("nuVer").textContent = "Versión: " + APP_VERSION; if (info.name) $("nuName").textContent = info.name; show("noupdate"); }
+  } catch (e) { if (manual) toast(e.status === 404 ? "Tu bot aún no tiene la ruta de actualizaciones" : "No se pudo buscar actualizaciones"); }
+  row.textContent = label; updBusy = false;
+}
+$("rwUpd").onclick = () => updCheck(true);
+$("upLater").onclick = () => goBack();
+$("nuOk").onclick = () => goBack();
+$("upGo").onclick = async () => {
+  const b = $("upGo"); if (b.classList.contains("busy")) return; b.classList.add("busy"); b.textContent = "Actualizando...";
+  const info = updInfo || {};
+  if (/^https?:\/\//i.test(info.url || "")) { window.open(info.url, "_blank"); setTimeout(() => { b.classList.remove("busy"); b.textContent = "Actualizar"; }, 1500); return; }   // APK / página de descarga
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+  try { if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) {}
+  location.replace(location.pathname + "?v=" + encodeURIComponent(info.version || Date.now()) + location.hash);   // vuelve a cargar la app ya actualizada
+};
+
 /* ---------- Ajustes (se guardan en el teléfono) ---------- */
 const S = (() => { try { return JSON.parse(localStorage.getItem("app_settings") || "{}") || {}; } catch (e) { return {}; } })();
-function saveS() { try { localStorage.setItem("app_settings", JSON.stringify(S)); return true; } catch (e) { toast("No se pudo guardar (poco espacio)"); return false; } }
+function saveS(fromServer) {
+  if (!fromServer) { S.t = Date.now(); pushSettings(); }   // un cambio hecho por el usuario: se guarda también en su cuenta
+  try { localStorage.setItem("app_settings", JSON.stringify(S)); return true; } catch (e) { toast("No se pudo guardar (poco espacio)"); return false; }
+}
+/* ---------- Ajustes en la cuenta: se abren igual desde cualquier dispositivo ----------
+   Contrato con el bot:  GET /api/me/settings -> { settings: {...} }   PUT /api/me/settings  { settings: {...} }  (ver ajustes-servidor.js)
+   Gana el más reciente (S.t). Si el bot aún no tiene la ruta, todo sigue funcionando solo en este teléfono. */
+const SYNC_KEYS = ["mode", "color", "noMedia", "fypBlock", "ign", "showIgn", "nick", "avatar", "banner"];
+let setSrvOff = false, setPushT = null, setPullAt = 0;
+const setSnap = () => { const o = { t: S.t || 0 }; SYNC_KEYS.forEach(k => { if (S[k] !== undefined) o[k] = S[k]; }); return o; };
+function setReq(method, body) {
+  const tk = Bot.auth && Bot.auth.token; if (!tk || setSrvOff) return Promise.reject(new Error("off"));
+  return fetch(withKey("/api/me/settings"), { method, headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tk, "x-session": tk }, body: body ? JSON.stringify(body) : undefined })
+    .then(r => { if (r.status === 404 || r.status === 405) { setSrvOff = true; throw new Error("noroute"); } if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+}
+function pushSettings() { clearTimeout(setPushT); setPushT = setTimeout(() => { setReq("PUT", { settings: setSnap() }).catch(() => {}); }, 700); }
+async function pullSettings() {
+  setPullAt = Date.now();
+  try {
+    const r = await setReq("GET"), srv = (r && (r.settings || r)) || {}, st = +srv.t || 0, lt = +S.t || 0;
+    if (!lt && !st && SYNC_KEYS.some(k => S[k] !== undefined)) { S.t = Date.now(); saveS(true); pushSettings(); return; }   // ajustes viejos sin fecha: se suben a la cuenta
+    if (st > lt) {   // la cuenta tiene ajustes más nuevos (hechos en otro dispositivo): se aplican aquí
+      SYNC_KEYS.forEach(k => { if (srv[k] !== undefined) S[k] = srv[k]; else delete S[k]; }); S.t = st; saveS(true); applyTheme(); renderSettings(); renderTg(); try { if (current === "account") acLocal(); } catch (e) {}
+    } else if (lt > st) pushSettings();   // los de este dispositivo son más nuevos (o la cuenta aún no tiene): se suben
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { try { if (F.vid) F.vid.pause(); if (vid) vid.pause(); } catch (e) {} }   // app en segundo plano: nada suena
+  else { try { if (F.vid && fCanPlay()) F.vid.play().catch(() => {}); if (vid && plCanPlay()) vid.play().catch(() => {}); } catch (e) {} if (Date.now() - setPullAt > 30000) pullSettings(); }
+});
 const THEMES = { dark: ["#050412", "#120111", "#120103", "#100b02", "#030d02", "#011212"], light: ["#bcb8ff", "#ffbdfb", "#ffb2bc", "#ffe7ba", "#a8ff9d", "#aefdff"] };
 function hexMul(h, k) { const n = parseInt(h.slice(1), 16); return "#" + [16, 8, 0].map(sh => Math.max(0, Math.min(255, Math.round(((n >> sh) & 255) * k))).toString(16).padStart(2, "0")).join(""); }
 function hexTint(h, t) { const n = parseInt(h.slice(1), 16); return "#" + [16, 8, 0].map(sh => { const v = (n >> sh) & 255; return Math.round(v + (255 - v) * t).toString(16).padStart(2, "0"); }).join(""); }
 function applyTheme() {
   const light = S.mode === "light", i = Math.min(Math.max(S.color | 0, 0), 5), c = THEMES[light ? "light" : "dark"][i], root = document.documentElement;
-  root.classList.toggle("light", light); root.classList.toggle("hidenomedia", !!S.noMedia);
+  root.classList.toggle("light", light);
   root.style.setProperty("--bg-main", c);   // fondo sólido
   const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", c);
 }
@@ -1984,33 +2327,70 @@ $("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").on
 /* Mantener apretado el inicio (.fig: "AL DEJAR APRETADO") muestra la lupa de usuarios y el engranaje */
 let holdT, holdX = 0, holdY = 0, holdHide, holdFired = false;
 const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").classList.remove("hold"); $("menu").classList.remove("ownop"); delArm = 0; $("ownLd").textContent = "Borrar embed"; $("ownSheet").classList.remove("edit"); };
-/* deslizar más rígido: un gesto = un solo embed (no se puede pasar varios de golpe) */
+/* deslizar rígido tipo TikTok: el video sigue al dedo 1:1, al soltar salta SIEMPRE al embed anterior/siguiente (o vuelve),
+   con una animación de duración fija. Sin inercia nativa: un gesto = un solo embed. */
 (function () {
-  let g0 = -1, down = false, y0 = 0, t0 = 0, y1 = 0, t1 = 0, idle = 0;
-  const lock = () => !(F.x || F.k);
-  fS.addEventListener("touchstart", e => { if (!lock()) return; const h = fS.clientHeight || 1; g0 = Math.round(fS.scrollTop / h); down = true; y0 = y1 = e.touches[0].clientY; t0 = t1 = Date.now(); }, { passive: true });
-  fS.addEventListener("touchmove", e => { y1 = e.touches[0].clientY; t1 = Date.now(); }, { passive: true });
-  const end = () => {
-    if (!down) return; down = false; if (g0 < 0 || !lock()) return;
-    const h = fS.clientHeight || 1, d = fS.scrollTop - g0 * h, dt = Math.max(1, t1 - t0), v = (y0 - y1) / dt;   // v>0: arrastró hacia arriba
-    let go = 0; if (Math.abs(d) > h * 0.24 || (Math.abs(d) > h * 0.07 && Math.abs(v) > 0.45)) go = d > 0 ? 1 : -1;
-    const tgt = Math.max(0, Math.min(fS.children.length - 1, g0 + go));
-    fS.scrollTo({ top: tgt * h, behavior: "smooth" });
+  let down = false, moved = false, pid = null, y0 = 0, s0 = 0, g0 = 0, tgt = 0, anim = 0, swiped = false;
+  let hist = [];   // últimas posiciones del dedo para calcular la velocidad al soltar
+  const lock = () => !(F.x || F.k), H = () => fS.clientHeight || 1, last = () => Math.max(0, fS.children.length - 1);
+  const clampI = i => Math.max(0, Math.min(last(), i));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function stopAnim() { if (anim) { cancelAnimationFrame(anim); anim = 0; } }
+  function snapTo(i, dur) {
+    stopAnim(); i = clampI(i); tgt = i; fBusy = true;
+    const from = fS.scrollTop, to = i * H(), t0 = performance.now(); dur = dur || 300;
+    if (Math.abs(to - from) < 1) { fS.scrollTop = to; fDone(); return; }
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur); fS.scrollTop = from + (to - from) * ease(k);
+      if (k < 1) anim = requestAnimationFrame(step); else { anim = 0; fS.scrollTop = i * H(); fDone(); }
+    };
+    anim = requestAnimationFrame(step);
+  }
+  function fDone() { fBusy = false; if (!lock()) return; const i = Math.round(fS.scrollTop / H()); if (i !== F.idx) fActivate(i); }
+  fS.addEventListener("pointerdown", e => {
+    if (!lock() || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const wasAnim = !!anim; stopAnim(); down = true; moved = false; swiped = false; pid = e.pointerId; y0 = e.clientY; s0 = fS.scrollTop;
+    g0 = wasAnim ? tgt : Math.round(s0 / H()); hist = [[e.clientY, performance.now()]];
+  });
+  fS.addEventListener("pointermove", e => {
+    if (!down || e.pointerId !== pid) return;
+    const dy = y0 - e.clientY;
+    if (!moved) { if (Math.abs(dy) < 8) return; moved = true; swiped = true; fBusy = true; try { fS.setPointerCapture(pid); } catch (_) {} }
+    const h = H(), base = g0 * h;
+    // sigue al dedo, pero nunca más de un embed lejos del que había al empezar
+    fS.scrollTop = Math.max(Math.max(0, base - h), Math.min(Math.min(last() * h, base + h), s0 + dy));
+    const n = performance.now(); hist.push([e.clientY, n]); while (hist.length > 2 && n - hist[0][1] > 90) hist.shift();
+  });
+  const end = e => {
+    if (!down || (e && e.pointerId !== pid)) return; down = false;
+    try { fS.releasePointerCapture(pid); } catch (_) {}
+    if (!moved) { fBusy = false; return; }
+    if (!lock()) { fBusy = false; return; }
+    const h = H(), d = fS.scrollTop - g0 * h, a = hist[0], b = hist[hist.length - 1];
+    const v = b[1] > a[1] ? (a[0] - b[0]) / (b[1] - a[1]) : 0;   // px/ms, >0: dedo hacia arriba
+    let go = 0; if (Math.abs(d) > h * 0.2 || (Math.abs(d) > 28 && Math.abs(v) > 0.35)) go = d > 0 ? 1 : -1;
+    snapTo(g0 + go, 280);
   };
-  fS.addEventListener("touchend", end, { passive: true }); fS.addEventListener("touchcancel", end, { passive: true });
-  fS.addEventListener("scroll", () => {   // nunca más de un embed lejos de donde empezó el gesto
-    if (g0 < 0 || !lock()) return; const h = fS.clientHeight || 1, hi = (g0 + 1) * h, lo = Math.max(0, (g0 - 1) * h);
-    if (fS.scrollTop > hi) fS.scrollTop = hi; else if (fS.scrollTop < lo) fS.scrollTop = lo;
-    clearTimeout(idle); idle = setTimeout(() => { if (!down) g0 = -1; }, 220);
-  }, { passive: true });
+  fS.addEventListener("pointerup", end); fS.addEventListener("pointercancel", end);
+  fS.addEventListener("click", e => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
   let wl = 0;   // rueda del mouse / trackpad: un embed por impulso
-  fS.addEventListener("wheel", e => { if (!lock()) return; e.preventDefault(); const n = Date.now(); if (n < wl || Math.abs(e.deltaY) < 6) return; wl = n + 520; const h = fS.clientHeight || 1, i = Math.round(fS.scrollTop / h) + (e.deltaY > 0 ? 1 : -1); fS.scrollTo({ top: Math.max(0, Math.min(fS.children.length - 1, i)) * h, behavior: "smooth" }); }, { passive: false });
+  fS.addEventListener("wheel", e => {
+    if (!lock()) return; e.preventDefault(); const n = Date.now(); if (n < wl || Math.abs(e.deltaY) < 6) return; wl = n + 520;
+    snapTo((anim ? tgt : Math.round(fS.scrollTop / H())) + (e.deltaY > 0 ? 1 : -1), 300);
+  }, { passive: false });
 })();
-fS.addEventListener("pointerdown", e => { holdOff(); holdFired = false; if (F.x || F.k) return; holdX = e.clientX; holdY = e.clientY; holdT = setTimeout(() => { holdFired = true; $("menu").classList.add("hold"); }, 450); });
+fS.addEventListener("pointerdown", e => { holdOff(); holdFired = false; if (F.x || F.k) return; holdX = e.clientX; holdY = e.clientY; holdT = setTimeout(() => { holdFired = true; const ig = $("mnIg"), sl = F.sl; if (ig) ig.textContent = sl && ignSet().has(String(sl._it.id)) ? "Dejar de ignorar" : "Ignorar embed"; $("menu").classList.add("hold"); }, 450); });
 fS.addEventListener("pointermove", e => { if (Math.abs(e.clientX - holdX) > 10 || Math.abs(e.clientY - holdY) > 10) clearTimeout(holdT); });
 ["pointerup", "pointercancel"].forEach(ev => fS.addEventListener(ev, () => clearTimeout(holdT)));
 fS.addEventListener("click", e => { if (holdFired) { e.stopPropagation(); e.preventDefault(); holdFired = false; } }, true);
 $("mnGear").addEventListener("click", holdOff); $("mnUser").addEventListener("click", holdOff); $("mnScrim").onclick = holdOff; $("ownScrim").onclick = holdOff;
+$("mnIg").onclick = () => {
+  holdOff(); const sl = F.sl; if (!sl) return; const id = String(sl._it.id), cur = (S.ign || []).map(String);
+  if (cur.includes(id)) { S.ign = cur.filter(x => x !== id); saveS(); toast("Ya no se ignora este embed"); return; }
+  if (F.dis.has(sl._it.id)) { toast("Ya estaba ignorado (corazón roto)"); return; }
+  cur.push(id); S.ign = cur.slice(-3000); saveS();
+  if (S.showIgn) toast("Embed ignorado (lo ves porque activaste \"Mostrar embeds ignorados\")"); else { toast("Embed ignorado"); fDrop(sl, true); }
+};
 $("mnDl").onclick = async () => {
   holdOff(); const sl = F.sl; if (!sl) return; let m = sl._d && sl._d.media;
   try { const d = await api("/api/embeds/" + sl._it.id + "?fresh=1", 2); sl._d = d; m = d.media || m; } catch (e) {}
@@ -2023,37 +2403,38 @@ $("mnMsg").onclick = async () => {
   if (d && d.message_url) openExternal(d.message_url); else toast("No hay mensaje original");
 };
 $("rwColor").onclick = () => $("cpBox").classList.toggle("open");
-/* ---------- Servidor del bot (tu PC, un túnel https o el de siempre) ---------- */
-function svNow() {
-  const c = window.APP_CONFIG || {}, ov = (() => { try { return localStorage.getItem("api_url_override"); } catch (e) { return ""; } })();
-  $("svNow").textContent = "En uso: " + (c.API || "(este mismo sitio)") + (ov ? "  (elegido por ti)" : "  (por defecto)");
+/* ---------- Tags ocultos en el FYP (solo FYP; el buscador no cambia) ---------- */
+function renderTg() {
+  const L = $("tgList"); L.innerHTML = "";
+  (S.fypBlock || []).forEach(t => { const c = document.createElement("span"); c.className = "tgc"; c.textContent = t; c.onclick = () => { S.fypBlock = (S.fypBlock || []).filter(x => x !== t); saveS(); renderTg(); fRefresh(); }; L.appendChild(c); });
+  if (renderTg.ready) renderTgAll();
 }
-$("rwSrv").onclick = () => { const b = $("svBox"); b.classList.toggle("open"); if (b.classList.contains("open")) { svNow(); try { $("svUrl").value = localStorage.getItem("api_url_override") || ""; $("svKey").value = localStorage.getItem("api_key_override") || ""; } catch (e) {} $("svMsg").textContent = ""; } };
-function svSwitch(set) {   // cambia de servidor: la sesión y los datos son de cada bot, así que se cierra la sesión y se recarga
-  try { if (set) { localStorage.setItem("api_url_override", set.url); localStorage.setItem("api_key_override", set.key); } else { localStorage.removeItem("api_url_override"); localStorage.removeItem("api_key_override"); }
-    localStorage.removeItem("bot_session"); localStorage.removeItem("bot_user"); } catch (e) {}
-  setTimeout(() => location.reload(), 500);
+async function renderTgAll() {   // todos los tags que existen en los embeds (con cuántos embeds los usan)
+  const L = $("tgAll"); let m;
+  try { m = await tagIndex(); } catch (e) { L.innerHTML = '<div class="svh">No pude cargar los tags. Cierra y abre esta opción para reintentar.</div>'; return; }
+  const cnt = new Map();
+  m.forEach(it => new Set(((it && it.tags) || []).map(tgKey)).forEach(k => { const o = cnt.get(k) || { n: 0, name: "" }; o.n++; if (!o.name) { const t = ((it.tags) || []).find(x => tgKey(x) === k); o.name = tagName(t); } cnt.set(k, o); }));
+  const blocked = new Set((S.fypBlock || []).map(tgKey)), arr = [...cnt.entries()].sort((a, b) => b[1].n - a[1].n || a[1].name.localeCompare(b[1].name));
+  L.innerHTML = ""; if (!arr.length) { L.innerHTML = '<div class="svh">Aún no hay tags.</div>'; return; }
+  arr.forEach(([k, o]) => {
+    const c = document.createElement("span"); c.className = "tgc" + (blocked.has(k) ? " on" : ""); c.textContent = o.name; const n = document.createElement("i"); n.textContent = o.n; c.appendChild(n);
+    c.onclick = () => { const cur = S.fypBlock || [], on = cur.some(x => tgKey(x) === k); S.fypBlock = on ? cur.filter(x => tgKey(x) !== k) : cur.concat(k === "ia" ? "IA" : o.name); saveS(); renderTg(); fRefresh(); };
+    L.appendChild(c);
+  });
 }
-$("svTest").onclick = async () => {
-  let u = $("svUrl").value.trim().replace(/\/+$/, ""), k = $("svKey").value.trim(), m = $("svMsg");
-  if (!u) { m.textContent = "Escribe la dirección del bot (por ejemplo http://192.168.1.10:3000)"; return; }
-  if (!/^https?:\/\//i.test(u)) u = (/^(localhost|127\.|10\.|192\.168\.|172\.)/.test(u) ? "http://" : "https://") + u;
-  m.textContent = "Probando...";
-  try {
-    const r = await fetch(u + "/api/ping?k=" + encodeURIComponent(k), { headers: { "x-api-key": k }, signal: (AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined) });
-    const j = await r.json();
-    if (!j || !j.ok) throw new Error("Respondió, pero no parece el bot");
-    if (j.key_required && !j.key_ok) { m.textContent = "El bot respondió, pero la clave de la API no coincide"; return; }
-    m.textContent = "✓ Conectado. Cambiando de servidor..."; svSwitch({ url: u, key: k });
-  } catch (e) {
-    m.textContent = "No pude conectar con " + u + "\n" + (location.protocol === "https:" && /^http:/i.test(u) && !/^http:\/\/(localhost|127\.)/i.test(u) ? "Esta app va por https y el bot por http: usa un túnel https (cloudflared / ngrok) o abre la app por http." : "¿Está encendido el bot y en la misma red? ¿El puerto es el correcto?");
-  }
-};
-$("svReset").onclick = () => { $("svMsg").textContent = "Volviendo al servidor por defecto..."; svSwitch(null); };
+function tgAdd() {
+  const v = $("tgIn").value.split(",").map(t => t.trim()).filter(Boolean); if (!v.length) return;
+  const cur = S.fypBlock || [], have = new Set(cur.map(tgKey));
+  v.forEach(t => { if (!have.has(tgKey(t)) && cur.length < 40) { cur.push(t); have.add(tgKey(t)); } });
+  S.fypBlock = cur; $("tgIn").value = ""; saveS(); renderTg(); fRefresh();
+}
+$("rwTg").onclick = () => { const b = $("tgBox"); b.classList.toggle("open"); if (b.classList.contains("open")) { renderTg.ready = true; renderTg(); } };
+$("tgAdd").onclick = tgAdd;
+$("tgIn").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); tgAdd(); } };
 $("mdDark").onclick = () => { S.mode = "dark"; saveS(); applyTheme(); renderSettings(); };
 $("mdLight").onclick = () => { S.mode = "light"; saveS(); applyTheme(); renderSettings(); };
-$("rwMedia").onclick = () => { S.noMedia = !S.noMedia; saveS(); applyTheme(); renderSettings(); };
-$("rwIgn").onclick = () => { S.showIgn = !S.showIgn; saveS(); renderSettings(); toast(S.showIgn ? "Se mostrarán los ignorados al recargar Embeds" : "Los ignorados volverán a ocultarse al recargar Embeds"); };
+$("rwMedia").onclick = () => { S.noMedia = !S.noMedia; saveS(); renderSettings(); fRefresh(); };   // solo afecta al FYP
+$("rwIgn").onclick = () => { S.showIgn = !S.showIgn; saveS(); renderSettings(); fRefresh(); toast(S.showIgn ? "Se mostrarán los embeds ignorados" : "Los embeds ignorados vuelven a ocultarse"); };
 
 /* ---------- Buscar usuario ---------- */
 let usRun = 0, usT;
@@ -2163,7 +2544,7 @@ function pickImage(w, h, done) {
 }
 $("ucB1").onclick = () => pickImage(320, 320, d => { S.avatar = d; if (saveS()) { $("ucAv").src = d; toast("Foto de perfil guardada"); } });
 $("ucB2").onclick = () => pickImage(824, 412, d => { S.banner = d; if (saveS()) { $("ucBanner").style.backgroundImage = "url(" + d + ")"; toast("Banner guardado"); } });
-$("ucOut").onclick = async () => { await Bot.auth.logout(); F.dis.clear(); toast("Sesión cerrada"); stack.length = 0; show("menu", false); };
+$("ucOut").onclick = async () => { await Bot.auth.logout(); F.dis.clear(); try { localStorage.removeItem("app_settings"); } catch (e) {} Object.keys(S).forEach(k => delete S[k]); applyTheme(); toast("Sesión cerrada"); stack.length = 0; show("menu", false); };
 
 /* ---------- Comentarios: orden y filtros ---------- */
 function kRender() {
@@ -2172,7 +2553,16 @@ function kRender() {
   if (kMode === 2) a = a.filter(c => c.image);
   if (kMode === 3) a = a.filter(c => cur && String(c.user_id) === String(cur.user_id));
   if (kMode === 1) a.reverse();
-  a.forEach(c => L.appendChild(kItem(c)));
+  if (kMode >= 2) a.forEach(c => L.appendChild(kItem(c)));   // con filtro: lista plana
+  else {   // las respuestas se muestran justo debajo de su comentario, de la más vieja a la más nueva
+    const ids = new Set(a.map(c => c.id)), kids = new Map();
+    a.forEach(c => { if (c.parent_id && ids.has(c.parent_id)) { if (!kids.has(c.parent_id)) kids.set(c.parent_id, []); kids.get(c.parent_id).push(c); } });
+    a.forEach(c => {
+      if (c.parent_id && ids.has(c.parent_id)) return;
+      L.appendChild(kItem(c));
+      (kids.get(c.id) || []).sort((x, y) => x.id - y.id).forEach(r => L.appendChild(kItem(r)));
+    });
+  }
   $("kEmpty").textContent = kAll.length ? "No hay comentarios así" : "Sé el primero en comentar";
   $("kEmpty").style.display = a.length ? "none" : "block";
 }
@@ -2208,7 +2598,7 @@ $("kList").addEventListener("pointerdown", () => $("kSort").classList.remove("op
   Array.prototype.forEach.call(document.images,mark);
   new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType!==1) return; if(n.tagName==="IMG") mark(n); else if(n.querySelectorAll) n.querySelectorAll("img").forEach(mark); }); }); }).observe(app,{childList:true,subtree:true});
   // accesibilidad: elementos clicables que no son botones
-  var SEL=".back,.dbtn,.cbtn,.act,.copy,.tico,.xi,.ic,.ucb,#lgSkip,#acOut,#ucOut,.rw,#plus,.retry,#stRetry";
+  var SEL=".back,.dbtn,.cbtn,.act,.copy,.tico,.xi,.ic,.ucb,#lgSkip,#acOut,#ucOut,#upGo,#upLater,#nuOk,.rw,#plus,.retry,#stRetry";
   function a11y(root){ (root||app).querySelectorAll(SEL).forEach(function(e){ if(e.dataset.a11y) return; e.dataset.a11y="1"; e.setAttribute("role","button"); e.tabIndex=0;
     if(!e.getAttribute("aria-label")){ var t=(e.textContent||"").trim().replace(/\s+/g," "); var id=e.id||""; var map={Gear:"Ajustes",User:"Buscar usuario",Back:"Volver"}; var l=t; if(!l){ Object.keys(map).forEach(function(k){ if(id.indexOf(k)>-1||(e.classList.contains("back")&&k==="Back")) l=map[k]; }); } if(l) e.setAttribute("aria-label",l); } }); }
   a11y(); new MutationObserver(function(){ a11y(); }).observe(app,{childList:true,subtree:true});

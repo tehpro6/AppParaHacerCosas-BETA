@@ -86,6 +86,8 @@ window.Bot = (function () {
     me: () => get("/api/me"),
     emojis,
     renderText,
+    /** Última versión (el bot la saca del último release de GitHub; url = el .apk): { name, version, notes, url }. Requiere GET /api/app/version. */
+    appVersion: () => get("/api/app/version", { tries: 2 }),
     /** Servidor en uso ("" = el mismo origen) y si es un bot local. */
     server: { url: API, local: LOCAL },
     /** Sube un embed: ejecuta lo mismo que /agregar del bot. publish=false => solo se guarda. */
@@ -110,8 +112,8 @@ window.Bot = (function () {
     userProfile: id => get("/api/users/" + id + "/profile"),
     heart: (id, on) => post("/api/embeds/" + id + "/heart", typeof on === "boolean" ? { on } : {}),
     comments: (id, before) => get("/api/embeds/" + id + "/comments" + (before ? "?before=" + before : "")),
-    /** embedId (opcional) = embed adjunto al comentario; el comentario vuelve con { embed:{ id, title, username, thumb } }. */
-    addComment: (id, { text, imageId, embedId }) => post("/api/embeds/" + id + "/comments", { text, image_id: imageId || null, embed_id: embedId || null }, { tries: 1 }),
+    /** parentId (opcional) = comentario al que respondes (el bot lo cuelga del comentario raíz). embedId (opcional) = embed adjunto al comentario; el comentario vuelve con { embed:{ id, title, username, thumb } }. */
+    addComment: (id, { text, imageId, embedId, parentId }) => post("/api/embeds/" + id + "/comments", { text, image_id: imageId || null, embed_id: embedId || null, parent_id: parentId || null }, { tries: 1 }),
     deleteComment: id => post("/api/comments/" + id + "/delete"),
     /** Edita el texto de un comentario propio. Requiere POST /api/comments/:id/edit en el bot. */
     editComment: (id, { text }) => post("/api/comments/" + id + "/edit", { text }, { tries: 1 }),

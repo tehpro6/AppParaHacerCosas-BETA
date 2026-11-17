@@ -89,7 +89,15 @@ window.Bot = (function () {
     /** Servidor en uso ("" = el mismo origen) y si es un bot local. */
     server: { url: API, local: LOCAL },
     /** Sube un embed: ejecuta lo mismo que /agregar del bot. publish=false => solo se guarda. */
-    addEmbed: ({ title, url: link, publish = true }) => post("/api/embeds", { title, url: link, publish }, { tries: 1 }),
+    addEmbed: ({ title, url: link, publish = true, ia = false, tags = [] }) => post("/api/embeds", { title, url: link, publish, ia: !!ia, tags }, { tries: 1 }),
+    /** Cambia el título de un embed propio. Requiere POST /api/embeds/:id/edit en el bot. Devuelve { title }. */
+    editEmbed: (id, { title }) => post("/api/embeds/" + id + "/edit", { title }, { tries: 1 }),
+    /** Borra un embed propio. Requiere POST /api/embeds/:id/delete en el bot. */
+    deleteEmbed: id => post("/api/embeds/" + id + "/delete", {}, { tries: 1 }),
+    /** Tags de un embed propio (varios). setTags reemplaza todos; addTags agrega; removeTag quita uno. Devuelven { tags }. */
+    setTags: (id, tags) => post("/api/embeds/" + id + "/tags", { tags }),
+    addTags: (id, add) => post("/api/embeds/" + id + "/tags", { add }),
+    removeTag: (id, remove) => post("/api/embeds/" + id + "/tags", { remove }),
     embedSocial: id => get("/api/embeds/" + id + "/social"),
     /** Se copió el mensaje original: suma 1 al contador de copias. Devuelve { shares }. */
     share: id => post("/api/embeds/" + id + "/share"),
@@ -113,6 +121,10 @@ window.Bot = (function () {
     followers: userId => get("/api/users/" + userId + "/followers"),
     /** Tus amigues = quienes te siguen y tú sigues (solo tu cuenta). Misma forma que followers. Requiere GET /api/me/friends en el bot. */
     friends: () => get("/api/me/friends"),
+    /** Tu historial privado (likes, dislikes, favoritos, compartidos, seguidos, comentarios). Lo guarda el bot cifrado por usuario. Requiere GET /api/me/activity. */
+    myActivity: () => get("/api/me/activity"),
+    /** Amigues = seguimiento mutuo: A sigue a B y B sigue a A. */
+    isFriend: async userId => { const r = await get("/api/me/friends"); return (r.items || []).some(u => String(u.id) === String(userId)); },
     /** file = File de <input type="file"> (máx. 8 MB). Devuelve { id, url }. */
     uploadImage: file => call("POST", "/api/images?name=" + encodeURIComponent(file.name || "imagen"), undefined, { raw: file, type: file.type, tries: 1 }),
     /** file = video de la galería (máx. 10 MB). Requiere POST /api/videos en el bot. Devuelve { id, url }. */

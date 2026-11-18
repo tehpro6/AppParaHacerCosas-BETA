@@ -26,6 +26,7 @@ import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private ApkInstaller installer;   // descarga e instala las actualizaciones (APK de GitHub)
     private String pendingUrl, pendingName;
     private ValueCallback<Uri[]> filePathCb; // selector de imágenes (<input type=file>) para comentarios
 
@@ -41,6 +42,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false); // el video arranca solo al abrirlo
+        installer = new ApkInstaller(this);
         web.setBackgroundColor(0xFF050412);
         web.addJavascriptInterface(new Bridge(), "Native"); // copiar / abrir en Discord / descargar
         web.setWebChromeClient(new WebChromeClient() {
@@ -71,6 +73,18 @@ public class MainActivity extends Activity {
             }
         });
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (installer != null) installer.onResume();   // continúa la descarga si el usuario acaba de dar el permiso de instalar
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (installer != null) installer.onDestroy();
+        super.onDestroy();
     }
 
     @Override
@@ -130,6 +144,22 @@ public class MainActivity extends Activity {
 
     /** Funciones que la interfaz llama como window.Native.xxx(...) */
     private class Bridge {
+        /** Versión real instalada (versionName del APK). La interfaz la usa para saber si hay algo más nuevo en GitHub. */
+        @JavascriptInterface
+        public String getVersion() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+        /** Descarga el .apk de la URL (solo github.com) y abre el instalador del sistema. */
+        @JavascriptInterface
+        public void installApk(final String url) {
+            installer.installApk(url);
+        }
+
         @JavascriptInterface
         public void copy(final String text) {
             runOnUiThread(() -> {

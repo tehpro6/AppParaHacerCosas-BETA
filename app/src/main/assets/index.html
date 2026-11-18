@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#050412">
-<title>Lista de Embeds</title>
+<title>app para hacer cosas</title>
 <!-- Lexend: se carga de Google Fonts y, si pones los .woff2 en assets/fonts (ver fonts/LEEME.txt), también funciona sin internet -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -214,7 +214,6 @@ html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.l
 #cTg{position:absolute;left:calc(77*var(--u));top:calc(652*var(--u));width:calc(297*var(--u));box-sizing:border-box;padding:calc(10*var(--u)) calc(14*var(--u));border:0;outline:0;border-radius:calc(16*var(--u));background:rgba(217,217,217,.15);color:#fff;font:600 calc(15*var(--u))/1.2 Inter,system-ui,sans-serif;transition:top .35s;-webkit-user-select:text;user-select:text}
 #cTg::placeholder{color:rgba(255,255,255,.55)}
 #create.filled #cTg{top:calc(612*var(--u))}
-#ownTg{display:block;width:100%;box-sizing:border-box;margin-top:calc(8*var(--u));padding:calc(10*var(--u)) calc(12*var(--u));border:0;outline:0;border-radius:calc(14*var(--u));background:rgba(217,217,217,.15);color:#fff;font:600 calc(15*var(--u))/1.2 Inter,system-ui,sans-serif;-webkit-user-select:text;user-select:text}
 #cIA{position:absolute;left:calc(77*var(--u));top:calc(600*var(--u));width:calc(297*var(--u));padding:calc(10*var(--u)) calc(14*var(--u));border-radius:calc(16*var(--u));background:rgba(217,217,217,.15);color:#fff;cursor:pointer;display:flex;align-items:center;gap:calc(10*var(--u));font:700 calc(16*var(--u))/1.2 Inter,system-ui,sans-serif;transition:background .2s,top .35s}
 #cIA i{width:calc(22*var(--u));height:calc(22*var(--u));border-radius:calc(6*var(--u));border:2px solid #fff;display:inline-block;flex:none}
 #cIA.on{background:#7c4dff}#cIA.on i{background:#fff}
@@ -233,11 +232,34 @@ html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.l
 #ownDl{left:calc(227.5*var(--u))}#ownDl img{left:calc(10.9*var(--u));top:calc(5.5*var(--u));width:calc(27.8*var(--u));height:calc(36.5*var(--u))}
 #ownSheet .ol{position:absolute;top:calc(152.5*var(--u));text-align:center;font-weight:500;font-size:calc(11*var(--u));line-height:calc(13*var(--u));cursor:pointer;white-space:nowrap}
 #ownLe{left:calc(114*var(--u));width:calc(71*var(--u))}#ownLd{left:calc(215*var(--u));width:calc(73*var(--u));color:#ff3535}
-#ownEdit{display:none;position:absolute;left:calc(20*var(--u));right:calc(20*var(--u));top:calc(50*var(--u))}
-#ownTx{display:block;width:100%;height:calc(90*var(--u));box-sizing:border-box;resize:none;outline:0;border:0;border-radius:calc(14*var(--u));background:rgba(217,217,217,.15);color:#fff;padding:calc(10*var(--u)) calc(12*var(--u));font:700 calc(18*var(--u))/1.25 Inter,system-ui,sans-serif;-webkit-user-select:text;user-select:text}
-#ownEdit .bt{display:inline-block;margin-top:calc(12*var(--u));width:calc(176*var(--u));height:calc(44*var(--u));line-height:calc(44*var(--u));text-align:center;border-radius:calc(10*var(--u));background:var(--btn);font-weight:700;font-size:calc(18*var(--u));cursor:pointer}
-#ownEdit .bt+.bt{margin-left:calc(8*var(--u))}#ownEdit .bt.g{background:rgba(217,217,217,.2)}
-#ownSheet.edit #ownEdit{display:block}#ownSheet.edit .ob,#ownSheet.edit .ol{display:none}
+/* ---------- Editar embed (Menu Inicio_Vertical_VIDEO PROPIO_OPCIONES EDITAR): tarjeta sobre fondo desenfocado ---------- */
+#edm{display:none;position:absolute;inset:0;z-index:12;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:rgba(5,4,18,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#fff;font-family:"Lexend Local","Lexend",system-ui,sans-serif;letter-spacing:-0.02em}
+#edm::-webkit-scrollbar{display:none}
+#menu.edm #edm{display:block;animation:in .2s ease-out}
+#edm .edc{position:relative;margin:calc(287*var(--u)) calc(6*var(--u)) 0;height:calc(373*var(--u));padding:calc(22*var(--u)) calc(43*var(--u)) 0 calc(34*var(--u));border:1px solid rgba(255,255,255,.85);border-radius:calc(30*var(--u));background:#050412}
+#edm.noth .edc{height:calc(212*var(--u))}
+#edm .edl{display:block;font-weight:400;font-size:calc(20*var(--u));line-height:calc(24*var(--u))}
+#edm .edl.m2{margin-top:calc(29*var(--u))}#edm .edl.m3{margin-top:calc(12*var(--u))}
+#edm .edi{display:block;width:100%;height:calc(43*var(--u));margin-top:calc(4*var(--u));border:0;outline:0;border-radius:calc(4*var(--u));background:#d9d9d9;color:#000;padding:0 calc(8*var(--u));font:400 calc(18*var(--u))/calc(43*var(--u)) "Lexend Local","Lexend",system-ui,sans-serif;letter-spacing:-0.02em;text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
+#edm.noth .edth{display:none}
+#edm .edch{display:flex;gap:calc(24*var(--u));margin-top:calc(1*var(--u))}
+#edm .edch b{display:block;height:calc(19*var(--u));padding:0 calc(4*var(--u));border-radius:calc(5*var(--u));font-weight:400;font-size:calc(13*var(--u));line-height:calc(19*var(--u));cursor:pointer;transition:background .15s}
+#edm .edch b.on{background:rgba(217,217,217,.3)}
+#edm .edsc{display:flex;justify-content:space-between;margin-top:calc(1*var(--u));font-size:calc(13*var(--u));line-height:calc(15*var(--u))}
+#edm .edt{position:relative;height:calc(53*var(--u));margin-top:calc(2*var(--u));touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+#edm .edf{position:absolute;inset:0;display:flex;border:1px solid rgba(255,255,255,.85);border-radius:calc(3*var(--u));overflow:hidden;background:#15152a}
+#edm .edf canvas{flex:1 1 0;min-width:0;height:100%;display:block}
+#edm .edf canvas+canvas{border-left:1px solid rgba(255,255,255,.85)}
+#edm .edh{position:absolute;top:calc(-6*var(--u));height:calc(59*var(--u));width:calc(12*var(--u));margin-left:calc(-6*var(--u));border-radius:calc(6*var(--u));background:#d9d9d9;box-shadow:0 0 calc(4*var(--u)) rgba(0,0,0,.5);pointer-events:none}
+#edm .edp{position:absolute;top:calc(53*var(--u));width:calc(56*var(--u));margin-left:calc(-28*var(--u));text-align:center;pointer-events:none}
+#edm .edp i{display:block;width:calc(14*var(--u));height:calc(10*var(--u));margin:calc(1*var(--u)) auto 0;background:#d9d9d9;clip-path:polygon(50% 0,0 100%,100% 100%)}
+#edm .edp canvas{display:block;width:calc(56*var(--u));height:calc(56*var(--u));margin-top:calc(4*var(--u));border:calc(3*var(--u)) solid #d9d9d9;border-radius:50%;background:#222}
+#edm .edp b{display:block;margin-top:calc(6*var(--u));font-weight:400;font-size:calc(20*var(--u));line-height:calc(24*var(--u));white-space:nowrap}
+#edm .edbt{display:flex;gap:calc(12*var(--u));justify-content:center;margin:calc(84*var(--u)) calc(6*var(--u)) calc(40*var(--u))}
+#edm.noth .edbt{margin-top:calc(30*var(--u))}
+#edm .edbt div{width:calc(150*var(--u));height:calc(44*var(--u));line-height:calc(44*var(--u));border-radius:calc(10*var(--u));text-align:center;font-weight:600;font-size:calc(18*var(--u));cursor:pointer;background:var(--btn)}
+#edm .edbt div.g{background:rgba(217,217,217,.2)}
+#edm .edbt div:active{opacity:.7}
 
 /* ---------- Comentarios + emojis ---------- */
 #comments{background:var(--bg-main)}
@@ -318,7 +340,7 @@ html.light #detail .dsh{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0
 #detail .dstat .di{position:absolute;top:0;height:calc(32*var(--u));object-fit:contain;pointer-events:auto;cursor:pointer;transition:transform .15s}
 #detail .dstat .di::after{content:"";position:absolute;inset:-10px}
 #detail .dstat .di:active{transform:scale(.88)}
-#detail .dstat .di.pop{animation:pop .32s cubic-bezier(.2,.9,.3,1.6)}
+#detail .dstat .di.pop{animation:pop .32s cubic-bezier(0,0.03,0.3,1)}
 #detail .dstat .n{font-weight:800;font-size:calc(20*var(--u));top:calc(4*var(--u))}
 #dsD.on{filter:brightness(0) invert(23%) sepia(96%) saturate(5500%) hue-rotate(350deg) brightness(95%)}
 #dsF.on{filter:brightness(0) saturate(100%) invert(82%) sepia(61%) saturate(1180%) hue-rotate(356deg) brightness(103%)}
@@ -345,6 +367,15 @@ html.light #detail .dsh{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0
 #opScrim,#mnScrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:7}
 #opSheet,#mnSheet{position:absolute;left:0;top:calc(100% - 373*var(--u));width:100%;bottom:0;background:#000;border-radius:calc(25*var(--u)) calc(25*var(--u)) 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:8}
 #player.op #opSheet{transform:none}#player.op #opScrim{opacity:1;pointer-events:auto}
+#dtScrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#dtSheet{position:absolute;left:0;top:calc(100% - 373*var(--u));width:100%;bottom:0;background:#000;border-radius:calc(25*var(--u)) calc(25*var(--u)) 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21}
+#detail.op #dtSheet{transform:none}#detail.op #dtScrim{opacity:1;pointer-events:auto}
+#dtSheet .dd{position:absolute;left:calc(20*var(--u));top:calc(28*var(--u))}
+#dtSheet .dd i{display:block;width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:#fff;margin-bottom:calc(2*var(--u))}
+#dtSheet .h{position:absolute;left:calc(43*var(--u));top:calc(34*var(--u));font-weight:800;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
+#dtSheet .o{position:absolute;left:calc(20*var(--u));font-weight:500;font-size:calc(20*var(--u));line-height:calc(24*var(--u));cursor:pointer;padding:calc(6*var(--u)) calc(40*var(--u)) calc(6*var(--u)) 0;white-space:nowrap}
+#dtSheet .o:active{opacity:.6}
+#dVideo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #opSheet .dd,#mnSheet .dd{position:absolute;left:calc(20*var(--u));top:calc(28*var(--u))}
 #opSheet .dd i,#mnSheet .dd i{display:block;width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:#fff;margin-bottom:calc(2*var(--u))}
 #opSheet .h,#mnSheet .h{position:absolute;left:calc(43*var(--u));top:calc(34*var(--u));font-weight:800;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
@@ -363,7 +394,7 @@ html.light #detail .dsh{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0
 .fm20{font-family:'Lexend Local','Lexend',system-ui,sans-serif;font-weight:400;font-size:calc(20*var(--u));letter-spacing:-0.02em}
 /* Tabs Buscador / Embeds / Cuenta (con el recuadro "Rectangle 18") — se montan en cada pantalla con data-tabs */
 .tabs{position:absolute;left:0;top:0;width:100%;height:calc(115*var(--u));z-index:6;pointer-events:none}
-.tabs b{position:absolute;top:calc(80*var(--u));height:calc(29*var(--u));font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:calc(24*var(--u));line-height:calc(29*var(--u));text-align:center;cursor:pointer;pointer-events:auto;transition:opacity .25s;text-shadow:0 0 8px rgba(0,0,0,.35)}
+.tabs b{position:absolute;top:calc(80*var(--u));height:calc(29*var(--u));font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:calc(20*var(--u));line-height:calc(29*var(--u));text-align:center;cursor:pointer;pointer-events:auto;transition:opacity .25s;text-shadow:0 0 8px rgba(0,0,0,.35)}
 .tabs b:active{opacity:.6}
 .tabs b[data-t=bus]{left:calc(91*var(--u));width:calc(113*var(--u))}.tabs b[data-t=emb]{left:calc(224*var(--u));width:calc(95*var(--u))}   /* .fig: solo Buscador y Embeds (Cuenta pasó a la barra de abajo) */
 .tabs .pill{position:absolute;top:calc(79*var(--u));height:calc(31*var(--u));border-radius:calc(9*var(--u));background:rgba(217,217,217,.37);transition:left .25s,width .25s}
@@ -400,14 +431,6 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 .fm img.ft,.fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .fm img.ft{opacity:0;transition:opacity .3s}.fm img.ft.ok{opacity:1}
 .fm video{opacity:0;transition:opacity .35s}.fm video.on{opacity:1}
-/* Fade lateral del FYP (.fig "Menu Inicio_Vertical": Fade1 + Fade2 = rectángulos de 67 px en cada borde, negro 25 %, desenfoque progresivo
-   que nace nítido en el borde y se difumina hacia adentro). Va dentro de .fm: encima del video/imagen y debajo de los botones, textos y barra.
-   No afecta al reproductor "Al clickear embed" (#player), que no usa .fm. */
-.fm::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(0,0,0,.25) 0,rgba(0,0,0,.235) calc(33*var(--u)),rgba(0,0,0,.125) calc(67*var(--u)),rgba(0,0,0,.063) calc(100*var(--u)),rgba(0,0,0,.023) calc(134*var(--u)),rgba(0,0,0,0) calc(170*var(--u))),
-    linear-gradient(270deg,rgba(0,0,0,.25) 0,rgba(0,0,0,.235) calc(33*var(--u)),rgba(0,0,0,.125) calc(67*var(--u)),rgba(0,0,0,.063) calc(100*var(--u)),rgba(0,0,0,.023) calc(134*var(--u)),rgba(0,0,0,0) calc(170*var(--u)))}
-
 /* ================= Zoom del embed (.fig "Al abrir embed MENU VERTICAL" + "PAUSE") =================
    Fondo negro, el embed en el mismo sitio que en el FYP (y=109, alto hasta la barra), barra de progreso + tiempos y la pastilla pausa | velocidad. */
 #zoom{background:#000}
@@ -439,6 +462,10 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 /* Zoom inmersivo: mientras los dedos siguen sobre el embed solo se ve el embed; al soltar con zoom in la interfaz aparece con fundido */
 #zoom .back,#zoom #zmTrack,#zoom .zmT,#zoom #zmPill{transition:opacity .3s ease}
 #zoom.imm .back,#zoom.imm #zmTrack,#zoom.imm .zmT,#zoom.imm #zmPill{opacity:0;pointer-events:none}
+/* Al volver del zoom, la interfaz del FYP aparece con fundido (el embed queda quieto, solo se enciende lo demás) */
+#menu.zin.screen.on{animation:none}
+#menu.zin>:not(#fScroll),#menu.zin .fs>:not(.fm){animation:in .32s ease-out}
+
 .fp{position:absolute;left:50%;top:50%;width:calc(138*var(--u));height:calc(138*var(--u));margin:calc(-69*var(--u)) 0 0 calc(-69*var(--u));border-radius:50%;background:rgba(217,217,217,.5);opacity:0;transform:scale(.8);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .fp i{position:absolute;top:calc(34*var(--u));width:calc(22*var(--u));height:calc(71*var(--u));border-radius:calc(25*var(--u));background:#d9d9d9}
 .fp i:nth-child(1){left:calc(37*var(--u))}.fp i:nth-child(2){left:calc(79*var(--u))}
@@ -452,8 +479,8 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 .fby{position:absolute;left:calc(10*var(--u));bottom:calc(50*var(--u));font-weight:400;font-size:calc(13*var(--u));line-height:calc(16*var(--u));text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .fi{position:absolute;left:calc(363*var(--u));width:calc(34*var(--u));cursor:pointer;transition:transform .15s}
 .fi::after{content:"";position:absolute;inset:-10px}
-.fi:active{transform:scale(.88)}.fi.pop{animation:pop .32s cubic-bezier(.2,.9,.3,1.6)}
-@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.fi:active{transform:scale(.88)}.fi.pop{animation:pop .32s cubic-bezier(0,0.03,0.3,1)}
+@keyframes pop{0%{opacity:0}100%{transform:scale(1);opacity:1}}
 .f-h{bottom:calc(321*var(--u));height:calc(28*var(--u))}.f-d{bottom:calc(253*var(--u));height:calc(28*var(--u))}.f-c{bottom:calc(189*var(--u));height:calc(32*var(--u))}.f-s{bottom:calc(125*var(--u));height:calc(31*var(--u))}
 .fc{position:absolute;width:calc(82*var(--u));left:calc(339*var(--u));text-align:center;font-weight:800;font-size:calc(16*var(--u));line-height:calc(29*var(--u));text-shadow:0 1px 6px rgba(0,0,0,.7);pointer-events:none}
 .c-h{bottom:calc(292*var(--u))}.c-d{bottom:calc(226.5*var(--u))}.c-c{bottom:calc(162.5*var(--u))}.c-s{bottom:calc(95.5*var(--u))}
@@ -515,11 +542,17 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 #lgSkip{position:absolute;left:calc(84*var(--u));width:calc(245*var(--u));top:calc(100% - 127*var(--u));text-align:center;font:700 calc(24*var(--u))/calc(29*var(--u)) Inter,system-ui,sans-serif;cursor:pointer;display:none;transition:opacity .2s}
 #lgSkip:active{opacity:.6}#login.first #lgSkip{display:block}
 /* Cuenta */
-#acScroll{position:absolute;left:0;right:0;top:calc(115*var(--u));bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#acScroll{touch-action:pan-y;position:absolute;left:0;right:0;top:calc(115*var(--u));bottom:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 #acScroll::-webkit-scrollbar{display:none}
 .acw{position:relative;width:100%;height:calc(276*var(--u) + var(--rows,0)*calc(172.8*var(--u)) + 150*var(--u))}
 #acBanner{position:absolute;left:0;top:0;width:calc(412*var(--u));height:calc(161*var(--u));background:var(--bg-main) center/cover no-repeat}
-#acAv{position:absolute;left:calc(24*var(--u));top:calc(28*var(--u));width:calc(105*var(--u));height:calc(105*var(--u));border-radius:50%;object-fit:cover;background:#202c5c;animation:pop .45s both}
+#acAv{position:absolute;left:calc(24*var(--u));top:calc(28*var(--u));width:calc(105*var(--u));height:calc(105*var(--u));border-radius:50%;object-fit:cover;background:#202c5c;animation:pop .45s cubic-bezier(0,0.03,0.3,1) both}
+/* capas de ALTA calidad (GIF animado / imagen original): solo en la cuenta; en el resto de la app se usa la versión liviana */
+.hq{display:none;pointer-events:none;background-repeat:no-repeat}
+#acBannerHQ{position:absolute;left:0;top:0;width:calc(412*var(--u));height:calc(161*var(--u))}
+#acAvHQ{position:absolute;left:calc(24*var(--u));top:calc(28*var(--u));width:calc(105*var(--u));height:calc(105*var(--u));border-radius:50%;animation:pop .45s cubic-bezier(0,0.03,0.3,1) both}
+#ucBannerHQ{position:absolute;left:0;top:calc(125*var(--u));width:calc(412*var(--u));height:calc(161*var(--u))}
+#ucAvHQ{position:absolute;left:calc(44*var(--u));top:calc(153*var(--u));width:calc(105*var(--u));height:calc(105*var(--u));border-radius:50%}
 #acNick{position:absolute;left:calc(147.67*var(--u));top:calc(33*var(--u));width:calc(225*var(--u));font-weight:700;font-size:calc(20*var(--u));line-height:calc(29*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-text-stroke:calc(.5*var(--u)) #000;paint-order:stroke fill;text-shadow:0 0 calc(14.9*var(--u)) #000}
 #acAt{position:absolute;left:calc(147.67*var(--u));top:calc(64.2*var(--u));font-weight:400;font-size:calc(14*var(--u));line-height:calc(21*var(--u));text-shadow:0 0 calc(4*var(--u)) #000}
 #acJoin{position:absolute;left:calc(147.67*var(--u));top:calc(92.2*var(--u));font:600 calc(13*var(--u))/calc(19*var(--u)) Inter,system-ui,sans-serif;text-shadow:0 0 calc(9*var(--u)) #000}
@@ -538,11 +571,11 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 #events .back{left:calc(6*var(--u));top:calc(6*var(--u))}
 #evT{position:absolute;left:calc(41*var(--u));width:calc(329*var(--u));top:calc(408*var(--u));text-align:center;font:700 calc(20*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif}
 /* Botones Embeds / Favoritos de la cuenta (Group 23 y Group 24 del .fig) */
-.acT{position:absolute;top:calc(230*var(--u));width:calc(45*var(--u));height:calc(45*var(--u));border-radius:calc(10*var(--u));background:#fff;cursor:pointer;transition:background .2s,transform .15s}
+.acT{position:absolute;top:calc(230*var(--u));width:calc(45*var(--u));height:calc(45*var(--u));border-radius:calc(10*var(--u));background:#234265;cursor:pointer;transition:background .2s,transform .15s}
 .acT:active{transform:scale(.92)}
-.acT.on{background:#234265}
-.acT img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(30*var(--u));height:calc(28*var(--u));object-fit:contain;filter:brightness(0);transition:filter .2s;pointer-events:none}
-.acT.on img{filter:brightness(0) invert(1)}
+.acT.on{background:#fff}
+.acT img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(30*var(--u));height:calc(28*var(--u));object-fit:contain;filter:brightness(0) invert(1);transition:filter .2s;pointer-events:none}
+.acT.on img{filter:brightness(0)}
 #acT1{left:calc(31*var(--u))}#acT2{left:calc(90*var(--u))}
 #account.other #acT2{display:none}
 /* avatar de los comentarios */
@@ -627,12 +660,28 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 .ucb{position:absolute;left:calc(74*var(--u));width:calc(47*var(--u));height:calc(47*var(--u));border-radius:50%;background:#d9d9d9;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
 .ucb img{width:calc(28*var(--u));height:calc(28*var(--u));object-fit:contain}.ucb:active{transform:scale(.92)}
 #ucB1{top:calc(483*var(--u))}#ucB2{top:calc(582*var(--u))}
+/* ----- Recortar foto de perfil / banner ----- */
+#crop .back{left:calc(6*var(--u));top:calc(6*var(--u))}
+#crStage{position:absolute;left:0;right:0;top:calc(140*var(--u));bottom:calc(158*var(--u));overflow:hidden;touch-action:none;background:#000;-webkit-user-select:none;user-select:none;cursor:grab}
+#crStage:active{cursor:grabbing}
+#crImg{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;will-change:transform;pointer-events:none;-webkit-user-drag:none;display:block}
+#crFrame{position:absolute;box-sizing:border-box;border:calc(2*var(--u)) solid rgba(255,255,255,.92);box-shadow:0 0 0 100vmax rgba(8,10,28,.74);pointer-events:none}
+#crFrame.circ{border-radius:50%}
+#crFrame.grid{background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.28) 0 calc(33.33% + .5px),transparent 0 calc(66.66% - .5px),rgba(255,255,255,.28) 0 calc(66.66% + .5px),transparent 0),linear-gradient(transparent calc(33.33% - .5px),rgba(255,255,255,.28) 0 calc(33.33% + .5px),transparent 0 calc(66.66% - .5px),rgba(255,255,255,.28) 0 calc(66.66% + .5px),transparent 0)}
+#crZw{position:absolute;left:calc(40*var(--u));right:calc(40*var(--u));bottom:calc(108*var(--u));height:calc(30*var(--u));display:flex;align-items:center;gap:calc(12*var(--u));font-weight:600;font-size:calc(22*var(--u));color:#fff;opacity:.85}
+#crZoom{flex:1;min-width:0;accent-color:#a0afff;height:calc(30*var(--u));margin:0;touch-action:none}
+.crb{position:absolute;bottom:calc(36*var(--u));height:calc(47*var(--u));width:calc(150*var(--u));border-radius:calc(24*var(--u));display:flex;align-items:center;justify-content:center;font-weight:600;font-size:calc(20*var(--u));color:#fff;cursor:pointer;transition:transform .15s}
+.crb:active{transform:scale(.95)}
+#crCancel{left:calc(44*var(--u));background:rgba(217,217,217,.18)}
+#crOk{right:calc(44*var(--u));background:#d9d9d9;color:#000}
 #ucOut{position:absolute;left:calc(44*var(--u));top:calc(653*var(--u));color:#c42f2f;font-weight:500;font-size:calc(20*var(--u));line-height:calc(25*var(--u));letter-spacing:0;cursor:pointer}
 #ucOut:active{opacity:.6}
 #comments .kt{cursor:pointer}
 #comments .kt::after{content:"\25BE";font-size:calc(14*var(--u));margin-left:calc(6*var(--u));opacity:.7}
-#kSort{position:absolute;left:calc(30*var(--u));top:calc(44*var(--u));width:calc(330*var(--u));height:calc(149*var(--u));border-radius:calc(15*var(--u));background:#1b1a3b;z-index:5;display:none;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.4)}
+#kSort{position:absolute;left:calc(30*var(--u));top:calc(44*var(--u));width:calc(330*var(--u));height:calc(149*var(--u));border-radius:calc(15*var(--u));background:#1b1a3b;z-index:20;display:none;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.4)}
 #kSort.open{display:block;animation:fup .2s ease-out}
+/* el menú de ordenar va por encima de la lista de comentarios (antes compartían z-index y la lista, al ir después, se pintaba encima) */
+#comments .sheet #kSort{z-index:20;isolation:isolate}
 #kSort b{position:absolute;left:calc(8*var(--u));right:calc(8*var(--u));height:calc(33*var(--u));padding-left:calc(6*var(--u));border-radius:calc(8*var(--u));font:600 calc(16*var(--u))/calc(33*var(--u)) Inter,system-ui,sans-serif;cursor:pointer;opacity:.75}
 #kSort b.on{opacity:1;background:rgba(217,217,217,.14)}
 #kSort b:nth-child(1){top:calc(14*var(--u))}#kSort b:nth-child(2){top:calc(47*var(--u))}#kSort b:nth-child(3){top:calc(80*var(--u))}#kSort b:nth-child(4){top:calc(113*var(--u))}
@@ -686,7 +735,7 @@ body{align-items:stretch;padding:env(safe-area-inset-top,0px) env(safe-area-inse
 #comments{background:var(--bg-main)}
 #comments .sheet{background:var(--bg-main);box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0,0,0,.55),inset 0 1px 0 rgba(160,175,255,.22);overflow:hidden}
 #comments .sheet::before{content:"";position:absolute;left:50%;top:calc(-0*var(--u));transform:translateX(-50%);width:calc(120*var(--u));height:calc(4*var(--u));margin-top:calc(0*var(--u));border-radius:calc(4*var(--u));background:rgba(255,255,255,.28);opacity:0}
-#comments .kt,#kList,#kPill,#kAtt,#kSort{z-index:2}
+#comments .kt,#kList,#kPill,#kAtt{z-index:2}
 #comments.peek{background:none;pointer-events:none}#comments.peek>*{pointer-events:auto}
 #comments.over .sheet{-webkit-backdrop-filter:blur(calc(14*var(--u)));backdrop-filter:blur(calc(14*var(--u)))}
 #kList{padding-left:calc(14*var(--u));padding-right:calc(14*var(--u))}
@@ -746,7 +795,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 #pkSw b img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain;filter:brightness(0) invert(1);transition:filter .2s;pointer-events:none}
 #pkSw b[data-s=all] img{width:calc(32*var(--u));height:calc(28*var(--u))}
 #pkSw b[data-s=fav] img{width:calc(33*var(--u));height:calc(32*var(--u))}
-#pkSw b.on{background:#d9d9d9}#pkSw b[data-s=fav].on{background:#fff}
+#pkSw b.on{background:#fff}
 #pkSw b.on img{filter:brightness(0)}
 /* Al Abrir Un Embed de la lista (.fig "Despues de deslizar"): fila de contadores corazón / corazón roto / comentarios / compartidos */
 .dstat{position:relative;margin:calc(32*var(--u)) 0 0 calc(-19*var(--u));width:calc(412*var(--u));height:calc(32*var(--u))}
@@ -762,6 +811,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 #dAdd::after{width:calc(40*var(--u));height:calc(9*var(--u));margin:calc(-4.5*var(--u)) 0 0 calc(-20*var(--u))}
 #dAdd:active{transform:scale(.92)}
 #detail.pick #dCom,#detail.pick .search{display:none}
+/* Detalle: sin buscador ni botones (Mensaje original, Descargar, Comentarios, Copiar mensaje original) */
+#detail .search,#detail .dacts,#detail .copy{display:none!important}
 #list.pick #listBack{left:calc(6*var(--u));top:calc(6*var(--u))}
 #list:not(.pick) #listBack{display:none!important}   /* Lista de Embeds: sin botón de retroceder (solo al elegir un embed para un comentario) */
 #notifs>.back{display:none!important}               /* Notificaciones: sin botón de retroceder (solo en Actividad y Embeds) */
@@ -810,7 +861,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 .mini img.ok{opacity:1}
 .nf .mini{position:absolute;left:calc(270*var(--u));top:calc(6*var(--u));width:calc(93*var(--u));height:calc(103*var(--u))}
 #nfEmpty{position:absolute;left:calc(41*var(--u));width:calc(329*var(--u));top:calc(300*var(--u));text-align:center;font:700 calc(20*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif;display:none}
-.bar .bB[data-n]::after{content:attr(data-n);position:absolute;right:calc(-14.5*var(--u));top:calc(-5*var(--u));min-width:calc(26*var(--u));height:calc(16*var(--u));border-radius:calc(6*var(--u));background:#6b3aff;color:#000;font:700 calc(12*var(--u))/calc(16*var(--u)) Inter,system-ui,sans-serif;text-align:center;animation:pop .35s both}
+.bar .bB[data-n]::after{content:attr(data-n);position:absolute;right:calc(-14.5*var(--u));top:calc(-5*var(--u));min-width:calc(26*var(--u));height:calc(16*var(--u));border-radius:calc(6*var(--u));background:#6b3aff;color:#000;font:700 calc(12*var(--u))/calc(16*var(--u)) Inter,system-ui,sans-serif;text-align:center;animation:pop .35s cubic-bezier(0,0.03,0.3,1) both}
 
 /* ===== Embeds: Nuevos / Top (.fig "NOTIS_EMBEDS NUEVO" y "NOTIS_EMBEDS TOP") ===== */
 #tpTabs{position:absolute;left:calc(79*var(--u));top:calc(84*var(--u));display:flex;gap:calc(80*var(--u));z-index:3}
@@ -840,7 +891,34 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 #list.tagin{animation:tagin .28s cubic-bezier(.22,.8,.25,1)}
 .cp{cursor:pointer;width:max-content;max-width:100%}.cpd{animation:cpd .35s ease-out}@keyframes cpd{0%{opacity:.35}100%{opacity:1}}
 #tpMsg{position:absolute;left:calc(30*var(--u));right:calc(30*var(--u));top:calc(330*var(--u));text-align:center;font:700 calc(20*var(--u))/1.3 Inter,system-ui,sans-serif;white-space:pre-line;display:none;opacity:.85}
-</style></head>
+</style><style>
+/* ===== Embeds visibles: Detalle de lista (.fig "Al Abrir Un Embed de la lista" / "Despues de deslizar") y Comentarios ===== */
+#detail .dc{width:calc(412*var(--u));padding:calc(123*var(--u)) 0 calc(150*var(--u)) calc(19*var(--u))}
+#detail .vbox{width:calc(374*var(--u));height:calc(528*var(--u));border-radius:calc(36*var(--u));background:#000;cursor:pointer}
+#detail .vbox img{object-fit:contain}
+#dMedia{position:absolute;inset:0}
+#dMedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;display:block}
+#dVp{position:absolute;left:0;right:0;bottom:0;height:calc(76*var(--u));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));z-index:2;color:#fff}
+#dVp .tm{position:absolute;bottom:calc(30*var(--u));font-weight:500;font-size:calc(14*var(--u));line-height:calc(17*var(--u));text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#dVp .tm.l{left:calc(10*var(--u))}#dVp .tm.r{right:calc(10*var(--u))}
+#dvTrack{position:absolute;left:calc(10*var(--u));right:calc(10*var(--u));bottom:calc(12*var(--u));height:calc(11*var(--u));border-radius:calc(20*var(--u));background:rgba(217,217,217,.5);cursor:pointer;touch-action:none}
+#dvTrack::before{content:"";position:absolute;left:0;right:0;top:calc(-14*var(--u));bottom:calc(-14*var(--u))}
+#dvFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:calc(20*var(--u));background:#d9d9d9}
+#detail.dimg #dVp{display:none}
+/* debajo del embed: fecha - #id - título - by (sin hoja que tape el video) y luego contadores, usuario y tags */
+#detail .dsh{margin:0 0 0 calc(-19*var(--u));width:calc(412*var(--u));min-height:0;background:none;box-shadow:none;border-radius:0;padding-bottom:calc(20*var(--u))}
+html.light #detail .dsh{box-shadow:none}
+#detail .date{display:block;margin:calc(15*var(--u)) 0 0 calc(19*var(--u));font-weight:300;font-size:calc(20*var(--u));line-height:calc(24*var(--u))}
+#detail .eid{margin:calc(7*var(--u)) 0 0 calc(19*var(--u))}
+#detail .name{margin:calc(3*var(--u)) 0 0 calc(19*var(--u))}
+#detail .by{margin:calc(9*var(--u)) 0 0 calc(19*var(--u))}
+#detail #dTags{margin-left:calc(23*var(--u))}
+/* Comentarios: el embed se reproduce arriba de la hoja */
+#comments .emb img,#kMedia{position:absolute;left:0;top:calc(53*var(--u));width:100%;height:calc(175*var(--u))}
+#comments .emb img{object-fit:contain}
+#kMedia video{width:100%;height:100%;object-fit:contain;background:transparent;display:block}
+</style>
+</head>
 <body>
 <div id="app">
 
@@ -855,8 +933,24 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div id="ownSheet"><div class="h">Opciones</div>
       <div class="ob" id="ownEd"><img src="img/editar.png" alt=""></div><div class="ol" id="ownLe">Editar embed</div>
       <div class="ob" id="ownDl"><img src="img/borrar.png" alt=""></div><div class="ol" id="ownLd">Borrar embed</div>
-      <div id="ownEdit"><textarea id="ownTx" maxlength="200" spellcheck="false" placeholder="Título del embed"></textarea><input id="ownTg" maxlength="120" placeholder="Tags (separados por coma)" spellcheck="false" autocomplete="off"><div class="bt g" id="ownCa">Cancelar</div><div class="bt" id="ownOk">Guardar</div></div>
     </div>
+    <div id="edm"><div class="edc">
+      <label class="edl" for="edName">Modificar nombre</label>
+      <input class="edi" id="edName" maxlength="200" spellcheck="false" autocomplete="off">
+      <label class="edl m2" for="edTags">Agregar tags (separar por coma)</label>
+      <input class="edi" id="edTags" maxlength="120" spellcheck="false" autocomplete="off">
+      <div class="edth">
+        <div class="edl m3">Cambiar miniatura</div>
+        <div class="edch"><b id="edMt" class="on">Tiempo</b><b id="edMf">Fotogramas</b></div>
+        <div class="edsc"><span id="edS0">0:00</span><span id="edS1">0:00</span></div>
+        <div class="edt" id="edTr">
+          <div class="edf" id="edFr"><canvas width="156" height="100"></canvas><canvas width="156" height="100"></canvas><canvas width="156" height="100"></canvas><canvas width="156" height="100"></canvas></div>
+          <div class="edh" id="edH"></div>
+          <div class="edp" id="edP"><i></i><canvas id="edCv" width="112" height="112"></canvas><b id="edVal">0:00</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="edbt"><div class="g" id="edCa">Cancelar</div><div id="edOk">Guardar</div></div></div>
     <img class="tico" id="mnUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="mnGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div id="fScroll"></div>
     <div id="fState" class="lx"></div>
@@ -889,8 +983,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <img class="tico" id="acUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div class="back flat" id="acBack" data-back=""></div>
     <div id="acScroll"><div class="acw" id="acW">
-      <div id="acBanner"></div>
-      <img id="acAv" src="img/logo.png" alt="">
+      <div id="acBanner"></div><div id="acBannerHQ" class="hq"></div>
+      <img id="acAv" src="img/logo.png" alt=""><div id="acAvHQ" class="hq"></div>
       <div id="acNick" class="lx"></div><div id="acAt" class="lx"></div><div id="acJoin"></div>
       <div id="acOut">Cerrar sesión</div>
       <div class="st" id="stA">Amigues:
@@ -913,8 +1007,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div class="back blue" data-back=""></div>
     <div class="hdr" id="nfH">Notificaciones</div>
     <img class="tico" id="ntGear" src="img/gear.png" alt="" style="left:calc(354*var(--u));display:block">
-    <div class="nfCat" id="nfCatEmb" style="top: calc(93*var(--u)); left: calc(7*var(--u)); width: calc(396*var(--u)); background-color: rgb(23, 28, 94);"><div class="ct">Embeds</div><div class="cn" id="nfCntEmb"></div><img class="cv" src="img/logo.png" alt=""><div class="cs" style="width: calc(317*var(--u));">Nuevo embed publicado!</div></div>
-    <div class="nfCat" id="nfCatAct" style="width: calc(396*var(--u)); left: calc(7*var(--u)); top: calc(200*var(--u)); background-color: rgb(23, 28, 94);"><div class="ct">Actividad</div><div class="cn" id="nfCntAct"></div><img class="cv" id="nfAvAct" src="img/logo.png" alt="" style="opacity: 1;"><div class="cs" id="nfPrevAct">Aún no hay actividad</div></div>
+    <div class="nfCat" id="nfCatEmb"><div class="ct">Embeds</div><div class="cn" id="nfCntEmb"></div><img class="cv" id="nfAvEmb" src="img/logo.png" alt=""><div class="cs" id="nfPrevEmb">Nuevo embed publicado!</div></div>
+    <div class="nfCat" id="nfCatAct"><div class="ct">Actividad</div><div class="cn" id="nfCntAct"></div><img class="cv" id="nfAvAct" src="img/logo.png" alt=""><div class="cs" id="nfPrevAct">Aún no hay actividad</div></div>
     <div id="nfNo">Requieres iniciar sesión</div>
     <div class="dbtn" id="nfBtn"><img src="img/discord.png" alt=""><span>Iniciar sesión con<br>Discord</span></div>
   </section>
@@ -962,7 +1056,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <section id="detail" class="screen bg-navy">
     <img class="tico" id="dtUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="dtGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div id="dScroll"><div class="dc">
-      <div class="vbox" id="dVideo"><img id="dThumb" alt=""></div>
+      <div class="vbox" id="dVideo"><img id="dThumb" alt=""><div id="dMedia"></div><div id="dVp"><span class="tm l" id="dvCur">0:00</span><span class="tm r" id="dvDur">0:00</span><div id="dvTrack"><i id="dvFill"></i></div></div></div>
       <div class="dsh">
         <div class="date lx" id="dDate"></div>
         <div class="eid" id="dId"></div>
@@ -991,6 +1085,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
         <div class="copy" id="dCopy"><span class="lx" id="dCopyTx">COPIAR MENSAJE ORIGINAL</span></div>
       </div>
     </div></div>
+    <div id="dtScrim"></div>
+    <div id="dtSheet"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o" id="dtDl" style="top:calc(90*var(--u))">Descargar video</div><div class="o" id="dtLow" style="top:calc(147*var(--u))">Cargar vídeo en menor calidad</div><div class="o" id="dtMsg" style="top:calc(205*var(--u))">Ir al mensaje original</div></div>
     <div id="dAdd" role="button" aria-label="Agregar embed al comentario"></div>
     <div class="fade top" style="background:var(--navy)"></div>
     <div class="fade bot" id="dFadeB" style="background:var(--navy)"></div>
@@ -1040,7 +1136,7 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
 
   <!-- Comentarios / Comentarse / EMOJIS -->
   <section id="comments" class="screen">
-    <div class="emb" id="kThumbBox"><img id="kThumb" alt=""></div>
+    <div class="emb" id="kThumbBox"><img id="kThumb" alt=""><div id="kMedia"></div></div>
     <div class="sheet">
       <div class="kt lx" id="kTitle" style="letter-spacing:0">Comentarios</div>
       <div id="kSort"><b>De recientes a viejo</b><b>Más viejo a reciente</b><b>Con contenido multimedia</b><b>Del creador</b></div>
@@ -1130,8 +1226,8 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
   <section id="uconfig" class="screen bg-main">
     <div class="back flat" data-back=""></div>
     <div class="hd lx">Configuración</div>
-    <div id="ucBanner"></div>
-    <img id="ucAv" src="img/logo.png" alt="">
+    <div id="ucBanner"></div><div id="ucBannerHQ" class="hq"></div>
+    <img id="ucAv" src="img/logo.png" alt=""><div id="ucAvHQ" class="hq"></div>
     <div id="ucNick" class="lx"></div>
     <div class="ucl lx" id="ucL1">Cambiar username</div>
     <input id="ucName" type="text" maxlength="32" placeholder="Escriba aquí" autocomplete="off" spellcheck="false" enterkeyhint="done">
@@ -1140,7 +1236,17 @@ html.light .ci .ce{background:rgba(0,0,0,.08)}
     <div class="ucl lx" id="ucL3">Cambiar banner</div>
     <div class="ucb" id="ucB2"><img src="img/gallery.png" alt=""></div>
     <div id="ucOut" class="lx">Cerrar sesión</div>
-    <input type="file" id="ucFile" accept="image/*" hidden="">
+    <input type="file" id="ucFile" accept="image/*,.gif" hidden="">
+  </section>
+
+  <!-- Recortar foto de perfil / banner (se abre al elegir la imagen) -->
+  <section id="crop" class="screen bg-main">
+    <div class="back flat" data-back=""></div>
+    <div class="hd lx" id="crTitle">Recortar foto</div>
+    <div id="crStage"><img id="crImg" alt="" draggable="false"><div id="crFrame"></div></div>
+    <div id="crZw"><span>−</span><input id="crZoom" type="range" min="0" max="1000" value="0" aria-label="Zoom"><span>+</span></div>
+    <div class="crb lx" id="crCancel">Cancelar</div>
+    <div class="crb lx" id="crOk">Listo</div>
   </section>
 
 <style id="shCss">
@@ -1364,7 +1470,9 @@ function goBack() {
   if (rpOn) { rpClose(); return true; }
   if (shCtx) { shClose(); return true; }
   if (current === "zoom") { zmExit(false); return true; }   // zoom del embed -> Menu Inicio_Vertical
+  if (current === "crop") { crClose(); return true; }   // recortar foto/banner -> Configuración (sin guardar)
   if (current === "list" && pickMode) { exitPick(); show(stack.pop() || "comments", false); return true; }
+  if (current === "menu" && $("menu").classList.contains("edm")) { edClose(); return true; }   // cierra solo el editor y deja las Opciones
   if (current === "menu" && ($("menu").classList.contains("hold") || $("menu").classList.contains("ownop"))) { holdOff(); return true; }
   if (current === "social") {   // vuelve a la cuenta de la que vino (se vuelve a pintar: pudo cambiar al entrar a un perfil desde la lista)
     const o = scOwner; if (stack[stack.length - 1] === "account") { stack.pop(); openAccount(true, o); } else show(stack.pop() || "account", false);
@@ -1376,11 +1484,12 @@ function goBack() {
   if (current === "events" || current === "notifs") { show(stack.pop() || "menu", false); return true; }
   if (current === "activity" || current === "top") { show(stack.pop() || "notifs", false); return true; }
   if (current === "login" || current === "account") { loginStop(); if (!appStarted) enterApp(); else show(stack.pop() || "menu", false); return true; }
+  if (current === "detail" && $("detail").classList.contains("op")) { $("detail").classList.remove("op"); return true; }
   if (current === "player" && $("player").classList.contains("op")) { $("player").classList.remove("op"); return true; }
   if (current === "comments") { if ($("comments").classList.contains("typing")) { kExit(); return true; } show(stack.pop() || "detail", false); return true; }
   if (current === "create") { show(stack.pop() || "list", false); return true; }
   if (current === "player" && kDirectPlayer) { stopPlayer(); kDirectPlayer = false; if (kReturn) { cur = kReturn; kReturn = null; } show(stack.pop() || "comments", false); return true; }
-  if (current === "player") { stopPlayer(); show(stack.pop() || "detail", false); return true; }
+  if (current === "player") { dvResume = (vid && cur) ? { id: cur.id, t: vid.currentTime || 0, paused: vid.paused } : null; stopPlayer(); show(stack.pop() || "detail", false); return true; }
   if (current === "detail" && pickCand) { cur = pickCtx; pickCand = null; $("detail").classList.remove("pick"); show(stack.pop() || "list", false); return true; }
   if (current === "detail") {
     if (kReturn) { cur = kReturn; kReturn = null; if (kDirty) { kDirty = false; setThumb($("kThumb"), cur, true); kAll = []; kNext = null; $("kList").innerHTML = ""; kLoad(true); } }
@@ -1418,14 +1527,14 @@ function softImg(img, src) {
 const thumbCache = new Map(), thumbQ = []; let thumbBusy = 0;
 function thumbPump() { while (thumbBusy < 3 && thumbQ.length) { const j = thumbQ.shift(); thumbBusy++; j().finally(() => { thumbBusy--; thumbPump(); }); } }
 function thumbJob(fn) { return new Promise((res, rej) => { thumbQ.push(() => fn().then(res, rej)); thumbPump(); }); }
-function frameFromVideo(src) {
+function frameFromVideo(src, frac) {
   return new Promise((resolve, reject) => {
     const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.crossOrigin = "anonymous";
     let done = false;
     const end = (ok, val) => { if (done) return; done = true; clearTimeout(t); v.removeAttribute("src"); try { v.load(); } catch (e) {} ok ? resolve(val) : reject(val); };
     const t = setTimeout(() => end(false, new Error("tiempo")), 20000);
     v.onerror = () => end(false, new Error("video"));
-    v.onloadedmetadata = () => { const d = v.duration; v.currentTime = isFinite(d) && d > 0 ? d * 0.25 : 0.1; };   // 25 %
+    v.onloadedmetadata = () => { const d = v.duration; v.currentTime = isFinite(d) && d > 0 ? Math.max(0.05, Math.min(d - 0.05, d * (frac == null ? 0.25 : frac))) : 0.1; };   // 25 % por defecto, o la miniatura que eligió el dueño en "Editar embed"
     v.onseeked = () => {
       try {
         const w = v.videoWidth, h = v.videoHeight; if (!w || !h) return end(false, new Error("sin imagen"));
@@ -1438,10 +1547,11 @@ function frameFromVideo(src) {
   });
 }
 function probeImage(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(src); im.onerror = () => rej(new Error("no es imagen")); im.src = src; }); }
+function thumbFrac(id) { try { const x = parseFloat(localStorage.getItem("thumb_p_" + id)); return x >= 0 && x <= 1 ? x : null; } catch (e) { return null; } }
 function thumbOf(it) {   // Promise con la URL de la miniatura
   const k = String(it.id); if (thumbCache.has(k)) return thumbCache.get(k);
   const media = withKey("/api/media/" + it.id);
-  const p = (it.isImage ? Promise.resolve(media) : thumbJob(() => frameFromVideo(media)).catch(() => probeImage(media)));
+  const p = (it.isImage ? Promise.resolve(media) : thumbJob(() => frameFromVideo(media, thumbFrac(it.id))).catch(() => probeImage(media)));
   p.catch(() => thumbCache.delete(k));   // si falló, se puede reintentar luego
   thumbCache.set(k, p); return p;
 }
@@ -1526,6 +1636,24 @@ function tagIndex() {
 async function tagFind(text) {
   const ql = text.toLowerCase(); try { const m = await tagIndex(); return [...m.values()].filter(it => tagMatch(it, ql)); } catch (e) { return []; }
 }
+/* ---------- Búsqueda por id ----------
+   Se entiende "123", "#123" (como se ve y se copia en la app) o "id:123". El id es exacto (no parcial, si no "12" traería medio catálogo)
+   y el embed encontrado sale PRIMERO. Primero se pide directo al servidor; si no, se busca en el índice en memoria. */
+const idQ = t => { const m = /^(?:id\s*[:=]?\s*)?#?\s*(\d{1,12})$/i.exec(String(t || "").trim()); return m ? m[1] : null; };
+async function idFind(id) {
+  try {
+    const d = await api("/api/embeds/" + id, 2);
+    if (d && d.title != null && String(d.id != null ? d.id : id) === String(id)) return { ...d, id: d.id != null ? d.id : id, username: d.username || d.user_username };
+  } catch (e) {}
+  try { const m = await tagIndex(); return m.get(String(id)) || null; } catch (e) { return null; }
+}
+function idShowFirst(it) {   // lo pone al inicio de la lista (si ya había salido por otro lado, lo sube)
+  const g = $("grid"), k = String(it.id);
+  const old = [...g.children].find(c => c._it && String(c._it.id) === k);
+  if (old) { g.insertBefore(old, g.firstChild); items = [old._it, ...items.filter(x => x !== old._it)]; }
+  else { shownIds.add(k); items.unshift(it); g.insertBefore(makeCard(it), g.firstChild); }
+  $("listScroll").scrollTop = 0; setState(null); sb();
+}
 async function loadList(reset) {
   $("list").classList.toggle("found", !!q);   // lupa+engranaje solo con resultados de búsqueda (.fig: "Lista de Embeds encontrados")
   if (loading) return; loading = true;
@@ -1538,7 +1666,7 @@ async function loadList(reset) {
       if (!Bot.auth.token) { toast("Inicia sesión para ver tus favoritos"); data = { items: [], total: 0, pages: 1 }; }
       else {
         if (!favCache || reset) favCache = await Bot.myFavorites();
-        const ql = q.toLowerCase(), all = (favCache.items || []).filter(it => !ql || (it.title || "").toLowerCase().includes(ql) || (it.username || "").toLowerCase().includes(ql) || tagMatch(it, ql));
+        const ql = q.toLowerCase(), all = (favCache.items || []).filter(it => !ql || (it.title || "").toLowerCase().includes(ql) || (it.username || "").toLowerCase().includes(ql) || tagMatch(it, ql) || (idQ(q) && String(it.id) === idQ(q)));
         data = { items: all, total: all.length, pages: 1 };
       }
     } else data = await api("/api/embeds?limit=20&page=" + page + "&q=" + encodeURIComponent(q));
@@ -1549,7 +1677,9 @@ async function loadList(reset) {
     fresh.forEach(it => { shownIds.add(String(it.id)); items.push(it); $("grid").appendChild(makeCard(it)); });
     setState(data.total || items.length ? null : "empty");
     if (q && reset && !(pickMode && pickSrc === "fav")) {   // además: embeds cuyo tag coincide con lo buscado (llegan sin frenar los demás resultados)
-      const qq = q; tagFind(qq).then(list => {
+      const qq = q, idq = idQ(qq);
+      if (idq) idFind(idq).then(it => { if (it && my === gen && qq === q) idShowFirst(it); });
+      tagFind(qq).then(list => {
         if (my !== gen || qq !== q) return;
         const extra = hideIgn(list).filter(it => !shownIds.has(String(it.id))); if (!extra.length) return;
         extra.forEach(it => { shownIds.add(String(it.id)); items.push(it); $("grid").appendChild(makeCard(it)); });
@@ -1623,6 +1753,7 @@ function fillDetail(it, d) {
   { const t = $("dTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }, true); if (tb) t.appendChild(tb); }
   media = d.media || null;
   $("dDlTx").textContent = media && media.isImage ? "Descargar imagen" : "Descargar vídeo";
+  if (media && media.isImage) { it.isImage = true; dvStop(); $("detail").classList.add("dimg"); }
 }
 function dGoUser() { const it = cur || {}, d = detail || {}; openUser({ id: uidOf(d, it), username: d.user_username || it.username, nickname: d.nickname || d.global_name, avatar: d.avatar }); }
 ["dAv", "dNick", "dAt"].forEach(i => { const e = $(i); e.style.cursor = "pointer"; e.onclick = dGoUser; });
@@ -1642,7 +1773,7 @@ async function dHeart() {
   if (on && wasDis) { opt.disliked = false; opt.dislikes = Math.max(0, (s.dislikes != null ? s.dislikes : (it.dislikes || 0)) - 1); F.dis.delete(it.id); }
   dStats(opt); dPop("dsH");
   try {
-    const r = await Bot.heart(it.id, on); if (cur !== it) return; const n = { ...dS, hearted: r.hearted, hearts: r.hearts };
+    const r = await Bot.heart(it.id, on); nfSelf(it, "h", r && r.hearted != null && !!r.hearted !== on ? 0 : (on ? 1 : -1)); if (cur !== it) return; const n = { ...dS, hearted: r.hearted, hearts: r.hearts };
     if (r.disliked != null) { n.disliked = !!r.disliked; if (r.dislikes != null) n.dislikes = r.dislikes; if (n.disliked) F.dis.add(it.id); else F.dis.delete(it.id); }
     dStats(n);
   } catch (e) { if (wasDis) F.dis.add(it.id); if (cur === it) dStats(s); toast(errMsg(e)); }
@@ -1856,7 +1987,7 @@ $("pErr").onclick = async ev => {
 async function dBump(it) {   // +1 compartido (detalle)
   const n = dS.shares != null && cur === it ? dS.shares : (it.shares || 0);
   if (cur === it) dStats({ ...dS, shares: n + 1 });
-  try { const r = await Bot.share(it.id); if (cur === it && r && r.shares != null) dStats({ ...dS, shares: r.shares }); } catch (e) { if (cur === it) dStats({ ...dS, shares: n }); }
+  try { const r = await Bot.share(it.id); nfSelf(it, "s", 1); if (cur === it && r && r.shares != null) dStats({ ...dS, shares: r.shares }); } catch (e) { if (cur === it) dStats({ ...dS, shares: n }); }
 }
 function dShare() {   // botón compartir: "Al Abrir Un Embed de la lista" y "Al Abrir Un Embed en los comentarios" (modo pick)
   const it = cur; if (!it) return; dPop("dsS");
@@ -1914,8 +2045,26 @@ $("dDl").onclick = async () => {
 /* ---------- reproductor ---------- */
 let vid = null, dragging = false, plRun = 0;
 const plCanPlay = () => current === "player" && !document.hidden;   // el reproductor solo suena mientras se está viendo
-$("dVideo").onclick = () => openPlayer();
+let dtLP = false;
+$("dVideo").onclick = () => { if (dtLP) { dtLP = false; return; } openPlayer(); };
+(function () {   // dejar apretado el video del detalle = abre las Opciones (igual que en el reproductor)
+  const box = $("dVideo"); let t = 0, x0 = 0, y0 = 0;
+  const clr = () => { clearTimeout(t); t = 0; };
+  box.addEventListener("pointerdown", e => {
+    clr(); dtLP = false; x0 = e.clientX; y0 = e.clientY;
+    t = setTimeout(() => { t = 0; dtLP = true; $("detail").classList.add("op"); try { navigator.vibrate && navigator.vibrate(15); } catch (x) {} }, 450);
+  });
+  box.addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) clr(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(n => box.addEventListener(n, clr));
+  box.addEventListener("contextmenu", e => e.preventDefault());
+  $("dtScrim").onclick = () => $("detail").classList.remove("op");
+  $("dtDl").onclick = () => { $("detail").classList.remove("op"); $("dDl").onclick(); };
+  $("dtLow").onclick = () => { $("detail").classList.remove("op"); toast("Esta opción aún no está disponible"); };
+  $("dtMsg").onclick = () => { $("detail").classList.remove("op"); if (detail && detail.message_url) openExternal(detail.message_url); else toast("No hay mensaje original"); };
+})();
 async function openPlayer() {
+  // si venimos del detalle, el reproductor continúa el mismo video desde el mismo segundo y con el mismo estado (play/pausa)
+  const from = (current === "detail" && dvV && cur && dvV._id === cur.id && !dvV.error) ? { t: dvV.currentTime || 0, paused: dvV.paused } : null;
   show("player"); const my = ++plRun;
   const box = $("pMedia"); box.innerHTML = ""; $("pErr").style.display = "none";
   $("pFill").style.width = "0"; $("pCur").textContent = "0:00"; $("pDur").textContent = "0:00";
@@ -1938,14 +2087,32 @@ async function openPlayer() {
   v.ontimeupdate = () => { if (!dragging) upd(); };
   v.onloadedmetadata = upd; v.ondurationchange = upd;
   v.onclick = plTap;
+  if (from && from.t > 0.05) {
+    v.addEventListener("loadedmetadata", () => { try { v.currentTime = Math.min(from.t, Math.max(0, (v.duration || from.t) - 0.05)); } catch (e) {} upd(); }, { once: true });
+  }
   v.src = m.url; box.appendChild(v); vid = v;
+  if (from && from.paused) { v.autoplay = false; return; }
   if (plCanPlay()) v.play().catch(() => {});
 }
 const plLast = { timer: 0, until: 0 };
-function plTap(ev) {   // reproductor: toque = abre las opciones; doble toque = like con la animación
+/* mantener apretado el video/imagen = abre las opciones */
+let plLP = false, plLPt = 0, plLPx = 0, plLPy = 0;
+(function () {
+  const box = $("pMedia");
+  const clr = () => { clearTimeout(plLPt); plLPt = 0; };
+  box.addEventListener("pointerdown", e => {
+    clr(); plLP = false; plLPx = e.clientX; plLPy = e.clientY;
+    plLPt = setTimeout(() => { plLPt = 0; plLP = true; clearTimeout(plLast.timer); plLast.timer = 0; $("player").classList.add("op"); try { navigator.vibrate && navigator.vibrate(15); } catch (x) {} }, 450);
+  });
+  box.addEventListener("pointermove", e => { if (plLPt && Math.hypot(e.clientX - plLPx, e.clientY - plLPy) > 10) clr(); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(t => box.addEventListener(t, clr));
+  box.addEventListener("contextmenu", e => e.preventDefault());
+})();
+function plTap(ev) {
+  if (plLP) { plLP = false; return; }   // venía de un toque largo: ya se abrieron las opciones, no pausar   // reproductor: toque = pausa/reanuda; doble toque = like con la animación
   const now = Date.now(), L = plLast;
   if (L.timer || now < L.until) { clearTimeout(L.timer); L.timer = 0; L.until = now + 450; plDouble(ev); return; }
-  L.timer = setTimeout(() => { L.timer = 0; $("player").classList.add("op"); }, 280);
+  L.timer = setTimeout(() => { L.timer = 0; if (vid) { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); } }, 280);   // un toque = pausa / reanudar (las opciones se abren con los 3 puntos)
 }
 function plDouble(ev) {
   if (!cur) return;
@@ -2241,7 +2408,8 @@ async function kSend() {
   $("kSend").classList.remove("on");
   const sent = kEmb;
   try {
-    const rep = kReply, c = await Bot.addComment(cur.id, { text, imageId: kImg, embedId: sent ? sent.id : null, parentId: rep ? rep.id : null });
+    const rep = kReply, cEmb = cur, c = await Bot.addComment(cur.id, { text, imageId: kImg, embedId: sent ? sent.id : null, parentId: rep ? rep.id : null });
+    nfSelf(cEmb, "c", 1);
     if (sent && !c.embed) c.embed = sent;
     if (rep && !c.parent_id) toast("Tu bot aún no guarda respuestas: se publicó como comentario normal");
     kSetReply(null);
@@ -2689,15 +2857,101 @@ $("ownDl").onclick = $("ownLd").onclick = async () => {   // 1.er toque pide con
     else fMsg("No hay embeds");
   } catch (e) { toast(errMsg(e)); }
 };
-$("ownEd").onclick = $("ownLe").onclick = () => { const sl = F.sl; if (!sl || !fOwn(sl._it)) return; $("ownTx").value = sl._it.title || ""; $("ownTg").value = (sl._it.tags || []).join(", "); $("ownSheet").classList.add("edit"); setTimeout(() => $("ownTx").focus(), 60); };
-$("ownCa").onclick = () => $("ownSheet").classList.remove("edit");
-$("ownOk").onclick = async () => {
-  const sl = F.sl, t = $("ownTx").value.trim(); if (!sl || !fOwn(sl._it)) return; if (!t) return toast("Escribe un título");
+/* ===== Editar embed: nombre + tags + miniatura (Tiempo / Fotogramas) ===== */
+const ED = { v: null, dur: 0, fps: 25, p: 0.25, p0: 0.25, mode: "t", sl: null, tok: 0, run: false, q: [], pend: null, drag: false };
+function edDraw(c, v) {   // pinta el cuadro actual del video en el canvas, recortado tipo "cover"
+  const w = v.videoWidth, h = v.videoHeight; if (!w || !h) return;
+  const cw = c.width, ch = c.height, k = Math.max(cw / w, ch / h), sw = cw / k, sh = ch / k;
+  try { c.getContext("2d").drawImage(v, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, cw, ch); } catch (e) {}
+}
+function edPump() {   // un solo <video>: los saltos van de a uno; el de la burbuja siempre tiene prioridad (solo cuenta el último)
+  const v = ED.v; if (!v || ED.run) return;
+  let job = null;
+  if (ED.pend != null) { const t = ED.pend; ED.pend = null; job = { t, cb: () => edDraw($("edCv"), v) }; }
+  else job = ED.q.shift();
+  if (!job) return;
+  const tok = ED.tok; let done = false, to = 0;
+  const fin = () => { if (done) return; done = true; clearTimeout(to); v.removeEventListener("seeked", fin); if (tok !== ED.tok) return; ED.run = false; try { job.cb(); } catch (e) {} edPump(); };
+  ED.run = true; to = setTimeout(fin, 4000);
+  if (Math.abs(v.currentTime - job.t) < 0.02) { setTimeout(fin, 0); return; }
+  v.addEventListener("seeked", fin); v.currentTime = job.t;
+}
+function edBubble() { if (!ED.v || !ED.dur) return; ED.pend = Math.min(ED.p * ED.dur, Math.max(0, ED.dur - 0.05)); edPump(); }
+function edUi() {
+  const pc = (ED.p * 100) + "%", fr = Math.round(ED.dur * ED.fps);
+  $("edH").style.left = pc; $("edP").style.left = pc;
+  $("edMt").classList.toggle("on", ED.mode === "t"); $("edMf").classList.toggle("on", ED.mode === "f");
+  $("edS0").textContent = ED.mode === "t" ? "0:00" : "0";
+  $("edS1").textContent = ED.mode === "t" ? fmtTime(ED.dur) : String(fr);
+  $("edVal").textContent = ED.mode === "t" ? fmtTime(ED.p * ED.dur) : String(Math.round(ED.p * fr));
+}
+function edSet(ev) {
+  const r = $("edTr").getBoundingClientRect(); if (!r.width) return;
+  ED.p = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)); edUi(); edBubble();
+}
+function edClose() {
+  $("menu").classList.remove("edm"); ED.tok++; ED.run = false; ED.q = []; ED.pend = null; ED.drag = false;
+  if (ED.v) { try { ED.v.pause(); ED.v.removeAttribute("src"); ED.v.load(); } catch (e) {} ED.v = null; }
+  ED.sl = null; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+}
+function edOpen() {
+  const sl = F.sl; if (!sl || !fOwn(sl._it)) return;
+  const it = sl._it; ED.sl = sl; ED.tok++; ED.q = []; ED.pend = null; ED.run = false; ED.dur = 0;
+  $("edName").value = it.title || ""; $("edTags").value = (it.tags || []).join(", ");
+  const f = thumbFrac(it.id); ED.p = ED.p0 = f == null ? 0.25 : f; ED.mode = "t";
+  const noth = !!it.isImage; $("edm").classList.toggle("noth", noth);
+  $("edm").scrollTop = 0; $("menu").classList.add("edm");
+  edUi();
+  document.querySelectorAll("#edFr canvas,#edCv").forEach(c => c.getContext("2d").clearRect(0, 0, c.width, c.height));
+  if (noth) return;
+  const v = ED.v = document.createElement("video"), tok = ED.tok;
+  v.muted = true; v.playsInline = true; v.preload = "auto"; v.crossOrigin = "anonymous";
+  v.onloadedmetadata = () => {
+    if (tok !== ED.tok) return;
+    ED.dur = isFinite(v.duration) ? v.duration : 0; if (!ED.dur) return;
+    edUi(); edBubble();
+    document.querySelectorAll("#edFr canvas").forEach((c, i) => ED.q.push({ t: Math.min(ED.dur * (i + 0.5) / 4, Math.max(0, ED.dur - 0.05)), cb: () => edDraw(c, v) }));
+    edPump();
+  };
+  v.onerror = () => {};
+  v.src = withKey("/api/media/" + it.id);
+}
+$("ownEd").onclick = $("ownLe").onclick = edOpen;
+$("edMt").onclick = () => { ED.mode = "t"; edUi(); };
+$("edMf").onclick = () => { ED.mode = "f"; edUi(); };
+{ const tr = $("edTr");
+  tr.addEventListener("pointerdown", e => { if (!ED.dur) return; ED.drag = true; try { tr.setPointerCapture(e.pointerId); } catch (er) {} edSet(e); e.preventDefault(); });
+  tr.addEventListener("pointermove", e => { if (ED.drag) edSet(e); });
+  const up = () => { ED.drag = false; }; tr.addEventListener("pointerup", up); tr.addEventListener("pointercancel", up); }
+$("edm").addEventListener("pointerdown", e => { if (e.target === $("edm")) edClose(); });   // tocar fuera de la tarjeta = cancelar
+$("edCa").onclick = edClose;
+function edCapture() {   // JPEG del cuadro elegido (mismo tamaño que las miniaturas normales)
+  return new Promise(res => {
+    const v = ED.v; if (!v || !v.videoWidth) return res(null);
+    try {
+      const k = Math.min(1, 480 / v.videoWidth), c = document.createElement("canvas"); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => res(b), "image/jpeg", .72);
+    } catch (e) { res(null); }
+  });
+}
+$("edOk").onclick = async () => {
+  const sl = ED.sl, it = sl && sl._it, t = $("edName").value.trim(); if (!sl || !fOwn(it)) return; if (!t) return toast("Escribe un título");
+  const tags = $("edTags").value.split(",").map(x => x.trim()).filter(Boolean), changedThumb = !it.isImage && ED.dur && Math.abs(ED.p - ED.p0) > 0.0005;
   try {
-    const r = await Bot.editEmbed(sl._it.id, { title: t }); sl._it.title = r.title || t; fTitle(sl);
-    const tg = await Bot.setTags(sl._it.id, $("ownTg").value.split(",").map(x => x.trim()).filter(Boolean));
-    sl._it.tags = tg.tags || []; const old = sl.querySelector(".tagbox"); if (old) old.remove(); const nb = tagBox(sl._it, true); if (nb) sl.appendChild(nb);
-    items = []; toast("Embed editado"); holdOff();
+    const r = await Bot.editEmbed(it.id, { title: t }); it.title = r.title || t; fTitle(sl);
+    const tg = await Bot.setTags(it.id, tags);
+    it.tags = tg.tags || []; const old = sl.querySelector(".tagbox"); if (old) old.remove(); const nb = tagBox(it, true); if (nb) sl.appendChild(nb);
+    if (changedThumb) {
+      // deja el <video> exactamente en el cuadro elegido y lo guarda como miniatura (en este dispositivo)
+      ED.pend = null; ED.q = []; const v = ED.v, want = Math.min(ED.p * ED.dur, Math.max(0, ED.dur - 0.05));
+      if (v && Math.abs(v.currentTime - want) > 0.02) await new Promise(ok => { const f = () => { v.removeEventListener("seeked", f); ok(); }; v.addEventListener("seeked", f); setTimeout(f, 3000); v.currentTime = want; });
+      const b = await edCapture();
+      try { localStorage.setItem("thumb_p_" + it.id, String(ED.p)); } catch (e) {}
+      if (b) { const u = URL.createObjectURL(b); thumbCache.set(String(it.id), Promise.resolve(u)); const im = sl.querySelector(".ft"); if (im) im.src = u; }
+      else thumbCache.delete(String(it.id));
+      if (typeof Bot.setThumbnail === "function") { try { await Bot.setThumbnail(it.id, { time: ED.p * ED.dur, frame: Math.round(ED.p * ED.dur * ED.fps), image: b }); } catch (e) {} }   // si bot.js algún día lo soporta
+    }
+    items = []; toast("Embed editado"); edClose(); holdOff();
   }
   catch (e) { toast(errMsg(e)); }
 };
@@ -2728,7 +2982,8 @@ async function fHeart(sl) {   // corazón y corazón roto son excluyentes: dar u
   fCounts(sl, opt);
   [sl.querySelector(".f-h"), $("xH")].forEach(e => { e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); });
   try {
-    const r = await Bot.heart(it.id, on), n = { ...sl._s, hearted: r.hearted, hearts: r.hearts };
+    const r = await Bot.heart(it.id, on); nfSelf(it, "h", r && r.hearted != null && !!r.hearted !== on ? 0 : (on ? 1 : -1));
+    const n = { ...sl._s, hearted: r.hearted, hearts: r.hearts };
     if (r.disliked != null) { n.disliked = !!r.disliked; if (r.dislikes != null) n.dislikes = r.dislikes; if (n.disliked) F.dis.add(it.id); else F.dis.delete(it.id); }
     fCounts(sl, n);
   } catch (e) { if (wasDis) F.dis.add(it.id); fCounts(sl, s); toast(errMsg(e)); }
@@ -2759,7 +3014,7 @@ async function fDislike(sl) {   // corazón roto = dislike (se puede quitar); da
 async function fBump(sl) {
   const it = sl._it, s = sl._s || { hearts: it.hearts || 0, comments: it.comments || 0 }, n = (s.shares != null ? s.shares : it.shares || 0);
   fCounts(sl, { ...s, shares: n + 1 });
-  try { const r = await Bot.share(it.id); if (r && r.shares != null) fCounts(sl, { ...(sl._s || s), shares: r.shares }); }
+  try { const r = await Bot.share(it.id); nfSelf(it, "s", 1); if (r && r.shares != null) fCounts(sl, { ...(sl._s || s), shares: r.shares }); }
   catch (e) { fCounts(sl, { ...(sl._s || s), shares: n }); }
 }
 function fShare(sl) {
@@ -2806,8 +3061,64 @@ $("xS").onclick = () => F.sl && fShare(F.sl);
 $("xC").onclick = () => F.sl && fComments(F.sl);
 
 /* ---- navegación del menú ---- */
+/* ===== Embeds visibles en Detalle (lista) y Comentarios: el video se reproduce ahí mismo ===== */
+function embedVideo(box, it) {
+  box.innerHTML = "";
+  if (!it || it.id == null || it.isImage) return null;
+  const v = document.createElement("video");
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.loop = true; v.autoplay = true; v.preload = "auto"; v._id = it.id;
+  let retried = false;
+  v.onerror = async () => {   // enlace caducado: pide uno nuevo al bot (una sola vez)
+    if (retried) return; retried = true;
+    try { const d = await api("/api/embeds/" + it.id + "?fresh=1", 2); if (d.media && d.media.url && box.contains(v)) { v.src = d.media.url; embedPlay(v); } } catch (e) {}
+  };
+  v.src = withKey("/api/media/" + it.id); box.appendChild(v); return v;
+}
+function embedPlay(v) { if (!v) return; const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); }); }
+function embedKill(v) { if (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} } }
+let dvV = null, dvDrag = false, kvV = null, dvResume = null;
+function dvUpd() {
+  const v = dvV, d = v ? (v.duration || 0) : 0, t = v ? (v.currentTime || 0) : 0;
+  $("dvFill").style.width = (d ? Math.min(100, t / d * 100) : 0) + "%"; $("dvCur").textContent = fmtTime(t); $("dvDur").textContent = fmtTime(d);
+}
+function dvStart(it) {
+  if (!it) return; const box = $("dMedia");
+  if (dvV && dvV._id === it.id && box.contains(dvV)) { embedPlay(dvV); return; }
+  dvStop(); $("detail").classList.toggle("dimg", !!it.isImage);
+  const v = dvV = embedVideo(box, it); if (!v) return;
+  v.ontimeupdate = () => { if (!dvDrag) dvUpd(); }; v.onloadedmetadata = dvUpd; v.ondurationchange = dvUpd;
+  const rs = dvResume; dvResume = null;   // al volver del reproductor: mismo segundo y mismo estado
+  if (rs && rs.id === it.id && rs.t > 0.05) v.addEventListener("loadedmetadata", () => { try { v.currentTime = Math.min(rs.t, Math.max(0, (v.duration || rs.t) - 0.05)); } catch (e) {} dvUpd(); }, { once: true });
+  if (rs && rs.id === it.id && rs.paused) { v.autoplay = false; return; }
+  embedPlay(v);
+}
+function dvStop() { embedKill(dvV); dvV = null; $("dMedia").innerHTML = ""; dvUpd(); }
+function dvSeek(ev) {
+  const v = dvV; if (!v || !v.duration) return;
+  const r = $("dvTrack").getBoundingClientRect(), p = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+  v.currentTime = p * v.duration; $("dvFill").style.width = p * 100 + "%"; $("dvCur").textContent = fmtTime(v.currentTime);
+}
+{ const t = $("dvTrack");
+  t.addEventListener("pointerdown", e => { e.stopPropagation(); dvDrag = true; try { t.setPointerCapture(e.pointerId); } catch (x) {} dvSeek(e); });
+  t.addEventListener("pointermove", e => { if (dvDrag) dvSeek(e); });
+  t.addEventListener("pointerup", () => { dvDrag = false; }); t.addEventListener("pointercancel", () => { dvDrag = false; });
+  $("dVp").addEventListener("click", e => e.stopPropagation()); }   // tocar la barra no abre el reproductor
+function kvStart(it) {
+  const box = $("kMedia"); if (!box || !it) return;
+  if ($("comments").classList.contains("over")) { kvStop(); return; }   // sobre el FYP ya se ve el video del menú
+  if (kvV && kvV._id === it.id && box.contains(kvV)) { embedPlay(kvV); return; }
+  kvStop(); kvV = embedVideo(box, it); embedPlay(kvV);
+}
+function kvStop() { embedKill(kvV); kvV = null; const b = $("kMedia"); if (b) b.innerHTML = ""; }
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (dvV) dvV.pause(); if (kvV) kvV.pause(); }
+  else { if (current === "detail") embedPlay(dvV); if (current === "comments") embedPlay(kvV); }
+});
+
 function fOnShow(id) {
-  if (id !== "menu") $("menu").classList.remove("hold", "ownop");
+  if (id === "detail") dvStart(cur); else dvStop();
+  if (id === "comments") kvStart(cur); else kvStop();
+  if (id !== "menu") { $("menu").classList.remove("hold", "ownop"); if ($("menu").classList.contains("edm")) edClose(); }
   if (id === "menu" && F.k) { F.k = false; $("menu").classList.remove("k"); $("comments").classList.remove("over"); fSyncH(); fS.scrollTop = F.idx * fS.clientHeight; }
   if (id === "comments" && F.k) return;   // comentarios sobre el video: no se pausa
   if (id === "login") $("login").classList.toggle("first", !appStarted);
@@ -2861,6 +3172,7 @@ $("acT1").onclick = () => acSetTab("emb");
 $("acT2").onclick = () => acSetTab("fav");
 function acFollowUI(on) { if (acOther) acOther.is_following = on; $("acOut").textContent = on ? "Siguiendo" : "Seguir"; }
 function acLocal() {   // personalización guardada en este teléfono (Configuración)
+  hqAcc();
   if (acOther) return;
   if (S.nick) $("acNick").textContent = S.nick;
   if (S.avatar) $("acAv").src = S.avatar;
@@ -2957,7 +3269,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.012";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "0.0.017";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {
@@ -2971,12 +3283,13 @@ function instVersion() {
   try { const h = localStorage.getItem("upd_installed"); if (h && verCmp(h, v) > 0) v = h; } catch (e) {}
   return v;
 }
-const GH_REPO = "tehpro6/App-Para-Hacer-Cosas";
+const GH_REPO = "tehpro6/App-Para-Hacer-Cosas";   // repo donde se PUBLICAN los releases (.apk)
+const AUTO_UPDATE = true;   // true: al abrir la app, si hay versión nueva se muestra el aviso y se descarga sola (el sistema pide confirmar la instalación)
 const APK_NAME = "appparahacercosas.apk";
 const APK_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/" + APK_NAME;   // enlace fijo al .apk del último release
 /* version.json (está en la raíz del repo de GitHub, NO dentro del APK, así siempre es la última):
    { "name": "App Para Hacer Cosas", "version": "0.0.011", "notes": "texto de la descripción", "apk": "(opcional) enlace directo al .apk" } */
-const VERSION_URLS = ["main", "master"].map(br => "https://raw.githubusercontent.com/" + GH_REPO + "/" + br + "/version.json");
+const VERSION_URLS = ["main", "master"].flatMap(br => ["version.json", "app/src/main/assets/version.json"].map(f => "https://raw.githubusercontent.com/" + GH_REPO + "/" + br + "/" + f));
 async function verJson() {
   for (const u of VERSION_URLS) {
     try {
@@ -2989,14 +3302,20 @@ async function verJson() {
   }
   return null;
 }
-async function verLatest() {   // 1º version.json; si no se puede leer, el último release de GitHub
+async function verLatest() {   // 1º el último release de GitHub (solo existe cuando el .apk ya está subido); si no se puede leer, version.json
+  let g = null;
+  try { g = await ghLatest(); } catch (e) { g = null; }
+  if (g && g.version) {
+    if (!/\.apk(\?|$)/i.test(g.url || "")) throw new Error("el último release no tiene el .apk");
+    return g;
+  }
   const j = await verJson(); if (j && j.version) return j;
-  return ghLatest();
+  throw new Error("no se pudo leer la última versión");
 }
 /** Descarga el .apk dentro de la app y lo deja listo para instalar. setTxt(texto) actualiza el botón. */
 async function updInstall(info, setTxt) {
   const url = /^https?:\/\//i.test(info.url || "") ? info.url : APK_URL;
-  if (window.Native && typeof Native.installApk === "function") { Native.installApk(url); return; }                 // el shell descarga e instala
+  if (window.Native && typeof Native.installApk === "function") { Native.installApk(url); toast("Descargando la actualización..."); return; }   // el shell descarga, valida e instala
   if (window.Native && typeof Native.download === "function") {                                                   // el shell descarga (DownloadManager)
     Native.download(url, APK_NAME); toast("Descargando la actualización... al terminar toca la notificación para instalar"); return;
   }
@@ -3078,7 +3397,15 @@ async function updCheck(manual) {
     if (!info || !info.version) throw new Error("sin versión");
     const IV = instVersion();
     console.log("[update] app " + IV + " (APP_VERSION " + APP_VERSION + ") · última publicada " + info.version);
-    if (verCmp(info.version, IV) > 0) { if (manual || (current !== "update" && updSkip !== info.version)) updOpen(info); }
+    if (verCmp(info.version, IV) > 0) {
+      if (manual || (current !== "update" && updSkip !== info.version)) {
+        updOpen(info);
+        // aviso + descarga automática: el sistema pide confirmar la instalación al terminar
+        if (!manual && AUTO_UPDATE && window.Native && typeof Native.installApk === "function") {
+          setTimeout(() => { if (updSkip !== info.version && current === "update") $("upGo").click(); }, 1200);
+        }
+      }
+    }
     else if (manual) { $("nuVer").textContent = "Versión: " + IV; if (info.name) $("nuName").textContent = info.name; show("noupdate"); }
   } catch (e) {
     console.warn("[update] no se pudo comprobar:", e);
@@ -3179,7 +3506,7 @@ function openSettings() { renderSettings(); if (current !== "settings") show("se
 $("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").onclick = $("atGear").onclick = $("tpGear").onclick = $("acGear").onclick = $("dtGear").onclick = $("lgGear").onclick = openSettings;
 /* Mantener apretado el inicio (.fig: "AL DEJAR APRETADO") muestra la lupa de usuarios y el engranaje */
 let holdT, holdX = 0, holdY = 0, holdHide, holdFired = false;
-const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").classList.remove("hold"); $("menu").classList.remove("ownop"); delArm = 0; $("ownLd").textContent = "Borrar embed"; $("ownSheet").classList.remove("edit"); };
+const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").classList.remove("hold"); $("menu").classList.remove("ownop"); delArm = 0; $("ownLd").textContent = "Borrar embed"; edClose(); };
 /* deslizar rígido tipo TikTok: el video sigue al dedo 1:1, al soltar salta SIEMPRE al embed anterior/siguiente (o vuelve),
    con una animación de duración fija. Sin inercia nativa: un gesto = un solo embed. */
 (function () {
@@ -3372,6 +3699,7 @@ function openConfig() {
   $("ucAv").src = S.avatar || u.avatar || "img/logo.png";
   $("ucBanner").style.backgroundImage = S.banner ? "url(" + S.banner + ")" : $("acBanner").style.backgroundImage;
   $("ucName").value = S.nick || "";
+  hqCfg();
   show("uconfig");
 }
 $("ucName").onchange = () => {
@@ -3380,24 +3708,137 @@ $("ucName").onchange = () => {
   if (saveS()) { $("ucNick").textContent = S.nick || (Bot.auth.user || {}).global_name || (Bot.auth.user || {}).username || "Usuario"; toast(v ? "Username guardado" : "Username restablecido"); }
 };
 $("ucName").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
-function pickImage(w, h, done) {
+/* ---------- Recortar foto / banner ----------
+   Al elegir la imagen se abre la pestaña "crop": el marco tiene la proporción exacta (foto 1:1 en círculo, banner 412:161 = lo que se ve en la cuenta),
+   se arrastra / pellizca / usa el deslizador para encuadrar y "Listo" guarda justo lo que queda dentro del marco. */
+const CR = { im: null, url: "", iw: 0, ih: 0, w: 0, h: 0, done: null, s: 1, min: 1, max: 6, cx: 0, cy: 0, fx: 0, fy: 0, fw: 0, fh: 0 };
+const crP = new Map(); let crM = null;
+function crPaint() {
+  const x = CR.fx + CR.fw / 2 - CR.cx * CR.s, y = CR.fy + CR.fh / 2 - CR.cy * CR.s;
+  $("crImg").style.transform = "translate(" + x + "px," + y + "px) scale(" + CR.s + ")";
+  $("crZoom").value = Math.round(1000 * Math.log(CR.s / CR.min) / Math.log(CR.max / CR.min)) || 0;
+}
+function crClamp() {
+  CR.s = Math.min(CR.max, Math.max(CR.min, CR.s));
+  const hw = CR.fw / (2 * CR.s), hh = CR.fh / (2 * CR.s);
+  CR.cx = Math.min(CR.iw - hw, Math.max(hw, CR.cx)); CR.cy = Math.min(CR.ih - hh, Math.max(hh, CR.cy));
+}
+function crLayout(reset) {
+  const r = $("crStage").getBoundingClientRect(); if (!r.width || !CR.im) return;
+  const m = r.width * 0.07, a = CR.w / CR.h;
+  CR.fw = Math.min(r.width - 2 * m, (r.height - 2 * m) * a); CR.fh = CR.fw / a;
+  CR.fx = (r.width - CR.fw) / 2; CR.fy = (r.height - CR.fh) / 2;
+  const f = $("crFrame"); f.style.left = CR.fx + "px"; f.style.top = CR.fy + "px"; f.style.width = CR.fw + "px"; f.style.height = CR.fh + "px";
+  CR.min = Math.max(CR.fw / CR.iw, CR.fh / CR.ih); CR.max = CR.min * 6;
+  if (reset) { CR.s = CR.min; CR.cx = CR.iw / 2; CR.cy = CR.ih / 2; }
+  crClamp(); crPaint();
+}
+function crZoomAt(mx, my, s1) {   // (mx,my) = punto del escenario que se queda quieto al hacer zoom
+  const fcx = CR.fx + CR.fw / 2, fcy = CR.fy + CR.fh / 2, px = CR.cx + (mx - fcx) / CR.s, py = CR.cy + (my - fcy) / CR.s;
+  CR.s = Math.min(CR.max, Math.max(CR.min, s1)); CR.cx = px - (mx - fcx) / CR.s; CR.cy = py - (my - fcy) / CR.s; crClamp(); crPaint();
+}
+function crStart() {
+  const r = $("crStage").getBoundingClientRect(), v = [...crP.values()];
+  if (v.length === 1) crM = { mode: "pan", x: v[0].x, y: v[0].y, cx: CR.cx, cy: CR.cy };
+  else if (v.length >= 2) {
+    const a = v[0], b = v[1], mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top, fcx = CR.fx + CR.fw / 2, fcy = CR.fy + CR.fh / 2;
+    crM = { mode: "pinch", d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), s: CR.s, px: CR.cx + (mx - fcx) / CR.s, py: CR.cy + (my - fcy) / CR.s };
+  } else crM = null;
+}
+(function () {
+  const st = $("crStage");
+  st.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; try { st.setPointerCapture(e.pointerId); } catch (_) {} crP.set(e.pointerId, { x: e.clientX, y: e.clientY }); crStart(); });
+  st.addEventListener("pointermove", e => {
+    if (!crP.has(e.pointerId) || !crM) return; crP.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (crM.mode === "pan") { CR.cx = crM.cx - (e.clientX - crM.x) / CR.s; CR.cy = crM.cy - (e.clientY - crM.y) / CR.s; crClamp(); crPaint(); return; }
+    const r = st.getBoundingClientRect(), v = [...crP.values()], a = v[0], b = v[1]; if (!b) return;
+    const s1 = Math.min(CR.max, Math.max(CR.min, crM.s * Math.hypot(a.x - b.x, a.y - b.y) / crM.d)), mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top, fcx = CR.fx + CR.fw / 2, fcy = CR.fy + CR.fh / 2;
+    CR.s = s1; CR.cx = crM.px - (mx - fcx) / s1; CR.cy = crM.py - (my - fcy) / s1; crClamp(); crPaint();
+  });
+  const up = e => { if (!crP.delete(e.pointerId)) return; crStart(); };
+  st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+  st.addEventListener("wheel", e => { e.preventDefault(); const r = st.getBoundingClientRect(); crZoomAt(e.clientX - r.left, e.clientY - r.top, CR.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015))); }, { passive: false });
+  $("crZoom").addEventListener("input", e => { crZoomAt(CR.fx + CR.fw / 2, CR.fy + CR.fh / 2, CR.min * Math.pow(CR.max / CR.min, e.target.value / 1000)); });
+  window.addEventListener("resize", () => { if (current === "crop") crLayout(false); });
+})();
+function crClose() {
+  if (current === "crop") show(stack.pop() || "uconfig", false);
+  if (CR.url) URL.revokeObjectURL(CR.url);
+  CR.url = ""; CR.im = null; CR.done = null; CR.file = null; CR.gif = false; crP.clear(); crM = null; $("crImg").removeAttribute("src");
+}
+$("crCancel").onclick = () => crClose();
+$("crOk").onclick = () => {
+  if (!CR.im) return;
+  const sw = CR.fw / CR.s, sh = CR.fh / CR.s, sx = CR.cx - sw / 2, sy = CR.cy - sh / 2;
+  const draw = (w, h) => {
+    const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+    g.fillStyle = "#202c5c"; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = "high"; g.drawImage(CR.im, sx, sy, sw, sh, 0, 0, w, h); return c;
+  };
+  const lw = CR.w <= 400 ? 128 : 412, lh = Math.round(lw * CR.h / CR.w);   // versión liviana (estática) para el resto de la app
+  const low = draw(lw, lh).toDataURL("image/jpeg", .6);
+  const cb = CR.done, file = CR.file, gif = CR.gif;
+  if (gif) {   // GIF: se conserva el archivo original (animado) + el encuadre; se recorta con CSS
+    const crop = { x: sx / CR.iw, y: sy / CR.ih, w: sw / CR.iw, h: sh / CR.ih };
+    crClose(); if (cb) cb(low, { blob: file, crop, gif: true }); return;
+  }
+  draw(CR.w, CR.h).toBlob(b => { crClose(); if (cb) cb(low, b ? { blob: b, crop: { x: 0, y: 0, w: 1, h: 1 }, gif: false } : null); }, "image/jpeg", .88);
+};
+function pickImage(w, h, done, title, circ) {
   const f = $("ucFile");
   f.onchange = () => {
     const file = f.files[0]; f.value = ""; if (!file) return;
+    const isGif = file.type === "image/gif" || /\.gif$/i.test(file.name || "");
+    if (isGif && file.size > 12 * 1024 * 1024) { toast("Ese GIF pesa demasiado (máx. 12 MB)"); return; }
     const im = new Image(), url = URL.createObjectURL(file);
     im.onload = () => {
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      const r = Math.max(w / im.width, h / im.height), sw = w / r, sh = h / r;
-      c.getContext("2d").drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 0, 0, w, h);
-      URL.revokeObjectURL(url); done(c.toDataURL("image/jpeg", .85));
+      CR.im = im; CR.url = url; CR.iw = im.naturalWidth; CR.ih = im.naturalHeight; CR.w = w; CR.h = h; CR.done = done; CR.file = file; CR.gif = isGif;
+      const ci = $("crImg"); ci.src = url; ci.style.width = CR.iw + "px"; ci.style.height = CR.ih + "px";
+      $("crTitle").textContent = title || "Recortar imagen";
+      $("crFrame").classList.toggle("circ", !!circ); $("crFrame").classList.toggle("grid", !circ);
+      show("crop"); crLayout(true);
     };
-    im.onerror = () => toast("No se pudo abrir esa imagen"); im.src = url;
+    im.onerror = () => { URL.revokeObjectURL(url); toast("No se pudo abrir esa imagen"); }; im.src = url;
   };
   f.click();
 }
-$("ucB1").onclick = () => pickImage(320, 320, d => { S.avatar = d; if (saveS()) { $("ucAv").src = d; toast("Foto de perfil guardada"); } });
-$("ucB2").onclick = () => pickImage(824, 412, d => { S.banner = d; if (saveS()) { $("ucBanner").style.backgroundImage = "url(" + d + ")"; toast("Banner guardado"); } });
-$("ucOut").onclick = async () => { await Bot.auth.logout(); F.dis.clear(); try { localStorage.removeItem("app_settings"); } catch (e) {} Object.keys(S).forEach(k => delete S[k]); applyTheme(); toast("Sesión cerrada"); stack.length = 0; show("menu", false); };
+/* ---------- Alta calidad solo en la cuenta ----------
+   S.avatar / S.banner = versión liviana (JPG pequeño, sin animar): es la que se sincroniza y la que sale en comentarios, avisos, etc.
+   La versión buena (GIF original animado o la imagen recortada en grande) se guarda en IndexedDB de este dispositivo y solo se pinta
+   en la pantalla de cuenta y en Configuración (capas .hq). Si cambias la foto desde otro dispositivo, la versión vieja se ignora sola. */
+const HQ = { rec: {} };
+function hqDb() { return new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error("idb")); const r = indexedDB.open("app_hq", 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function hqOp(mode, fn) { const db = await hqDb(); return new Promise((res, rej) => { const t = db.transaction("k", mode), q = fn(t.objectStore("k")); t.oncomplete = () => res(q && q.result); t.onerror = t.onabort = () => rej(t.error); }); }
+const hqPut = (k, v) => hqOp("readwrite", st => st.put(v, k)), hqGet = k => hqOp("readonly", st => st.get(k)), hqDel = k => hqOp("readwrite", st => st.delete(k));
+function hqPaint(kind, ids, off) {
+  const r = HQ.rec[kind], ok = !off && r && r.blob && r.low === S[kind];
+  ids.forEach(id => {
+    const e = $(id); if (!e) return;
+    if (!ok) { e.style.display = "none"; return; }
+    if (!r.url) r.url = URL.createObjectURL(r.blob);
+    const c = r.crop || { x: 0, y: 0, w: 1, h: 1 }, w = Math.min(1, Math.max(.001, c.w)), h = Math.min(1, Math.max(.001, c.h));
+    const px = w >= .999 ? 0 : Math.min(100, Math.max(0, c.x / (1 - w) * 100)), py = h >= .999 ? 0 : Math.min(100, Math.max(0, c.y / (1 - h) * 100));
+    e.style.backgroundImage = 'url("' + r.url + '")'; e.style.backgroundSize = (100 / w) + "% " + (100 / h) + "%"; e.style.backgroundPosition = px + "% " + py + "%"; e.style.display = "block";
+  });
+}
+function hqAcc() { const off = !!acOther; hqPaint("avatar", ["acAvHQ"], off); hqPaint("banner", ["acBannerHQ"], off); }   // otras personas: siempre la versión liviana
+function hqCfg() { hqPaint("avatar", ["ucAvHQ"]); hqPaint("banner", ["ucBannerHQ"]); }
+function hqDrop(kind) { const r = HQ.rec[kind]; if (r && r.url) URL.revokeObjectURL(r.url); HQ.rec[kind] = null; }
+async function hqLoad() {
+  for (const k of ["avatar", "banner"]) { try { const r = await hqGet(k); if (r && r.blob) HQ.rec[k] = r; } catch (e) {} }
+  try { hqCfg(); if (current === "account") hqAcc(); } catch (e) {}
+}
+async function setImg(kind, low, hq) {
+  S[kind] = low; if (!saveS()) return;
+  hqDrop(kind);
+  if (hq && hq.blob) { const rec = { blob: hq.blob, crop: hq.crop, gif: !!hq.gif, low }; try { await hqPut(kind, rec); HQ.rec[kind] = rec; } catch (e) { try { await hqDel(kind); } catch (e2) {} if (hq.gif) toast("No se pudo guardar el GIF en alta calidad"); } }
+  else { try { await hqDel(kind); } catch (e) {} }
+  if (kind === "avatar") $("ucAv").src = low; else $("ucBanner").style.backgroundImage = "url(" + low + ")";
+  hqCfg(); hqAcc(); toast(kind === "avatar" ? "Foto de perfil guardada" : "Banner guardado");
+}
+$("ucB1").onclick = () => pickImage(320, 320, (low, hq) => setImg("avatar", low, hq), "Recortar foto", true);
+$("ucB2").onclick = () => pickImage(824, 322, (low, hq) => setImg("banner", low, hq), "Recortar banner", false);
+hqLoad();
+$("ucOut").onclick = async () => { await Bot.auth.logout(); F.dis.clear(); try { localStorage.removeItem("app_settings"); } catch (e) {} Object.keys(S).forEach(k => delete S[k]); hqDrop("avatar"); hqDrop("banner"); hqDel("avatar").catch(() => {}); hqDel("banner").catch(() => {}); applyTheme(); toast("Sesión cerrada"); stack.length = 0; show("menu", false); };
 
 /* ---------- Comentarios: orden y filtros ---------- */
 function kRender() {
@@ -3437,10 +3878,14 @@ $("kList").addEventListener("pointerdown", () => $("kSort").classList.remove("op
 })();
 
 /* ================= Zoom del embed con dos dedos (.fig "Al abrir embed MENU VERTICAL" / "PAUSE") =================
-   FYP: separar dos dedos sobre el embed -> el embed crece y se entra a la pantalla de zoom (mismo video, sin recargar).
-   Zoom: pellizcar acerca/aleja (1x a 4x; con un dedo se mueve el embed ya acercado). Juntar los dedos estando en 1x, o el botón de retroceder, vuelve al FYP.
+   FYP: separar dos dedos sobre el embed -> la interfaz se apaga y queda solo el embed (mismo video, sin recargar) y los MISMOS dedos siguen haciendo zoom:
+   acercar (hasta 4x), alejar (hasta 0.84x) y mover. Al soltar, el embed vuelve a su estado original con la animación de zoom.xml y regresa la interfaz.
    Abajo: barra de progreso (se puede arrastrar), pausa/play y la velocidad (toca "1x": 1x > 1.25x > 1.5x > 2x > 0.5x > 0.75x). Al salir la velocidad vuelve a 1x. */
-const Z = { on: false, exiting: false, imm: false, lock: false, v: null, im: null, s: 1, s0: 1, tx: 0, ty: 0, seek: false, rates: [1, 1.25, 1.5, 2, 0.5, 0.75] };
+const Z = { on: false, exiting: false, imm: false, lock: false, wt: 0, v: null, im: null, s: 1, s0: 1, tx: 0, ty: 0, seek: false, rates: [1, 1.25, 1.5, 2, 0.5, 0.75] };
+const ZM_REVEAL = false;   // true: al soltar con zoom in aparece la interfaz del Figma (progreso, pausa, velocidad) en vez de volver al FYP
+const ZM_MIN = 0.8427;      // zoom out máximo (zoom.xml)
+const ZM_IN = { ms: 240, ease: "cubic-bezier(.4905,0,.6664,1)" };    // soltar desde zoom in  -> vuelve a 1x
+const ZM_OUT = { ms: 200, ease: "cubic-bezier(.5822,0,.6216,1)" };   // soltar desde zoom out -> vuelve a 1x
 let zmBlock = 0;   // tras un pellizco se ignoran los "click" un momento (el dedo que se levanta no debe pausar ni pulsar nada)
 const ZE = [["timeupdate", zmTick], ["loadedmetadata", zmTick], ["durationchange", zmTick], ["play", zmSync], ["pause", zmSync], ["ratechange", zmSync]];
 const zmDims = () => {
@@ -3449,8 +3894,8 @@ const zmDims = () => {
   if (!nw || !nh) return { W, H, rw: W, rh: H };
   const k = Math.min(W / nw, H / nh); return { W, H, rw: nw * k, rh: nh * k };
 };
-function zmPaint(anim) {
-  const b = $("zmBox"); b.style.transition = anim ? "transform .2s cubic-bezier(.2,.8,.2,1)" : "none";
+function zmPaint(anim, ms, ease) {
+  const b = $("zmBox"); b.style.transition = anim ? "transform " + (ms || 200) + "ms " + (ease || "cubic-bezier(.2,.8,.2,1)") : "none";
   b.style.transform = "translate(" + Z.tx + "px," + Z.ty + "px) scale(" + Z.s + ")";
 }
 function zmClamp() {   // el embed acercado no se puede sacar de su recuadro; en 1x queda centrado
@@ -3491,7 +3936,7 @@ function zmOpen(imm) {
   show("zoom"); zmPaint(false); zmSync(); zmTick();
 }
 function zmDetach() {
-  const v = Z.v; Z.on = false; Z.imm = false; $("zoom").classList.remove("imm");
+  const v = Z.v; clearTimeout(Z.wt); Z.on = false; Z.imm = false; $("zoom").classList.remove("imm");
   if (v) {
     ZE.forEach(([n, f]) => v.removeEventListener(n, f));
     const was = !v.paused; try { v.playbackRate = 1; } catch (e) {}
@@ -3506,6 +3951,7 @@ function zmExit(anim) {
   const fin = () => {
     const v = Z.v; zmDetach();
     F.zkeep = !!(v && v.paused);   // si lo dejaste en pausa, sigue en pausa al volver
+    const mn = $("menu"); mn.classList.add("zin"); setTimeout(() => mn.classList.remove("zin"), 450);   // la interfaz del FYP vuelve con fundido
     if (current === "zoom") show(stack.pop() || "menu", false);
     F.zkeep = false; Z.exiting = false; zmBlock = Date.now() + 350;
   };
@@ -3514,10 +3960,11 @@ function zmExit(anim) {
     b.style.transform = "translate(" + Z.tx + "px," + Z.ty + "px) scale(" + Math.min(Z.s, .8) * .9 + ")"; b.style.opacity = "0"; setTimeout(fin, 170);
   } else fin();
 }
-function zmBackToFyp() {   // soltó sin acercar: el embed se asienta en su sitio y se vuelve al FYP
+function zmBackToFyp() {   // al soltar: el embed vuelve a su estado original (1x, centrado) con la curva de zoom.xml y regresa la interfaz
   if (!Z.on || Z.exiting || Z.lock) return;
-  Z.s = 1; Z.tx = Z.ty = 0; zmPaint(true); Z.lock = true;
-  setTimeout(() => { Z.lock = false; zmExit(false); }, 200);
+  clearTimeout(Z.wt); const a = Z.s >= 1 ? ZM_IN : ZM_OUT;
+  Z.s = 1; Z.tx = Z.ty = 0; zmPaint(true, a.ms, a.ease); Z.lock = true;
+  setTimeout(() => { Z.lock = false; zmExit(false); }, a.ms + 25);
 }
 function zmToggle() {
   const v = Z.v; if (!v) return;
@@ -3567,7 +4014,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   };
   window.addEventListener("pointerup", up, true); window.addEventListener("pointercancel", up, true);
   // trackpad (Ctrl + rueda): separar = acercar
-  fS.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); if (ok() && e.deltaY < -4) { zmBlock = Date.now() + 300; zmOpen(); } }, { passive: false });
+  fS.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); if (ok() && e.deltaY < -4) { zmBlock = Date.now() + 300; zmOpen(true); clearTimeout(Z.wt); Z.wt = setTimeout(zmBackToFyp, 300); } }, { passive: false });   // el trackpad hace lo mismo: sin eventos de rueda = soltó
 })();
 
 /* ---- Zoom: pellizcar, mover, tocar para pausar ---- */
@@ -3597,7 +4044,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   st.addEventListener("pointermove", e => {
     const p = pts.get(e.pointerId); if (!p || !Z.on) return; p.x = e.clientX; p.y = e.clientY;
     if (mode === "pinch" && pts.size >= 2) {
-      const m = info(), c = ctr(), min = (Z.imm || Z.s0 <= 1.05) ? 0.5 : 1;   // desde 1x se puede pasar por debajo (= salir); desde más zoom el piso es 1x
+      const m = info(), c = ctr(), min = Z.imm ? ZM_MIN : Z.s0 <= 1.05 ? 0.5 : 1;   // desde 1x se puede pasar por debajo (= salir); desde más zoom el piso es 1x
       const s1 = Math.max(min, Math.min(4, Z.s0 * m.d / d0));
       Z.s = s1; Z.tx = (m.x - c.x) - c0.x * s1; Z.ty = (m.y - c.y) - c0.y * s1; zmClamp(); zmPaint(false);
     } else if (mode === "pan" && pts.size === 1) {
@@ -3612,8 +4059,8 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
     if (wasPinch) {
       if (pts.size >= 2) return;
       zmBlock = Date.now() + 350;
-      if (Z.imm) {   // fin del gesto inmersivo: con zoom in aparece la interfaz; si no, vuelve al FYP
-        if (Z.s >= 1.12 && e.type !== "pointercancel") {
+      if (Z.imm) {   // fin del gesto inmersivo: vuelve al estado original (o, con ZM_REVEAL, muestra la interfaz del Figma si quedó con zoom in)
+        if (ZM_REVEAL && Z.s >= 1.12 && e.type !== "pointercancel") {
           Z.imm = false; $("zoom").classList.remove("imm");
           Z.s = Math.min(4, Z.s); zmClamp(); zmPaint(true);
           if (pts.size === 1) { const a = [...pts.values()][0]; mode = "pan"; moved = true; lx = sx = a.x; ly = sy = a.y; } else mode = "";
@@ -3629,10 +4076,11 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   };
   st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
   st.addEventListener("wheel", e => {   // trackpad: Ctrl + rueda acerca/aleja; alejar estando en 1x sale
-    e.preventDefault(); if (!Z.on || Z.exiting) return;
+    e.preventDefault(); if (!Z.on || Z.exiting || Z.lock) return;
     if (!e.ctrlKey) { if (Z.s > 1) { Z.tx -= e.deltaX; Z.ty -= e.deltaY; zmClamp(); zmPaint(false); } return; }
-    if (Z.s <= 1.001 && e.deltaY > 0) { const n = Date.now(); if (n - accT > 350) acc = 0; accT = n; acc += e.deltaY; if (acc > 40) { acc = 0; zmExit(true); } return; }
-    const c = ctr(), s1 = Math.max(1, Math.min(4, Z.s * Math.exp(-e.deltaY * 0.012)));
+    if (Z.imm) { clearTimeout(Z.wt); Z.wt = setTimeout(zmBackToFyp, 300); }
+    else if (Z.s <= 1.001 && e.deltaY > 0) { const n = Date.now(); if (n - accT > 350) acc = 0; accT = n; acc += e.deltaY; if (acc > 40) { acc = 0; zmExit(true); } return; }
+    const c = ctr(), s1 = Math.max(Z.imm ? ZM_MIN : 1, Math.min(4, Z.s * Math.exp(-e.deltaY * 0.012)));
     const px = (e.clientX - c.x - Z.tx) / Z.s, py = (e.clientY - c.y - Z.ty) / Z.s;
     Z.s = s1; Z.tx = (e.clientX - c.x) - px * s1; Z.ty = (e.clientY - c.y) - py * s1; zmClamp(); zmPaint(false);
   }, { passive: false });
@@ -3660,7 +4108,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   const app = $("app"), EASE = "cubic-bezier(.22,.8,.25,1)", DUR = 280;
   app.addEventListener("pointerdown", e => {
     on = false; axis = "";
-    if (busy || !e.isPrimary || !okScreen() || (e.pointerType === "mouse" && e.button !== 0) || typingNow()) return;   // el 2.º dedo (pellizco) no empieza un swipe
+    if (busy || !e.isPrimary || !okScreen() || (e.pointerType === "mouse" && e.button !== 0) || typingNow()) return;
     if (e.target.closest && e.target.closest("#fProg,#sbTrack,.bar b,.tabs b,.tico,#mnSheet,#ownSheet,#fSheet,input,textarea")) return;
     on = true; sx = e.clientX; sy = e.clientY; st = performance.now(); pid = e.pointerId; window.__hz = false;
   }, true);
@@ -3806,7 +4254,7 @@ async function tpNew() {
       r = await api("/api/embeds?limit=20&page=" + p, 2); if (my !== TP.run) return;
     }
     let list = (r.items || []).slice(); if (TP.asc) list.reverse();
-    list = hideIgn(list).filter(it => !TP.seen.has(String(it.id))); list.forEach(it => TP.seen.add(String(it.id)));
+    list = hideIgn(list).filter(it => !isMineEmb(it) && !TP.seen.has(String(it.id))); list.forEach(it => TP.seen.add(String(it.id)));
     tpAdd(list, false);
     TP.k++; if (TP.k >= TP.pages) TP.done = true;
     tpMsg($("tpList").children.length ? "" : "Aún no hay embeds");
@@ -3828,13 +4276,73 @@ async function tpTop() {
 $("tpMsg").onclick = () => { if (/fallida/.test($("tpMsg").textContent)) tpSet(TP.s, true); };
 document.querySelectorAll("#tpTabs b").forEach(b => b.onclick = () => tpSet(b.dataset.s));
 $("tpScroll").addEventListener("scroll", () => { const s = $("tpScroll"); if (TP.s === "new" && s.scrollTop + s.clientHeight > s.scrollHeight - 400 * U) tpNew(); }, { passive: true });
+/* ================= Swipe entre categorías (como las del FYP) =================
+   Embeds: Nuevos <-> Top  |  Selector de embeds: Embeds <-> Favoritos (chips de video / estrella).
+   El contenido sigue al dedo; las categorías se quedan quietas y al soltar cambia con inercia o vuelve. */
+(function () {
+  const app = $("app"), EASE = "cubic-bezier(.22,.8,.25,1)";
+  let on = false, axis = "", sx = 0, sy = 0, st = 0, pid = null, c = null, m = 0, busy = false, swallow = false, W = 412;
+  const cfg = () => {
+    if (current === "account" && !acOther) return { el: $("acGrid"), order: ["emb", "fav"], cur: acTab, set: s => acSetTab(s) };
+    if (current === "top") return { el: $("tpScroll"), order: ["new", "top"], cur: TP.s, set: s => tpSet(s) };
+    if (current === "list" && pickMode) return { el: $("listScroll"), order: ["all", "fav"], cur: pickSrc, set: s => { const b = document.querySelector('#pkSw b[data-s="' + s + '"]'); if (b) b.click(); } };
+    return null;
+  };
+  app.addEventListener("pointerdown", e => {
+    on = false; axis = "";
+    if (busy || !e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (e.target.closest && e.target.closest(".bar b,.tabs b,.tico,.back,#tpTabs,#pkSw,input,textarea")) return;
+    c = cfg(); if (!c) return;
+    on = true; sx = e.clientX; sy = e.clientY; st = performance.now(); pid = e.pointerId; m = 0; W = app.getBoundingClientRect().width || 412;
+  }, true);
+  app.addEventListener("pointermove", e => {
+    if (!on || e.pointerId !== pid) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+      axis = Math.abs(dx) > Math.abs(dy) * 1.5 ? "x" : "y";
+      if (axis === "y") { on = false; return; }
+      c.el.style.transition = "none"; c.el.style.willChange = "transform";
+    }
+    const i = c.order.indexOf(c.cur);   // en la primera solo se puede ir a la izquierda; en la última, a la derecha
+    m = i === 0 ? Math.min(0, Math.max(-W, dx)) : Math.max(0, Math.min(W, dx));
+    c.el.style.transform = "translate3d(" + m + "px,0,0)";
+  }, true);
+  const end = e => {
+    if (!on || (e && e.pointerId !== pid)) return; on = false;
+    const hz = axis === "x"; axis = "";
+    if (!hz || !c) return;
+    swallow = true; setTimeout(() => { swallow = false; }, 60);
+    const el = c.el, cc = c, v = Math.abs(m) / Math.max(1, performance.now() - st), cancel = e && e.type === "pointercancel";
+    const commit = !cancel && (Math.abs(m) > W * 0.3 || (Math.abs(m) > 30 && v > 0.45));
+    busy = true;
+    if (!commit) {
+      el.style.transition = "transform 220ms " + EASE; el.style.transform = "translate3d(0,0,0)";
+      setTimeout(() => { el.style.transition = el.style.transform = el.style.willChange = ""; busy = false; }, 240);
+      return;
+    }
+    const dir = m < 0 ? -1 : 1, next = cc.order[cc.order.indexOf(cc.cur) + (dir < 0 ? 1 : -1)];
+    el.style.transition = "transform 160ms " + EASE; el.style.transform = "translate3d(" + dir * W + "px,0,0)";
+    setTimeout(() => {
+      cc.set(next);   // cambia la categoría y entra el contenido nuevo desde el lado contrario
+      el.style.transition = "none"; el.style.transform = "translate3d(" + (-dir * W * 0.35) + "px,0,0)"; el.style.opacity = "0.2";
+      void el.offsetWidth;
+      el.style.transition = "transform 240ms " + EASE + ",opacity 240ms"; el.style.transform = "translate3d(0,0,0)"; el.style.opacity = "1";
+      setTimeout(() => { el.style.transition = el.style.transform = el.style.opacity = el.style.willChange = ""; busy = false; }, 260);
+    }, 170);
+  };
+  app.addEventListener("pointerup", end, true); app.addEventListener("pointercancel", end, true);
+  app.addEventListener("click", e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+
 /* contador de "embeds nuevos" del menú de Notificaciones: se guarda el id más alto que ya viste */
 const EMB_KEY = "app_emb_lastid";
 const embLast = () => { try { const v = localStorage.getItem(EMB_KEY); return v == null ? null : Number(v); } catch (e) { return null; } };
 function embSeenNow(list) { const m = Math.max(0, ...list.map(i => Number(i.id) || 0)); try { if (m > (embLast() || 0)) localStorage.setItem(EMB_KEY, String(m)); } catch (e) {} setCnt("nfCntEmb", 0); }
 async function embCount() {
   try {
-    const f = await embNewest(100), ids = hideIgn(f.list).map(i => Number(i.id) || 0), last = embLast();
+    const f = await embNewest(100), vis = hideIgn(f.list).filter(i => !isMineEmb(i)), ids = vis.map(i => Number(i.id) || 0), last = embLast();
+    embHub(vis[0]);
     if (last == null) { try { localStorage.setItem(EMB_KEY, String(Math.max(0, ...ids))); } catch (e) {} setCnt("nfCntEmb", 0); return; }
     setCnt("nfCntEmb", ids.filter(i => i > last).length);
   } catch (e) {}
@@ -3846,13 +4354,49 @@ $("nfCatAct").onclick = () => show("activity");
 /* ================= Notificaciones =================
    Se calculan en la app: cada ciertos minutos se comparan los contadores de TUS embeds (corazones, comentarios, copias)
    y tu lista de seguidores con lo último que viste. Se guardan en este teléfono (no hace falta tocar el bot). */
-const NF = { items: [], seen: 0, snap: null, fol: null, uid: "", busy: false, mark: 0 };
+const NF = { items: [], seen: 0, snap: null, fol: null, uid: "", busy: false, mark: 0, self: {} };
+/* Seguir / dejar de seguir repetido: si la misma persona aparece varias veces SEGUIDAS como "empezó a seguirte", queda solo 1 aviso (el más antiguo) */
+function nfCollapse(list) {
+  const out = [];
+  for (const i of list) {
+    const p = out[out.length - 1];
+    if (i && p && i.t === "follow" && p.t === "follow" && String(p.uid) === String(i.uid)) out[out.length - 1] = i;   // la lista va de nuevo a antiguo: nos quedamos con el primero que ocurrió
+    else out.push(i);
+  }
+  return out;
+}
 function nfLoad(uid) {
-  if (NF.uid === uid) return; NF.uid = uid; let d = {};
+  if (NF.uid === uid) return; NF.uid = uid; NF.self = {}; let d = {};
   try { d = JSON.parse(localStorage.getItem("app_notifs_" + uid) || "{}") || {}; } catch (e) {}
-  NF.items = Array.isArray(d.items) ? d.items : []; NF.seen = d.seen || 0; NF.snap = d.snap || null; NF.fol = Array.isArray(d.fol) ? d.fol : null;
+  NF.items = (Array.isArray(d.items) ? d.items : []).filter(i => !(i && i.uid && String(i.uid) === String(uid)));   // nunca avisos de lo que hice yo
+  NF.items = nfCollapse(NF.items.slice().sort((a, b) => b.ts - a.ts));
+  NF.seen = d.seen || 0; NF.snap = d.snap || null; NF.fol = Array.isArray(d.fol) ? d.fol : null;
 }
 function nfSave() { try { localStorage.setItem("app_notifs_" + NF.uid, JSON.stringify({ items: NF.items.slice(0, 80), seen: NF.seen, snap: NF.snap, fol: NF.fol })); } catch (e) {} }
+/* ¿este embed / usuario es el mío? (por id; si no viene id, por username) */
+function isMineEmb(it) {
+  const me = Bot.auth && Bot.auth.user; if (!me || !it) return false;
+  const u = uidOf(it); if (u && me.id != null) return u === String(me.id);
+  return !!(me.username && it.username && it.username === me.username);
+}
+/* Mis propias acciones sobre mis embeds (copiar/compartir, corazón, comentar): se anotan para que el siguiente
+   cambio de contadores que provocaron NO se convierta en una notificación. Caducan a los 30 min. */
+function nfSelf(it, k, d) {
+  try {
+    const me = Bot.auth && Bot.auth.user; if (!it || it.id == null || !me || me.id == null || !d) return;
+    const id = String(it.id); if (!(isMineEmb(it) || (NF.snap && NF.snap[id]))) return;
+    const e = NF.self[id] || (NF.self[id] = { h: 0, c: 0, s: 0, t: 0 }); e[k] += d; e.t = Date.now();
+  } catch (er) {}
+}
+/* de un aumento "raw" de un contador, quita lo que fui yo; devuelve cuánto es de otras personas */
+function nfTake(id, k, raw) {
+  const e = NF.self[id]; if (!e || Date.now() - e.t > 30 * 60000) { delete NF.self[id]; return Math.max(0, raw); }
+  let off = e[k] || 0, eff = Math.max(0, raw);
+  if (off > 0 && raw > 0) { const u = Math.min(off, raw); off -= u; eff = raw - u; }
+  else if (off < 0 && raw < 0) off += Math.min(-off, -raw);
+  e[k] = off; return eff;
+}
+const nfPerson = i => i.t === "comment" || i.t === "reply" || i.t === "follow" || ((i.t === "heart" || i.t === "share") && !!i.un);
 const nfUnread = () => NF.items.filter(i => i.ts > NF.seen).length;
 function nfBadge() {
   const n = Bot.auth.token ? nfUnread() : 0;
@@ -3870,49 +4414,66 @@ async function nfRefresh() {
   try {
     nfLoad(String(me.id));
     const mine = await nfMine(me), snap = {}, fresh = [], now = Date.now(), prevSnap = NF.snap;
+    const byMe = x => { const u = uidOf(x); return !!(x.is_me || x.mine || (u ? u === String(me.id) : (me.username && x.username && x.username === me.username))); };   // ¿lo hice yo?
+    const newest = a => (a || []).slice().sort((a, b) => (Number(b.created_at) || 0) - (Number(a.created_at) || 0));
     for (let i = 0; i < mine.length; i += 6) {   // de 6 en 6, sin saturar al bot
       await Promise.all(mine.slice(i, i + 6).map(async e => {
         const id = String(e.id); let c = { h: Number(e.hearts), c: Number(e.comments), s: Number(e.shares) };
         if ([c.h, c.c, c.s].some(Number.isNaN)) { try { const s = await Bot.embedSocial(e.id); c = { h: +s.hearts || 0, c: +s.comments || 0, s: +s.shares || 0 }; } catch (er) { if (prevSnap && prevSnap[id]) c = prevSnap[id]; else c = { h: 0, c: 0, s: 0 }; } }
-        snap[id] = c; const p = prevSnap && prevSnap[id]; if (!p) return;
+        snap[id] = c; const p = prevSnap && prevSnap[id]; if (!p) { delete NF.self[id]; return; }
         const base = { eid: e.id, title: e.title || "SIN NOMBRE" };
         if (p.ht != null) c.ht = p.ht;
         if (c.h !== p.h || (c.h && p.ht == null)) {   // cambió el número de corazones: se pide QUIÉN los dio (los tuyos propios no avisan)
           try {
-            const all = (await Bot.embedHearts(e.id)).items || [];
+            const all = newest((await Bot.embedHearts(e.id)).items);
             c.ht = Math.max(0, ...all.map(x => Number(x.created_at) || 0));
             const nw = p.ht != null ? all.filter(x => Number(x.created_at) > p.ht) : all.slice(0, Math.max(0, c.h - p.h));
-            nw.filter(x => !x.is_me && String(x.user_id) !== String(me.id)).forEach(x => fresh.push(Object.assign({ k: "h" + id + ":" + x.user_id + ":" + x.created_at, t: "heart", ts: Number(x.created_at) > 1e11 ? Number(x.created_at) : now, uid: String(x.user_id), un: x.nickname || x.username || "Usuario", av: x.avatar || "" }, base)));
+            if (NF.self[id]) NF.self[id].h = 0;   // ya se filtró por autor: la anotación de mis corazones ya no hace falta
+            nw.filter(x => !byMe(x)).forEach(x => fresh.push(Object.assign({ k: "h" + id + ":" + x.user_id + ":" + x.created_at, t: "heart", ts: Number(x.created_at) > 1e11 ? Number(x.created_at) : now, uid: String(x.user_id), un: x.nickname || x.username || "Usuario", av: x.avatar || "" }, base)));
           } catch (er) {
-            if (er.status === 404 && c.h > p.h) fresh.push(Object.assign({ k: "h" + id + ":" + c.h, t: "heart", ts: now, n: c.h - p.h }, base));   // bot sin la ruta nueva: aviso genérico
+            if (er.status === 404 && c.h > p.h) { const nh = nfTake(id, "h", c.h - p.h); if (nh > 0) fresh.push(Object.assign({ k: "h" + id + ":" + c.h, t: "heart", ts: now, n: nh }, base)); }   // bot sin la ruta nueva: aviso genérico (sin contar los míos)
             else { c.h = p.h; c.ht = p.ht; }   // fallo temporal: se reintenta en la próxima revisión
           }
         }
-        if (c.s > p.s) fresh.push(Object.assign({ k: "s" + id + ":" + c.s, t: "share", ts: now, n: c.s - p.s }, base));
+        if (p.st != null) c.st = p.st;
+        if (c.s !== p.s || (c.s && p.st == null)) {   // cambió el número de compartidos/copias: se pide QUIÉN lo hizo (lo mío no avisa)
+          try {
+            const all = newest((await api("/api/embeds/" + encodeURIComponent(e.id) + "/shares", 2)).items);
+            c.st = Math.max(0, ...all.map(x => Number(x.created_at) || 0));
+            const nw = p.st != null ? all.filter(x => Number(x.created_at) > p.st) : all.slice(0, Math.max(0, c.s - p.s));
+            if (NF.self[id]) NF.self[id].s = 0;   // ya se filtró por autor
+            nw.filter(x => !byMe(x)).forEach(x => fresh.push(Object.assign({ k: "s" + id + ":" + x.user_id + ":" + x.created_at, t: "share", ts: Number(x.created_at) > 1e11 ? Number(x.created_at) : now, uid: String(x.user_id), un: x.nickname || x.username || "Usuario", av: x.avatar || "" }, base)));
+          } catch (er) {
+            const nf404 = er.status === 404 || er.message === "404";
+            if (nf404 && c.s > p.s) { const ns = nfTake(id, "s", c.s - p.s); if (ns > 0) fresh.push(Object.assign({ k: "s" + id + ":" + c.s, t: "share", ts: now, n: ns }, base)); }   // bot sin la ruta /shares: aviso genérico (sin contar los míos)
+            else if (!nf404) { c.s = p.s; c.st = p.st; }   // fallo temporal: se reintenta en la próxima revisión
+          }
+        }
         if (c.c > p.c) {
           try {
-            const r = await Bot.comments(e.id, 0), list = (r.items || []).filter(x => String(x.user_id) !== String(me.id)).sort((a, b) => (b.created_at || 0) - (a.created_at || 0)).slice(0, c.c - p.c);
+            const r = await Bot.comments(e.id, 0), list = newest(r.items).slice(0, c.c - p.c).filter(x => !byMe(x)); if (NF.self[id]) NF.self[id].c = 0;   // primero los N más nuevos, DESPUÉS se quitan los míos
             list.forEach(x => fresh.push(Object.assign({ k: "c" + x.id, t: x.parent_id ? "reply" : "comment", ts: Number(x.created_at) > 1e11 ? Number(x.created_at) : now, uid: uidOf(x), un: x.username || "Usuario", av: x.avatar || "", tx: String(x.text || "").slice(0, 140) }, base)));
-          } catch (er) { fresh.push(Object.assign({ k: "c" + id + ":" + c.c, t: "comment", ts: now, n: c.c - p.c, tx: "" }, base)); }
+          } catch (er) { const nc = nfTake(id, "c", c.c - p.c); if (nc > 0) fresh.push(Object.assign({ k: "c" + id + ":" + c.c, t: "comment", ts: now, n: nc, tx: "" }, base)); }
         }
       }));
     }
     NF.snap = snap;
     try {   // seguidores nuevos
       const fr = await Bot.followers(me.id), list = fr.items || [], ids = list.map(u => String(u.id));
-      if (NF.fol) { const had = new Set(NF.fol); list.filter(u => !had.has(String(u.id))).forEach(u => fresh.push({ k: "f" + u.id + ":" + now, t: "follow", ts: now, uid: String(u.id), un: u.nickname || u.username || "Usuario", av: u.avatar || "" })); }
+      if (NF.fol) { const had = new Set(NF.fol); list.filter(u => !had.has(String(u.id)) && String(u.id) !== String(me.id)).forEach(u => fresh.push({ k: "f" + u.id + ":" + now, t: "follow", ts: now, uid: String(u.id), un: u.nickname || u.username || "Usuario", av: u.avatar || "" })); }
       NF.fol = ids;
     } catch (er) {}
     const have = new Set(NF.items.map(i => i.k));
-    NF.items = fresh.filter(i => !have.has(i.k)).concat(NF.items).sort((a, b) => b.ts - a.ts).slice(0, 80);
+    NF.items = nfCollapse(fresh.filter(i => !have.has(i.k)).concat(NF.items).sort((a, b) => b.ts - a.ts)).slice(0, 80);
     nfSave();
   } catch (e) {}
   NF.busy = false; nfBadge(); if (current === "activity") nfRender(); if (current === "notifs") nfHub();
 }
 function nfText(i) {
   const t = '«' + esc(i.title || "") + '»', who = '<b>' + esc(i.un || "Alguien") + '</b>';
-  if (i.t === "heart" && i.un) return who + ' dio corazón a tu embed ' + t;
+  if (i.t === "heart" && i.un) return who + ' le dio corazón a tu embed ' + t;
   if (i.t === "heart") return 'Tu embed ' + t + ' recibió <b>' + i.n + '</b> ' + (i.n === 1 ? "corazón" : "corazones");
+  if (i.t === "share" && i.un) return who + ' copió el enlace de tu vídeo';
   if (i.t === "share") return 'Compartieron tu embed ' + t + ' (<b>' + i.n + '</b> ' + (i.n === 1 ? "vez" : "veces") + ')';
   if (i.t === "follow") return who + ' empezó a seguirte';
   const q = i.tx ? ': “' + Bot.renderText(i.tx) + '”' : "";
@@ -3920,7 +4481,7 @@ function nfText(i) {
   return who + (i.t === "reply" ? ' respondió en ' : ' comentó en ') + t + q;
 }
 function nfItem(i, isNew) {
-  const d = document.createElement("div"), person = i.t === "comment" || i.t === "reply" || i.t === "follow" || (i.t === "heart" && !!i.un), hasTh = i.eid != null && i.t !== "follow";
+  const d = document.createElement("div"), person = nfPerson(i), hasTh = i.eid != null && i.t !== "follow";
   d.className = "nf" + (isNew ? " unr" : "") + (hasTh ? "" : " nt");
   d.innerHTML = '<div class="av2"><span class="ini"></span></div><div class="tx2"></div><div class="dt2"></div>' + (hasTh ? '<div class="mini"><img alt=""></div>' : "");
   d.querySelector(".tx2").innerHTML = nfText(i); d.querySelector(".dt2").textContent = stamp2(i.ts);
@@ -3949,13 +4510,31 @@ function nfRender() {
   list.forEach(i => L.appendChild(nfItem(i, i.ts > NF.mark)));
 }
 /* menú Notificaciones: contadores y vista previa de cada categoría */
+/* foto de las tarjetas de fuera: primero la que trae el aviso, luego la foto de la app de esa persona; si falla, el logo */
+function hubAv(img, who) {
+  if (!img) return; const tk = img._tk = (img._tk || 0) + 1;
+  const put = u => { if (tk !== img._tk) return; img.onerror = () => { img.onerror = null; img.src = "img/logo.png"; }; img.referrerPolicy = "no-referrer"; img.src = u || "img/logo.png"; };
+  put(who && who.av);
+  if (who && who.uid) apBind(who.uid, a => { if (a.avatar) put(a.avatar); });
+}
 function nfHub() {
   const out = !Bot.auth.token; if (out) return;
   const n = nfUnread(); setCnt("nfCntAct", n);
   const last = NF.items[0], pv = $("nfPrevAct"), av = $("nfAvAct");
-  if (!last) { pv.textContent = "Aún no hay actividad"; av.src = "img/logo.png"; return; }
-  const t = document.createElement("div"); t.innerHTML = nfText(last); pv.textContent = t.textContent;
-  av.src = last.av || "img/logo.png"; av.referrerPolicy = "no-referrer";
+  if (!last) { pv.textContent = "Aún no hay actividad"; hubAv(av, null); return; }
+  const person = nfPerson(last);   // corazón / comentario / respuesta / seguidor -> foto de quien lo hizo; copias y avisos genéricos -> logo
+  const say = nick => { const t = document.createElement("div"); t.innerHTML = nfText(nick ? Object.assign({}, last, { un: nick }) : last); pv.textContent = t.textContent; };
+  say(); hubAv(av, person ? last : null);
+  if (person && last.uid) apBind(last.uid, a => { if (NF.items[0] === last && a.nick) say(a.nick); });
+}
+/* tarjeta "Embeds": foto y nombre de quien publicó el embed más nuevo (que no sea yo) */
+function embHub(it) {
+  const av = $("nfAvEmb"), pv = $("nfPrevEmb"); if (!av || !pv) return; const tk = pv._tk = (pv._tk || 0) + 1;
+  if (!it) { pv.textContent = "Aún no hay embeds nuevos"; hubAv(av, null); return; }
+  const uid = uidOf(it), say = n => { if (tk === pv._tk) pv.textContent = (n || it.username || "Alguien") + " acaba de publicar un nuevo embed"; };
+  say(); hubAv(av, { uid, av: it.avatar });
+  if (uid) apBind(uid, a => { if (a.nick) say(a.nick); });
+  else if (!it.avatar) api("/api/embeds/" + it.id, 1).then(d => { if (tk === pv._tk && d && d.avatar) hubAv(av, { av: d.avatar }); }).catch(() => {});
 }
 function nfHubOpen() {
   $("notifs").classList.toggle("out", !Bot.auth.token);

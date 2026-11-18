@@ -1,6 +1,6 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.015",
-  "notes": "Nuevas animaciones y una pequeña nueva función:\nAhora puedes expander el embed para quitar la interfaz de la aplicación para ver solo el embed",
+  "version": "0.0.016",
+  "notes": "Actualizaciones automáticas: la app avisa cuando hay una versión nueva, la descarga y pide instalarla.",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk"
 }

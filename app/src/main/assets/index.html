@@ -436,6 +436,9 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 #zmSp.s1{left:calc(2*var(--u));width:calc(35*var(--u));font-size:calc(15*var(--u))}
 #zmSp.s2{left:calc(1*var(--u));width:calc(39*var(--u));font-size:calc(12.5*var(--u))}
 #zoom.img #zmTrack,#zoom.img .zmT,#zoom.img #zmPill{display:none}
+/* Zoom inmersivo: mientras los dedos siguen sobre el embed solo se ve el embed; al soltar con zoom in la interfaz aparece con fundido */
+#zoom .back,#zoom #zmTrack,#zoom .zmT,#zoom #zmPill{transition:opacity .3s ease}
+#zoom.imm .back,#zoom.imm #zmTrack,#zoom.imm .zmT,#zoom.imm #zmPill{opacity:0;pointer-events:none}
 .fp{position:absolute;left:50%;top:50%;width:calc(138*var(--u));height:calc(138*var(--u));margin:calc(-69*var(--u)) 0 0 calc(-69*var(--u));border-radius:50%;background:rgba(217,217,217,.5);opacity:0;transform:scale(.8);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .fp i{position:absolute;top:calc(34*var(--u));width:calc(22*var(--u));height:calc(71*var(--u));border-radius:calc(25*var(--u));background:#d9d9d9}
 .fp i:nth-child(1){left:calc(37*var(--u))}.fp i:nth-child(2){left:calc(79*var(--u))}
@@ -3437,7 +3440,7 @@ $("kList").addEventListener("pointerdown", () => $("kSort").classList.remove("op
    FYP: separar dos dedos sobre el embed -> el embed crece y se entra a la pantalla de zoom (mismo video, sin recargar).
    Zoom: pellizcar acerca/aleja (1x a 4x; con un dedo se mueve el embed ya acercado). Juntar los dedos estando en 1x, o el botón de retroceder, vuelve al FYP.
    Abajo: barra de progreso (se puede arrastrar), pausa/play y la velocidad (toca "1x": 1x > 1.25x > 1.5x > 2x > 0.5x > 0.75x). Al salir la velocidad vuelve a 1x. */
-const Z = { on: false, exiting: false, v: null, im: null, s: 1, s0: 1, tx: 0, ty: 0, seek: false, rates: [1, 1.25, 1.5, 2, 0.5, 0.75] };
+const Z = { on: false, exiting: false, imm: false, lock: false, v: null, im: null, s: 1, s0: 1, tx: 0, ty: 0, seek: false, rates: [1, 1.25, 1.5, 2, 0.5, 0.75] };
 let zmBlock = 0;   // tras un pellizco se ignoran los "click" un momento (el dedo que se levanta no debe pausar ni pulsar nada)
 const ZE = [["timeupdate", zmTick], ["loadedmetadata", zmTick], ["durationchange", zmTick], ["play", zmSync], ["pause", zmSync], ["ratechange", zmSync]];
 const zmDims = () => {
@@ -3473,10 +3476,11 @@ function zmAttach() {   // el video del FYP se traslada a la pantalla de zoom (m
   if (was) v.play().catch(() => {});   // mover el elemento puede pausarlo en algunos navegadores
   zmSync(); zmTick();
 }
-function zmOpen() {
+function zmOpen(imm) {
   const sl = F.sl; if (!sl || Z.on || current !== "menu") return;
   const m = (sl._d && sl._d.media) || {}, b = $("zmBox"), z = $("zoom");
   b.innerHTML = ""; b.style.cssText = ""; Z.s = Z.s0 = 1; Z.tx = Z.ty = 0; Z.on = true; Z.exiting = false; Z.v = Z.im = null; Z.seek = false;
+  Z.imm = !!imm; Z.lock = false; z.classList.toggle("imm", Z.imm);
   z.classList.remove("ps"); z.classList.add("img");   // sin controles hasta que haya video (las imágenes nunca los tienen)
   if (F.vid) zmAttach();
   else {   // imagen (o video que aún no carga): se muestra la imagen
@@ -3487,7 +3491,7 @@ function zmOpen() {
   show("zoom"); zmPaint(false); zmSync(); zmTick();
 }
 function zmDetach() {
-  const v = Z.v; Z.on = false;
+  const v = Z.v; Z.on = false; Z.imm = false; $("zoom").classList.remove("imm");
   if (v) {
     ZE.forEach(([n, f]) => v.removeEventListener(n, f));
     const was = !v.paused; try { v.playbackRate = 1; } catch (e) {}
@@ -3510,6 +3514,11 @@ function zmExit(anim) {
     b.style.transform = "translate(" + Z.tx + "px," + Z.ty + "px) scale(" + Math.min(Z.s, .8) * .9 + ")"; b.style.opacity = "0"; setTimeout(fin, 170);
   } else fin();
 }
+function zmBackToFyp() {   // soltó sin acercar: el embed se asienta en su sitio y se vuelve al FYP
+  if (!Z.on || Z.exiting || Z.lock) return;
+  Z.s = 1; Z.tx = Z.ty = 0; zmPaint(true); Z.lock = true;
+  setTimeout(() => { Z.lock = false; zmExit(false); }, 200);
+}
 function zmToggle() {
   const v = Z.v; if (!v) return;
   if (F.mutedByForce) { v.muted = false; F.mutedByForce = false; if (!v.paused) return; }
@@ -3519,7 +3528,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
 
 /* ---- FYP: separar dos dedos sobre el embed ---- */
 (function () {
-  const pts = new Map(); let on = false, d0 = 1, last = 1, fm = null;
+  const pts = new Map(); let on = false, d0 = 1, last = 1, fm = null, ox = 0, oy = 0;
   const two = () => { const a = [...pts.values()]; return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; };
   const ok = () => current === "menu" && F.sl && !Z.on && !F.x && !F.k && !$("menu").classList.contains("hold") && !$("menu").classList.contains("ownop");
   function reset(instant) {   // el embed vuelve a su tamaño
@@ -3533,7 +3542,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
     if (pts.size >= 2) e.stopPropagation();   // el 2.º dedo no pulsa nada ni arrastra el FYP
     if (pts.size === 2 && ok()) {
       on = true; window.__pz = true; window.__hz = true; holdOff(); clearTimeout(fLast.timer); fLast.timer = 0;
-      const t = two(); d0 = Math.max(20, t.d); last = 1; fm = F.sl.querySelector(".fm");
+      const t = two(); d0 = Math.max(20, t.d); last = 1; ox = t.x; oy = t.y; fm = F.sl.querySelector(".fm");
       const r = fm.getBoundingClientRect(); fm.style.transformOrigin = (t.x - r.left) + "px " + (t.y - r.top) + "px"; fm.style.transition = "none"; fm.style.willChange = "transform";
     }
   }, true);
@@ -3541,9 +3550,12 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
     const p = pts.get(e.pointerId); if (!p) return; p.x = e.clientX; p.y = e.clientY;
     if (!on || pts.size < 2 || !fm) return;
     const k = two().d / d0; last = k;
+    if (k >= 1.06) {   // se nota que se está expandiendo: la interfaz se apaga, queda solo el embed y los mismos dedos siguen haciendo zoom
+      const sc = Math.max(1, Math.min(1.6, 1 + (k - 1) * 0.9));
+      on = false; reset(true); zmOpen(true); zmTakeover(pts, sc, ox, oy); return;
+    }
     const sc = Math.max(1, Math.min(1.6, 1 + (k - 1) * 0.9));   // el embed crece siguiendo a los dedos
     fm.style.transform = sc > 1.001 ? "scale(" + sc + ")" : "";
-    if (k >= 1.3) { on = false; reset(true); zmBlock = Date.now() + 500; zmOpen(); }   // ya se separaron lo suficiente: se entra sin esperar a soltar
   }, true);
   const up = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
@@ -3568,8 +3580,15 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
     const m = info(), c = ctr(); mode = "pinch"; moved = true; d0 = Math.max(20, m.d); Z.s0 = Z.s;
     c0 = { x: (m.x - c.x - Z.tx) / Z.s, y: (m.y - c.y - Z.ty) / Z.s };
   }
+  window.zmTakeover = function (src, sc, ox, oy) {   // el gesto que empezó en el FYP continúa aquí sin soltar los dedos
+    if (!Z.on) return; pts.clear();
+    src.forEach((p, id) => { try { st.setPointerCapture(id); } catch (_) {} pts.set(id, { x: p.x, y: p.y }); });
+    if (pts.size < 2) return;
+    const c = ctr(); Z.s = sc; Z.tx = (ox - c.x) * (1 - sc); Z.ty = (oy - c.y) * (1 - sc); zmClamp(); zmPaint(false);
+    pinchStart();
+  };
   st.addEventListener("pointerdown", e => {
-    if (!Z.on || Z.exiting || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (!Z.on || Z.exiting || Z.lock || (e.pointerType === "mouse" && e.button !== 0)) return;
     try { st.setPointerCapture(e.pointerId); } catch (_) {}
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 1) { mode = "pan"; moved = false; t0 = performance.now(); sx = lx = e.clientX; sy = ly = e.clientY; }
@@ -3578,7 +3597,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   st.addEventListener("pointermove", e => {
     const p = pts.get(e.pointerId); if (!p || !Z.on) return; p.x = e.clientX; p.y = e.clientY;
     if (mode === "pinch" && pts.size >= 2) {
-      const m = info(), c = ctr(), min = Z.s0 > 1.05 ? 1 : 0.5;   // desde 1x se puede pasar por debajo (= salir); desde más zoom el piso es 1x
+      const m = info(), c = ctr(), min = (Z.imm || Z.s0 <= 1.05) ? 0.5 : 1;   // desde 1x se puede pasar por debajo (= salir); desde más zoom el piso es 1x
       const s1 = Math.max(min, Math.min(4, Z.s0 * m.d / d0));
       Z.s = s1; Z.tx = (m.x - c.x) - c0.x * s1; Z.ty = (m.y - c.y) - c0.y * s1; zmClamp(); zmPaint(false);
     } else if (mode === "pan" && pts.size === 1) {
@@ -3592,6 +3611,15 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
     try { st.releasePointerCapture(e.pointerId); } catch (_) {}
     if (wasPinch) {
       if (pts.size >= 2) return;
+      zmBlock = Date.now() + 350;
+      if (Z.imm) {   // fin del gesto inmersivo: con zoom in aparece la interfaz; si no, vuelve al FYP
+        if (Z.s >= 1.12 && e.type !== "pointercancel") {
+          Z.imm = false; $("zoom").classList.remove("imm");
+          Z.s = Math.min(4, Z.s); zmClamp(); zmPaint(true);
+          if (pts.size === 1) { const a = [...pts.values()][0]; mode = "pan"; moved = true; lx = sx = a.x; ly = sy = a.y; } else mode = "";
+        } else { pts.clear(); mode = ""; zmBackToFyp(); }
+        return;
+      }
       if (Z.s < 0.85 && Z.s0 <= 1.05 && e.type !== "pointercancel") { pts.clear(); mode = ""; zmExit(true); return; }   // juntó los dedos estando en 1x: sale
       Z.s = Math.max(1, Math.min(4, Z.s)); zmClamp(); zmPaint(true);
       if (pts.size === 1) { const a = [...pts.values()][0]; mode = "pan"; moved = true; lx = sx = a.x; ly = sy = a.y; } else mode = "";

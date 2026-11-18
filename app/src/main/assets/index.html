@@ -594,7 +594,7 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 .tico:active{opacity:.6;transform:scale(.92)}
 /* Lupa (buscar usuario) y engranaje: solo donde los marca el .fig */
 #menu.x .tico{display:none}#menu.hold .tico{display:block}
-#account.other #acUser,#account.other .tabs,#list.ld #lsUser{display:none}#login.first .tico{display:none}
+#account.other #acTitle,#account.other #acUser,#account.other .tabs,#list.ld #lsUser{display:none}#login.first .tico{display:none}
 #menu.k .tico{display:none!important}
 #menu.hold #mnSheet{transform:none}#menu.hold #mnScrim{opacity:1;pointer-events:auto}#menu.hold .tico{z-index:9}
 #settings .back,#uconfig .back,#usearch .back{left:calc(6*var(--u));top:calc(6*var(--u))}
@@ -982,6 +982,7 @@ html.light #detail .dsh{box-shadow:none}
   <section id="account" class="screen bg-main" data-tabs="cta" data-bar="">
     <img class="tico" id="acUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="acGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
     <div class="back flat" id="acBack" data-back=""></div>
+    <div class="hdr lx" id="acTitle" style="left:calc(30*var(--u))">Mi cuenta</div>
     <div id="acScroll"><div class="acw" id="acW">
       <div id="acBanner"></div><div id="acBannerHQ" class="hq"></div>
       <img id="acAv" src="img/logo.png" alt=""><div id="acAvHQ" class="hq"></div>

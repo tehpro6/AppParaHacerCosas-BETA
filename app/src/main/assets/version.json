@@ -1,6 +1,6 @@
 {
   "name": "App Para Hacer Cosas",
   "version": "0.0.016",
-  "notes": "Actualizaciones automáticas: la app avisa cuando hay una versión nueva, la descarga y pide instalarla.",
+  "notes": "Mejora en las actualizaciones automaticas, también ahora se puede cambiar las miniaturas y otras cosas",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk"
 }

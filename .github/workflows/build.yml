@@ -69,6 +69,18 @@ jobs:
           unzip -l appparahacercosas-assets.zip | grep -q ' index.html' || { echo "::error::El zip no tiene index.html"; exit 1; }
           ls -la appparahacercosas-assets.zip
 
+      - name: Firmar el paquete de interfaz
+        env:
+          OTA_SIGNING_KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          if [ -z "$OTA_SIGNING_KEY" ]; then
+            echo "::error::Falta el secret OTA_SIGNING_KEY (mira SEGURIDAD.md)"; exit 1
+          fi
+          echo "$OTA_SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/ota.pem"
+          openssl dgst -sha256 -sign "$RUNNER_TEMP/ota.pem" -out appparahacercosas-assets.zip.sig appparahacercosas-assets.zip
+          rm -f "$RUNNER_TEMP/ota.pem"
+          ls -la appparahacercosas-assets.zip.sig
+
       - name: Comprobar token de releases
         env:
           RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
@@ -88,4 +100,5 @@ jobs:
           files: |
             appparahacercosas.apk
             appparahacercosas-assets.zip
+            appparahacercosas-assets.zip.sig
           make_latest: true

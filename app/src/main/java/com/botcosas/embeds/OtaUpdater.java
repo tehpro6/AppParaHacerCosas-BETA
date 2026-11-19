@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.os.Build;
+import android.util.Base64;
 import android.webkit.WebResourceResponse;
 
 import androidx.webkit.WebViewAssetLoader;
@@ -19,6 +20,9 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.KeyFactory;
+import java.security.PublicKey;
+import java.security.spec.X509EncodedKeySpec;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -44,6 +48,24 @@ public class OtaUpdater {
     public interface Listener {
         void onProgress(int pct);
         void onDone(boolean ok, boolean needsApk, String version, String error);
+    }
+
+    /** Solo se aceptan actualizaciones publicadas en ESTE repositorio (antes valía cualquier repo de github.com). */
+    private static final String ALLOWED_PREFIX = "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/";
+
+    /**
+     * Clave PÚBLICA (ECDSA P-256, formato X.509 en Base64) con la que se comprueba la firma del paquete de interfaz.
+     * La clave privada vive solo en el secret OTA_SIGNING_KEY de GitHub. Mira SEGURIDAD.md para generarla.
+     * Si está vacía, NO se aplica ninguna actualización por dentro (falla cerrado).
+     */
+    private static final String OTA_PUBLIC_KEY = "";
+
+    /** Extensiones permitidas dentro del paquete descargado: nada ejecutable más allá de la propia interfaz web. */
+    private static final java.util.Set<String> ALLOWED_EXT = new java.util.HashSet<>(java.util.Arrays.asList(
+            "html", "htm", "js", "json", "css", "png", "jpg", "jpeg", "gif", "webp", "svg", "woff", "woff2", "ttf", "txt"));
+
+    public static boolean isAllowedUrl(String url) {
+        return url != null && url.startsWith(ALLOWED_PREFIX);
     }
 
     private static final long MAX_ZIP = 80L << 20;
@@ -114,7 +136,7 @@ public class OtaUpdater {
 
     /** Descarga y aplica la actualización en un hilo aparte. url: solo https://github.com/ . */
     public void update(final String url, final String expectedVersion, final Listener l) {
-        if (url == null || !url.startsWith("https://github.com/")) {
+        if (!isAllowedUrl(url)) {
             l.onDone(false, false, "", "Enlace de actualización no permitido");
             return;
         }
@@ -126,6 +148,8 @@ public class OtaUpdater {
             try {
                 base.mkdirs();
                 download(url, zip, l);
+                // Firma: el .sig se publica junto al zip. Sin firma válida no se descomprime ni se aplica nada.
+                verifySignature(zip, downloadSmall(url + ".sig", 4096));
                 unzip(zip, tmp);
                 if (!new File(tmp, "index.html").isFile()) throw new IOException("El paquete descargado no tiene index.html");
 
@@ -208,6 +232,46 @@ public class OtaUpdater {
         }
     }
 
+    private byte[] downloadSmall(String url, int max) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(30000);
+        try {
+            if (c.getResponseCode() != 200) throw new IOException("No se encontró la firma del paquete (.sig) en el release");
+            try (InputStream in = c.getInputStream()) {
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                byte[] b = new byte[1024];
+                int n;
+                while ((n = in.read(b)) > 0) {
+                    bo.write(b, 0, n);
+                    if (bo.size() > max) throw new IOException("Firma demasiado grande");
+                }
+                return bo.toByteArray();
+            }
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    private void verifySignature(File zip, byte[] sig) throws IOException {
+        if (OTA_PUBLIC_KEY.isEmpty()) throw new IOException("Falta la clave pública de actualizaciones en la app");
+        try {
+            PublicKey pk = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.decode(OTA_PUBLIC_KEY, Base64.DEFAULT)));
+            java.security.Signature v = java.security.Signature.getInstance("SHA256withECDSA");
+            v.initVerify(pk);
+            byte[] buf = new byte[32 * 1024];
+            try (InputStream in = new FileInputStream(zip)) {
+                int n;
+                while ((n = in.read(buf)) > 0) v.update(buf, 0, n);
+            }
+            if (!v.verify(sig)) throw new IOException("La firma del paquete no es válida: actualización rechazada");
+        } catch (IOException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IOException("No se pudo verificar la firma del paquete");
+        }
+    }
+
     private void unzip(File zip, File dest) throws IOException {
         deleteRec(dest);
         dest.mkdirs();
@@ -226,6 +290,9 @@ public class OtaUpdater {
                     out.mkdirs();
                     continue;
                 }
+                String nm = e.getName().toLowerCase(Locale.ROOT);
+                int dot = nm.lastIndexOf('.');
+                if (dot < 0 || !ALLOWED_EXT.contains(nm.substring(dot + 1))) throw new IOException("El paquete contiene un tipo de archivo no permitido");
                 File parent = out.getParentFile();
                 if (parent != null) parent.mkdirs();
                 try (OutputStream os = new FileOutputStream(out)) {

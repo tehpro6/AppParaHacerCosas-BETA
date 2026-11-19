@@ -29,7 +29,6 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
     private WebView web;
     private static final String START_URL = "https://appassets.androidplatform.net/assets/index.html";
-    private ApkInstaller installer;   // camino antiguo: descarga e instala un APK (solo si el cambio toca código nativo)
     private OtaUpdater ota;           // camino normal: actualiza la interfaz por dentro, sin APK
     private String pendingUrl, pendingName;
     private ValueCallback<Uri[]> filePathCb; // selector de imágenes (<input type=file>) para comentarios
@@ -48,7 +47,13 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false); // el video arranca solo al abrirlo
-        installer = new ApkInstaller(this);
+        // Endurecimiento del WebView: la interfaz solo necesita su origen appassets, no archivos locales.
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setGeolocationEnabled(false);
         web.setBackgroundColor(0xFF050412);
         web.addJavascriptInterface(new Bridge(), "Native"); // copiar / abrir en Discord / descargar
         web.setWebChromeClient(new WebChromeClient() {
@@ -80,18 +85,6 @@ public class MainActivity extends Activity {
         });
         ota.markLoading();
         web.loadUrl(START_URL);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (installer != null) installer.onResume();   // continúa la descarga si el usuario acaba de dar el permiso de instalar
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (installer != null) installer.onDestroy();
-        super.onDestroy();
     }
 
     @Override
@@ -127,7 +120,18 @@ public class MainActivity extends Activity {
 
     private void startDownload(String url, String name) {
         try {
+            if (url == null || !url.startsWith("https://")) {
+                Toast.makeText(this, "Solo se permiten descargas https", Toast.LENGTH_SHORT).show();
+                return;
+            }
             String safe = name == null || name.isEmpty() ? "embed" : name.replaceAll("[\\\\/:*?\"<>|]", "_");
+            safe = safe.replaceAll("^\\.+", "");
+            if (safe.length() > 100) safe = safe.substring(0, 100);
+            if (safe.isEmpty()) safe = "embed";
+            if (safe.toLowerCase(java.util.Locale.ROOT).matches(".*\\.(apk|apks|xapk|dex|jar|exe|bat|sh)$")) {
+                Toast.makeText(this, "Tipo de archivo no permitido", Toast.LENGTH_SHORT).show();
+                return;
+            }
             DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
             r.setTitle(safe);
             r.addRequestHeader("User-Agent", "Mozilla/5.0");
@@ -201,10 +205,17 @@ public class MainActivity extends Activity {
             ota.bootOk();
         }
 
-        /** Descarga el .apk de la URL (solo github.com) y abre el instalador del sistema. */
+        /**
+         * Ya no instala nada por su cuenta (la app no tiene permiso de instalar paquetes).
+         * Abre el release de ESTE repositorio en el navegador y es el navegador/sistema quien instala el APK.
+         */
         @JavascriptInterface
         public void installApk(final String url) {
-            installer.installApk(url);
+            if (!OtaUpdater.isAllowedUrl(url)) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Enlace de actualización no permitido", Toast.LENGTH_LONG).show());
+                return;
+            }
+            runOnUiThread(() -> openExternal(url));
         }
 
         @JavascriptInterface

@@ -58,7 +58,7 @@ public class OtaUpdater {
      * La clave privada vive solo en el secret OTA_SIGNING_KEY de GitHub. Mira SEGURIDAD.md para generarla.
      * Si está vacía, NO se aplica ninguna actualización por dentro (falla cerrado).
      */
-    private static final String OTA_PUBLIC_KEY = "";
+    private static final String OTA_PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAELdmr4syUesgZ80Kv9iqYDOK77eDpX8W9ueFOmsFrqkaaYXwW2qYMUOfwG/+W4jLyT1AU6ie6gmo+nqSr+lVIWg==";
 
     /** Extensiones permitidas dentro del paquete descargado: nada ejecutable más allá de la propia interfaz web. */
     private static final java.util.Set<String> ALLOWED_EXT = new java.util.HashSet<>(java.util.Arrays.asList(

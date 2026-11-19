@@ -1,7 +1,7 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.017",
-  "notes": "Ahora las actualizaciones se aplican dentro de la app, sin descargar ni instalar el APK.",
+  "version": "0.0.018",
+  "notes": "Nueva opción para ver los seguidos de cada cuenta, nueva interfaz para las opciones, arreglos en los destacados, nuevo tag y más",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk",
   "minShell": 1
 }

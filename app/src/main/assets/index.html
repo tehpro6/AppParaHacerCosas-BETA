@@ -3147,7 +3147,7 @@ let mineRun = 0;
 const gv = (o, ...k) => { for (const x of k) if (o && o[x] != null) return o[x]; };
 const num = v => v == null ? "-" : cnt(v);
 function setStats(a, sg, l) { $("stA").textContent = "Amigues:\n" + num(a); $("stS").textContent = "Seguidores:\n" + num(sg); $("stL").textContent = "Likes:\n" + num(l); }
-let acOther = null, acRun = 0;   // acOther: perfil ajeno que se está viendo (null = mi cuenta)
+let acOther = null, acRun = 0, acLikes = null;   // acLikes: likes recibidos del perfil abierto   // acOther: perfil ajeno que se está viendo (null = mi cuenta)
 let acTab = "emb", acMine = null, favRun = 0;   // pestaña de la cuenta (emb = embeds, fav = favoritos privados) y lista de embeds ya cargada
 function acGrid(list) {
   $("acGrid").innerHTML = ""; list.forEach(it => $("acGrid").appendChild(makeCard(it)));
@@ -3200,7 +3200,7 @@ function openAccount(nopush, other) {
   $("acNick").textContent = u.nickname || u.global_name || u.username || "Usuario";
   $("acAt").textContent = u.username ? "@" + u.username : "";
   $("acJoin").textContent = ""; $("acAv").src = u.avatar || "img/logo.png"; $("acBanner").style.backgroundImage = ""; { const b0 = bannerOf(u, u.id); if (b0) $("acBanner").style.backgroundImage = "url(" + b0 + ")"; }
-  $("acGrid").innerHTML = ""; $("acEmpty").style.display = "none"; $("acW").style.setProperty("--rows", 0); setStats();
+  $("acGrid").innerHTML = ""; $("acEmpty").style.display = "none"; $("acW").style.setProperty("--rows", 0); acLikes = null; setStats();
   if (acOther) acFollowUI(!!acOther.is_following); else $("acOut").textContent = "Configuración";
   acLocal();
   show("account", !nopush);
@@ -3214,13 +3214,16 @@ function openAccount(nopush, other) {
     if (acOther) apBind(u.id, a => { if (run !== acRun || !acOther) return; if (a.nick) $("acNick").textContent = a.nick; if (a.avatar) $("acAv").src = a.avatar; });
     { const b = bannerOf(p, u.id); $("acBanner").style.backgroundImage = b ? "url(" + b + ")" : ""; }
     const j = p.joined_at || u.since; $("acJoin").textContent = j ? "Unido el " + dmy(j, true) : "";
+    if (p.likes != null) { acLikes = p.likes; $("stL").textContent = "Likes:\n" + num(p.likes); }
     if (acOther) { acFollowUI(!!p.is_following); if (typeof p.is_following === "boolean") folSet(acOther.id, p.is_following); }
     acLocal();
     if (Array.isArray(p.embeds)) acMineSet(p.embeds); else if (!acOther) loadMine(u);
   }).catch(() => { if (run !== acRun) return; if (u.since) $("acJoin").textContent = "En la app desde " + dmy(u.since, true); if (!acOther) loadMine(u); });
   Bot.userSocial(u.id).then(r => {
     if (run !== acRun || current !== "account") return;
-    setStats(gv(r, "friends", "mutuals"), gv(r, "followers"), gv(r, "likes", "hearts", "likes_received", "hearts_received"));
+    const lk = gv(r, "likes", "hearts", "likes_received", "hearts_received");
+    if (lk != null) acLikes = lk;
+    setStats(gv(r, "friends", "mutuals"), gv(r, "followers"), acLikes);
   }).catch(() => {});
 }
 async function loadMine(u) {
@@ -3487,10 +3490,11 @@ async function pullSettings() {
   setPullAt = Date.now();
   try {
     const r = await setReq("GET"), srv = (r && (r.settings || r)) || {}, st = +srv.t || 0, lt = +S.t || 0;
-    if (!lt && !st && SYNC_KEYS.some(k => S[k] !== undefined)) { S.t = Date.now(); saveS(true); pushSettings(); return; }   // ajustes viejos sin fecha: se suben a la cuenta
+    if (!lt && !st && SYNC_KEYS.some(k => S[k] !== undefined)) { S.t = Date.now(); saveS(true); pushSettings(); hqSync(); return; }   // ajustes viejos sin fecha: se suben a la cuenta
     if (st > lt) {   // la cuenta tiene ajustes más nuevos (hechos en otro dispositivo): se aplican aquí
       SYNC_KEYS.forEach(k => { if (srv[k] !== undefined) S[k] = srv[k]; else delete S[k]; }); S.t = st; saveS(true); applyTheme(); renderSettings(); renderTg(); try { if (current === "account") acLocal(); } catch (e) {}
     } else if (lt > st) pushSettings();   // los de este dispositivo son más nuevos (o la cuenta aún no tiene): se suben
+    hqSync();   // foto / banner en alta calidad (GIF animado) de la cuenta
   } catch (e) {}
 }
 document.addEventListener("visibilitychange", () => {
@@ -3843,11 +3847,47 @@ async function hqLoad() {
   for (const k of ["avatar", "banner"]) { try { const r = await hqGet(k); if (r && r.blob) HQ.rec[k] = r; } catch (e) {} }
   try { hqCfg(); if (current === "account") hqAcc(); } catch (e) {}
 }
+/* ---------- Alta calidad en tu cuenta (cifrada) ----------
+   La versión buena (GIF animado, etc.) también se sube al servidor, cifrada con tu clave (crypto-user.js), y solo la ve tu sesión.
+   Otro dispositivo la baja sola: compara la huella de la versión liviana (lowId) con la que tiene guardada el servidor. */
+function lowId(s) { s = String(s || ""); let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0, c; i < s.length; i++) { c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + "-" + s.length.toString(36); }
+function hqReq(method, path, body, ctype) {
+  const tk = Bot.auth && Bot.auth.token; if (!tk) return Promise.reject(new Error("off"));
+  const h = { "Authorization": "Bearer " + tk, "x-session": tk }; if (ctype) h["Content-Type"] = ctype;
+  return fetch(withKey(path), { method, headers: h, body }).then(r => { if (!r.ok) { const e = new Error("http " + r.status); e.status = r.status; throw e; } return r; });
+}
+async function hqUp(kind, rec) {
+  const m = btoa(JSON.stringify({ crop: rec.crop, gif: !!rec.gif, h: lowId(rec.low) })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  await hqReq("PUT", "/api/me/hq/" + kind + "?m=" + m, rec.blob, (rec.blob && rec.blob.type) || "application/octet-stream");
+}
+async function hqSync() {
+  if (HQ.syn || !(Bot.auth && Bot.auth.token)) return; HQ.syn = true;
+  try {
+    const r = await (await hqReq("GET", "/api/me/hq")).json();
+    for (const k of ["avatar", "banner"]) {
+      const low = S[k]; if (!low) continue;
+      const m = r && r[k], loc = HQ.rec[k], same = !!(loc && loc.blob && loc.low === low);
+      if (m && m.h === lowId(low)) {
+        if (!same) {   // la cuenta tiene la versión buena de ESTA imagen (la subió otro dispositivo): se baja y se guarda aquí
+          const blob = await (await hqReq("GET", "/api/me/hq/" + k)).blob(), rec = { blob, crop: m.crop, gif: !!m.gif, low };
+          try { await hqPut(k, rec); } catch (e) {}
+          hqDrop(k); HQ.rec[k] = rec;
+        }
+      } else if (same) { try { await hqUp(k, loc); } catch (e) {} }   // la cuenta no la tiene (o tiene otra): la sube este dispositivo
+    }
+    hqCfg(); if (current === "account") hqAcc();
+  } catch (e) {} finally { HQ.syn = false; }
+}
 async function setImg(kind, low, hq) {
   S[kind] = low; if (!saveS()) return;
   hqDrop(kind);
-  if (hq && hq.blob) { const rec = { blob: hq.blob, crop: hq.crop, gif: !!hq.gif, low }; try { await hqPut(kind, rec); HQ.rec[kind] = rec; } catch (e) { try { await hqDel(kind); } catch (e2) {} if (hq.gif) toast("No se pudo guardar el GIF en alta calidad"); } }
-  else { try { await hqDel(kind); } catch (e) {} }
+  if (hq && hq.blob) {
+    const rec = { blob: hq.blob, crop: hq.crop, gif: !!hq.gif, low };
+    try { await hqPut(kind, rec); } catch (e) { try { await hqDel(kind); } catch (e2) {} if (hq.gif) toast("No se pudo guardar el GIF en alta calidad"); }
+    HQ.rec[kind] = rec;
+    hqUp(kind, rec).catch(() => toast("Se guardó aquí, pero no se pudo subir a tu cuenta"));   // cifrado en el servidor: así se ve igual en tus otros dispositivos
+  }
+  else { try { await hqDel(kind); } catch (e) {} hqReq("POST", "/api/me/hq/" + kind + "/delete").catch(() => {}); }
   if (kind === "avatar") $("ucAv").src = low; else $("ucBanner").style.backgroundImage = "url(" + low + ")";
   hqCfg(); hqAcc(); toast(kind === "avatar" ? "Foto de perfil guardada" : "Banner guardado");
 }

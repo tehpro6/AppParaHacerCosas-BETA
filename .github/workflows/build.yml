@@ -63,6 +63,12 @@ jobs:
           cp "$APK" appparahacercosas.apk
           ls -la appparahacercosas.apk
 
+      - name: Empaquetar la interfaz (actualización sin APK)
+        run: |
+          (cd app/src/main/assets && zip -qr -X "$GITHUB_WORKSPACE/appparahacercosas-assets.zip" .)
+          unzip -l appparahacercosas-assets.zip | grep -q ' index.html' || { echo "::error::El zip no tiene index.html"; exit 1; }
+          ls -la appparahacercosas-assets.zip
+
       - name: Comprobar token de releases
         env:
           RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
@@ -79,5 +85,7 @@ jobs:
           repository: ${{ env.RELEASES_REPO }}
           token: ${{ secrets.RELEASES_TOKEN }}
           body_path: release_body.txt
-          files: appparahacercosas.apk
+          files: |
+            appparahacercosas.apk
+            appparahacercosas-assets.zip
           make_latest: true

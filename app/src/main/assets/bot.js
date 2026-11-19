@@ -100,6 +100,8 @@ window.Bot = (function () {
     setTags: (id, tags) => post("/api/embeds/" + id + "/tags", { tags }),
     addTags: (id, add) => post("/api/embeds/" + id + "/tags", { add }),
     removeTag: (id, remove) => post("/api/embeds/" + id + "/tags", { remove }),
+    /** Título y artista de una canción de YouTube Music (oEmbed de YouTube, hecho por el bot): { title, author_name }. Requiere GET /api/song?id=VIDEO_ID. */
+    songInfo: id => get("/api/song?id=" + encodeURIComponent(id), { tries: 1 }),
     embedSocial: id => get("/api/embeds/" + id + "/social"),
     /** Quién dio corazón a un embed TUYO: { items:[{ user_id, username, nickname, avatar, created_at, is_me }] }. Requiere GET /api/embeds/:id/hearts en el bot. */
     embedHearts: id => get("/api/embeds/" + id + "/hearts", { tries: 1 }),
@@ -123,6 +125,8 @@ window.Bot = (function () {
     userSocial: userId => get("/api/users/" + userId + "/social"),
     /** Seguidores de un usuario (cualquier cuenta): { items:[{ id, username, nickname, avatar, joined_at, is_following }] }. Requiere GET /api/users/:id/followers en el bot. */
     followers: userId => get("/api/users/" + userId + "/followers"),
+    /** A quién sigue un usuario (cualquier cuenta). Misma forma que followers. Requiere GET /api/users/:id/following en el bot. */
+    following: userId => get("/api/users/" + userId + "/following"),
     /** Tus amigues = quienes te siguen y tú sigues (solo tu cuenta). Misma forma que followers. Requiere GET /api/me/friends en el bot. */
     friends: () => get("/api/me/friends"),
     /** Tu historial privado (likes, dislikes, favoritos, compartidos, seguidos, comentarios). Lo guarda el bot cifrado por usuario. Requiere GET /api/me/activity. */

@@ -209,6 +209,20 @@ html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.l
 .tagia::before{content:"";position:absolute;left:calc(3*var(--u));top:calc(7*var(--u));width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:#fff}
 /* Tag IA (Mierd-IA / Semi-IA): azul. Cualquier otro tag usa el diseño TagNAME: gris #a4a4a4, texto negro, punto blanco */
 .tagia.ia{background:#3647b1;color:#89b8ff}.tagia.ia::before{background:#89b8ff}
+/* Tag Canción: [Canción](enlace de YouTube Music). Pastilla roja con nota musical; al tocarla abre la canción */
+.tagia.song{background:#2fb344;color:#fff}.tagia.song::before{background:#fff}
+/* Panel de canción (abajo de la hoja "más" y del detalle): título, artista y portada de YouTube Music */
+.songp{position:relative;box-sizing:border-box;width:100%;margin-top:calc(22*var(--u));min-height:calc(226*var(--u));padding:calc(26*var(--u)) calc(12*var(--u)) calc(60*var(--u)) calc(10*var(--u));border-radius:calc(30*var(--u)) calc(30*var(--u)) 0 0;background:linear-gradient(180deg,#1f9a2b 0%,#0b5f14 100%);display:flex;gap:calc(10*var(--u));align-items:flex-start;cursor:pointer;-webkit-user-select:none;user-select:none}
+.songp:empty{display:none}.songp:active{filter:brightness(1.08)}
+.songp .st{flex:1 1 auto;min-width:0}
+.songp .sn{font-weight:500;font-size:calc(17*var(--u));line-height:calc(21*var(--u));color:#d4ff8f;overflow-wrap:anywhere}
+.songp .sa{margin-top:calc(6*var(--u));font-weight:400;font-size:calc(16*var(--u));line-height:calc(20*var(--u));color:#aef2a6;overflow-wrap:anywhere}
+.songp img{flex:none;width:calc(176*var(--u));height:calc(172*var(--u));border-radius:calc(18*var(--u));object-fit:cover;background:#0b4a12}
+#xSong{position:sticky;bottom:0;z-index:2}#fSin:has(#xSong:not(:empty)){padding-bottom:0}
+#dSong{width:calc(384*var(--u));margin-left:calc(14*var(--u));border-radius:calc(24*var(--u));min-height:0;padding-bottom:calc(26*var(--u))}
+/* el artista ("by") siempre va debajo del título, aunque el título sea largo */
+#detail .name,#xName{overflow-wrap:anywhere}
+#detail .by,#xBy{display:block;clear:both;white-space:normal;overflow-wrap:anywhere}
 .card .tagbox{left:calc(8*var(--u));top:calc(8*var(--u));max-width:calc(154*var(--u))}
 .fs .tagbox{left:calc(61*var(--u));bottom:calc(98*var(--u));max-width:calc(290*var(--u));gap:calc(8*var(--u))}
 #cTg{position:absolute;left:calc(77*var(--u));top:calc(652*var(--u));width:calc(297*var(--u));box-sizing:border-box;padding:calc(10*var(--u)) calc(14*var(--u));border:0;outline:0;border-radius:calc(16*var(--u));background:rgba(217,217,217,.15);color:#fff;font:600 calc(15*var(--u))/1.2 Inter,system-ui,sans-serif;transition:top .35s;-webkit-user-select:text;user-select:text}
@@ -222,20 +236,28 @@ html.light #update .upT,html.light #noupdate .upT,html.light #update .upN,html.l
 .fs .fi.f-o{display:none;left:calc(365*var(--u));top:auto;bottom:calc(367*var(--u));width:calc(32*var(--u));height:calc(32*var(--u))}   /* anclado desde abajo, igual que el corazón (.f-h: bottom 321 + alto 28 = 349): siempre queda justo encima de él, sea cual sea el alto del teléfono */
 .fs.own .fi.f-o{display:block}
 #ownScrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:7}
-#ownSheet{position:absolute;left:0;top:calc(100% - 271*var(--u));width:100%;bottom:0;background:linear-gradient(180deg,#0d0c2a,var(--bg-main));border-radius:calc(30*var(--u)) calc(30*var(--u)) 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:8;color:#fff}
+#ownSheet{position:absolute;left:0;top:calc(100% - 520*var(--u));width:100%;bottom:0;background:#000;border-radius:calc(25*var(--u)) calc(25*var(--u)) 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:8;color:#fff}
+#ownSheet .dd{position:absolute;left:calc(20*var(--u));top:calc(28*var(--u))}
+#ownSheet .dd i{display:block;width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:#fff;margin-bottom:calc(2*var(--u))}
+#ownSheet .h{position:absolute;left:calc(43*var(--u));top:calc(34*var(--u));font-weight:800;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
+#ownSheet .o{position:absolute;left:calc(20*var(--u));font-weight:500;font-size:calc(20*var(--u));line-height:calc(24*var(--u));cursor:pointer;padding:calc(6*var(--u)) calc(40*var(--u)) calc(6*var(--u)) 0;white-space:nowrap}
+#ownSheet .o:active{opacity:.6}
+.o.or{color:#ff7a1a}.o.rd{color:#ff5b5b}
 #menu.ownop #ownSheet{transform:none}#menu.ownop #ownScrim{opacity:1;pointer-events:auto}#menu.ownop .tico{z-index:9}
-#ownSheet .h{position:absolute;left:0;width:100%;text-align:center;top:calc(9*var(--u));font-weight:700;font-size:calc(20*var(--u));line-height:calc(25*var(--u))}
-#ownSheet .ob{position:absolute;top:calc(103*var(--u));width:calc(48.5*var(--u));height:calc(48.5*var(--u));cursor:pointer;transition:transform .15s}
-#ownSheet .ob:active{transform:scale(.92)}
-#ownSheet .ob img{position:absolute;display:block}
-#ownEd{left:calc(126*var(--u))}#ownEd img{left:calc(10.2*var(--u));top:calc(10.2*var(--u));width:calc(28.6*var(--u));height:calc(28.7*var(--u))}
-#ownDl{left:calc(227.5*var(--u))}#ownDl img{left:calc(10.9*var(--u));top:calc(5.5*var(--u));width:calc(27.8*var(--u));height:calc(36.5*var(--u))}
-#ownSheet .ol{position:absolute;top:calc(152.5*var(--u));text-align:center;font-weight:500;font-size:calc(11*var(--u));line-height:calc(13*var(--u));cursor:pointer;white-space:nowrap}
-#ownLe{left:calc(114*var(--u));width:calc(71*var(--u))}#ownLd{left:calc(215*var(--u));width:calc(73*var(--u));color:#ff3535}
+/* ---------- Opciones del botón ⋯ (VIDEO PROPIO): solo Editar / Borrar ---------- */
+#omSheet{position:absolute;left:0;top:calc(100% - 290*var(--u));width:100%;bottom:0;background:#050412;border-radius:calc(25*var(--u)) calc(25*var(--u)) 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:8;color:#fff;font-family:Inter,system-ui,sans-serif}
+#omSheet .h{position:absolute;left:0;right:0;top:calc(22*var(--u));text-align:center;font-weight:600;font-size:calc(20*var(--u));line-height:calc(24*var(--u))}
+#omSheet .ob{position:absolute;top:calc(104*var(--u));width:calc(110*var(--u));display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#fff}
+#omSheet .ob:active{opacity:.6}
+#omSheet .ob.ed{left:calc(91*var(--u))}#omSheet .ob.rd{left:calc(201*var(--u));color:#ff2d2d}
+#omSheet .ob i{display:flex;align-items:center;justify-content:center;width:calc(52*var(--u));height:calc(52*var(--u));border-radius:50%;border:calc(2*var(--u)) solid currentColor;box-sizing:border-box}
+#omSheet .ob svg{width:calc(26*var(--u));height:calc(26*var(--u));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#omSheet .ob span{margin-top:calc(10*var(--u));font-weight:700;font-size:calc(12*var(--u));line-height:calc(15*var(--u));white-space:nowrap}
+#menu.om #ownSheet{transform:translateY(105%)!important}#menu.om #omSheet{transform:none}
 /* ---------- Editar embed (Menu Inicio_Vertical_VIDEO PROPIO_OPCIONES EDITAR): tarjeta sobre fondo desenfocado ---------- */
-#edm{display:none;position:absolute;inset:0;z-index:12;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:rgba(5,4,18,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#fff;font-family:"Lexend Local","Lexend",system-ui,sans-serif;letter-spacing:-0.02em}
+#edm{display:none;position:absolute;inset:0;z-index:60;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:rgba(5,4,18,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);color:#fff;font-family:"Lexend Local","Lexend",system-ui,sans-serif;letter-spacing:-0.02em}
 #edm::-webkit-scrollbar{display:none}
-#menu.edm #edm{display:block;animation:in .2s ease-out}
+#edm.on{display:block;animation:in .2s ease-out}
 #edm .edc{position:relative;margin:calc(287*var(--u)) calc(6*var(--u)) 0;height:calc(373*var(--u));padding:calc(22*var(--u)) calc(43*var(--u)) 0 calc(34*var(--u));border:1px solid rgba(255,255,255,.85);border-radius:calc(30*var(--u));background:#050412}
 #edm.noth .edc{height:calc(212*var(--u))}
 #edm .edl{display:block;font-weight:400;font-size:calc(20*var(--u));line-height:calc(24*var(--u))}
@@ -381,6 +403,24 @@ html.light #detail .dsh{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0
 #opSheet .h,#mnSheet .h{position:absolute;left:calc(43*var(--u));top:calc(34*var(--u));font-weight:800;font-size:calc(24*var(--u));line-height:calc(29*var(--u))}
 #opSheet .o,#mnSheet .o{position:absolute;left:calc(20*var(--u));font-weight:500;font-size:calc(20*var(--u));line-height:calc(24*var(--u));cursor:pointer;padding:calc(6*var(--u)) calc(40*var(--u)) calc(6*var(--u)) 0;white-space:nowrap}
 #opSheet .o:active,#mnSheet .o:active{opacity:.6}
+
+/* ---------- Velocidad (fila dentro de las Opciones de cada pantalla) ---------- */
+.spr{box-sizing:border-box;position:absolute;left:calc(20*var(--u));right:calc(20*var(--u));height:calc(36*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));z-index:2;color:#fff}
+.spl{font-weight:500;font-size:calc(20*var(--u));line-height:calc(24*var(--u));white-space:nowrap}
+.spc{display:flex;flex:1;min-width:0;background:rgba(217,217,217,.18);border-radius:calc(5*var(--u));padding:calc(3*var(--u))}
+.spc b{flex:1;text-align:center;font-weight:500;font-size:calc(12*var(--u));line-height:calc(26*var(--u));border-radius:calc(4*var(--u));cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none}
+.spc b.on{background:rgba(217,217,217,.4)}
+.spc b:active{opacity:.6}
+
+/* ---------- Opciones: filas con icono (Figma) ---------- */
+body #mnSheet .o,body #ownSheet .o,body #opSheet .o,body #dtSheet .o{position:absolute;left:calc(20*var(--u));font-weight:500;font-size:calc(18*var(--u));line-height:calc(24*var(--u));cursor:pointer;padding:calc(6*var(--u)) calc(30*var(--u)) calc(6*var(--u)) calc(36*var(--u));white-space:nowrap;color:#fff}
+body #mnSheet .o::before,body #ownSheet .o::before,body #opSheet .o::before,body #dtSheet .o::before,.spr::before{content:"";position:absolute;left:0;top:calc(4*var(--u));width:calc(28*var(--u));height:calc(28*var(--u));background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.o.rd{color:#ff5b5b!important}
+.o.i-copy{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M19%203h-4.18C14.4%201.84%2013.3%201%2012%201s-2.4.84-2.82%202H5c-1.1%200-2%20.9-2%202v14c0%201.1.9%202%202%202h14c1.1%200%202-.9%202-2V5c0-1.1-.9-2-2-2zm-7%200c.55%200%201%20.45%201%201s-.45%201-1%201-1-.45-1-1%20.45-1%201-1zm2%2014H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z%27%2F%3E%3C%2Fsvg%3E")}.o.i-dl{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M19%209h-4V3H9v6H5l7%207%207-7zM5%2018v2h14v-2H5z%27%2F%3E%3C%2Fsvg%3E")}.o.i-msg{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M20.317%204.3698a19.7913%2019.7913%200%2000-4.8851-1.5152.0741.0741%200%2000-.0785.0371c-.211.3753-.4447.8648-.6083%201.2495-1.8447-.2762-3.68-.2762-5.4868%200-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077%200%2000-.0785-.037%2019.7363%2019.7363%200%2000-4.8852%201.515.0699.0699%200%2000-.0321.0277C.5334%209.0458-.319%2013.5799.0992%2018.0578a.0824.0824%200%2000.0312.0561c2.0528%201.5076%204.0413%202.4228%205.9929%203.0294a.0777.0777%200%2000.0842-.0276c.4616-.6304.8731-1.2952%201.226-1.9942a.076.076%200%2000-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077%200%2001-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743%200%2001.0776-.0105c3.9278%201.7933%208.18%201.7933%2012.0614%200a.0739.0739%200%2001.0785.0095c.1202.099.246.1981.3728.2924a.077.077%200%2001-.0066.1276%2012.2986%2012.2986%200%2001-1.873.8914.0766.0766%200%2000-.0407.1067c.3604.698.7719%201.3628%201.225%201.9932a.076.076%200%2000.0842.0286c1.961-.6067%203.9495-1.5219%206.0023-3.0294a.077.077%200%2000.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061%200%2000-.0312-.0286zM8.02%2015.3312c-1.1825%200-2.1569-1.0857-2.1569-2.419%200-1.3332.9555-2.4189%202.157-2.4189%201.2108%200%202.1757%201.0952%202.1568%202.419%200%201.3332-.9555%202.4189-2.1569%202.4189zm7.9748%200c-1.1825%200-2.1569-1.0857-2.1569-2.419%200-1.3332.9554-2.4189%202.1569-2.4189%201.2108%200%202.1757%201.0952%202.1568%202.419%200%201.3332-.946%202.4189-2.1568%202.4189Z%27%2F%3E%3C%2Fsvg%3E")}.o.i-eye{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%204.5C7%204.5%202.73%207.61%201%2012c1.73%204.39%206%207.5%2011%207.5s9.27-3.11%2011-7.5c-1.73-4.39-6-7.5-11-7.5zM12%2017c-2.76%200-5-2.24-5-5s2.24-5%205-5%205%202.24%205%205-2.24%205-5%205zm0-8c-1.66%200-3%201.34-3%203s1.34%203%203%203%203-1.34%203-3-1.34-3-3-3z%27%2F%3E%3C%2Fsvg%3E")}.o.i-star{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%2017.27L18.18%2021l-1.64-7.03L22%209.24l-7.19-.61L12%202%209.19%208.63%202%209.24l5.46%204.73L5.82%2021z%27%2F%3E%3C%2Fsvg%3E")}.o.i-warn{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%205.99L19.53%2019H4.47L12%205.99M12%202L1%2021h22L12%202zm1%2014h-2v2h2v-2zm0-6h-2v4h2v-4z%27%2F%3E%3C%2Fsvg%3E")}.o.i-edit{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202a10%2010%200%20100%2020%2010%2010%200%20000-20zM7%2013.3a1.3%201.3%200%20110-2.6%201.3%201.3%200%20010%202.6zm5%200a1.3%201.3%200%20110-2.6%201.3%201.3%200%20010%202.6zm5%200a1.3%201.3%200%20110-2.6%201.3%201.3%200%20010%202.6z%27%2F%3E%3C%2Fsvg%3E")}.o.i-del{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%2019c0%201.1.9%202%202%202h8c1.1%200%202-.9%202-2V7H6v12zM19%204h-3.5l-1-1h-5l-1%201H5v2h14V4z%27%2F%3E%3C%2Fsvg%3E")}
+.spr{--ic:url("data:image/png;base64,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");left:calc(20*var(--u))!important;right:calc(4*var(--u))!important;padding-left:calc(36*var(--u))}
+.spr::before{top:calc(4*var(--u))}
+.spl{font-size:calc(18*var(--u))!important}
+.spc b{font-size:calc(12*var(--u))}
 
 /* ---------- botón + (Group 6) en la lista ---------- */
 #plus{position:absolute;left:calc(176*var(--u));bottom:calc(26*var(--u));width:calc(61*var(--u));height:calc(60*var(--u));border-radius:50%;background:#d9d9d9;cursor:pointer;z-index:4;box-shadow:0 calc(4*var(--u)) calc(14*var(--u)) rgba(0,0,0,.35)}
@@ -559,7 +599,8 @@ html:not(.light) .bar{--navbg:#fff}   /* modo oscuro: botones blancos */
 #acOut{position:absolute;left:calc(260*var(--u));top:calc(133*var(--u));width:calc(123*var(--u));height:calc(38*var(--u));border-radius:calc(11*var(--u));background:#d9d9d9;color:#000;text-align:center;font:700 calc(16*var(--u))/calc(38*var(--u)) Inter,system-ui,sans-serif;cursor:pointer;transition:transform .15s,filter .15s}
 #acOut:active{transform:scale(.95);filter:brightness(.9)}
 .st{position:absolute;top:calc(178*var(--u));text-align:center;font:700 calc(16*var(--u))/1.2 Inter,system-ui,sans-serif;white-space:pre-line}
-#stA{left:calc(33*var(--u));width:calc(75*var(--u))}#stS{left:calc(156*var(--u));width:calc(94*var(--u))}#stL{left:calc(298*var(--u));width:calc(46*var(--u))}
+#stF{left:calc(22*var(--u));width:calc(90*var(--u))}#stS{left:calc(123*var(--u));width:calc(94*var(--u))}#stA{left:calc(238*var(--u));width:calc(75*var(--u))}#stL{left:calc(341*var(--u));width:calc(46*var(--u))}
+#account.other #stF{left:calc(19*var(--u))}#account.other #stS{left:calc(151*var(--u))}#account.other #stL{left:calc(263*var(--u))}
 #acGrid{position:absolute;left:calc(27*var(--u));top:calc(288.7*var(--u));width:calc(358*var(--u));display:grid;grid-template-columns:calc(175.93*var(--u)) calc(175.93*var(--u));column-gap:calc(4*var(--u));row-gap:calc(14.3*var(--u))}
 #acGrid .card{width:calc(175.93*var(--u));height:calc(158.48*var(--u))}
 #acGrid .card .im{width:calc(175.93*var(--u));height:calc(126.2*var(--u))}
@@ -637,12 +678,11 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 .st{cursor:pointer}.st:active{opacity:.6}
 #account.other #stA{visibility:hidden;pointer-events:none}   /* en cuentas ajenas solo se ven los seguidores */
 #social .back{left:calc(6*var(--u));top:calc(6*var(--u))}
-#scTabs{position:absolute;left:calc(44*var(--u));top:calc(126*var(--u));display:flex;gap:calc(10*var(--u))}
-#social.other #scTabs{display:none}
-#scTabs b{padding:0 calc(16*var(--u));height:calc(30*var(--u));border-radius:calc(8*var(--u));font:600 calc(16*var(--u))/calc(30*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
+#scTabs{position:absolute;left:calc(26*var(--u));top:calc(126*var(--u));display:flex;gap:calc(10*var(--u))}
+#social.other #scTabs b[data-s="friends"]{display:none}   /* en cuentas ajenas no hay Amigues, pero sí Siguiendo y Seguidores */
+#scTabs b{padding:0 calc(12*var(--u));height:calc(30*var(--u));border-radius:calc(8*var(--u));font:600 calc(16*var(--u))/calc(30*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
 #scTabs b.on{background:rgba(217,217,217,.25)}
 #scList{position:absolute;left:calc(26*var(--u));top:calc(172*var(--u));right:0;bottom:calc(110*var(--u));overflow-y:auto;scrollbar-width:none}
-#social.other #scList{top:calc(130*var(--u))}
 #scList::-webkit-scrollbar{display:none}
 #scMsg{position:absolute;left:calc(30*var(--u));width:calc(353*var(--u));top:calc(356*var(--u));text-align:center;font:400 calc(20*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif;white-space:pre-line;display:none}
 #scMsg b{font-weight:700}
@@ -921,6 +961,8 @@ html.light #detail .dsh{box-shadow:none}
 </head>
 <body>
 <div id="app">
+  <div id="sgScrim"></div>
+  <div id="sgSheet"><div class="st"><div class="sn" id="sgN"></div><div class="sa" id="sgA"></div></div><img id="sgI" alt=""></div>
 
   <!-- Pantalla de carga al inicio -->
   <section id="splash" class="screen on"><img src="img/logo.png" alt=""></section>
@@ -928,17 +970,15 @@ html.light #detail .dsh{box-shadow:none}
   <!-- Menu Inicio_Vertical (FYP de embeds random) -->
   <section id="menu" class="screen bg-main" data-tabs="emb" data-bar="">
     <div id="mnScrim"></div>
-    <div id="mnSheet"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o" id="mnDl" style="top:calc(90*var(--u))">Descargar video</div><div class="o" id="mnMsg" style="top:calc(147*var(--u))">Ir al mensaje original</div><div class="o" id="mnIg" style="top:calc(204*var(--u))">Ignorar embed</div></div>
+    <div id="mnSheet" style="top:calc(100% - 456*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-copy" id="mnCp" style="top:calc(84*var(--u))">Copiar enlace</div><div class="o i-dl" id="mnDl" style="top:calc(134*var(--u))">Descargar video</div><div class="o i-msg" id="mnMsg" style="top:calc(184*var(--u))">Ir al mensaje original</div><div class="o i-eye" id="mnIg" style="top:calc(284*var(--u))">Ignorar embed</div><div class="o i-star" id="mnFv" style="top:calc(334*var(--u))">Añadir a favorito</div><div class="o i-warn" id="mnRp" style="top:calc(384*var(--u))">Reportar embed</div></div>
     <div id="ownScrim"></div>
-    <div id="ownSheet"><div class="h">Opciones</div>
-      <div class="ob" id="ownEd"><img src="img/editar.png" alt=""></div><div class="ol" id="ownLe">Editar embed</div>
-      <div class="ob" id="ownDl"><img src="img/borrar.png" alt=""></div><div class="ol" id="ownLd">Borrar embed</div>
-    </div>
+    <div id="ownSheet" style="top:calc(100% - 556*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-edit" id="ownEd" style="top:calc(84*var(--u))">Editar embed</div><div class="o i-copy" id="ownCp" style="top:calc(134*var(--u))">Copiar enlace</div><div class="o i-dl" id="ownDl" style="top:calc(184*var(--u))">Descargar video</div><div class="o i-msg" id="ownMsg" style="top:calc(234*var(--u))">Ir al mensaje original</div><div class="o i-eye" id="ownIg" style="top:calc(334*var(--u))">Ignorar embed</div><div class="o i-star" id="ownFv" style="top:calc(384*var(--u))">Añadir a favorito</div><div class="o i-warn" id="ownRp" style="top:calc(434*var(--u))">Reportar embed</div><div class="o i-del rd" id="ownLd" style="top:calc(484*var(--u))">Borrar embed</div></div>
+    <div id="omSheet"><div class="h">Opciones</div><div class="ob ed" id="omEd"><i><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><span>Editar embed</span></div><div class="ob rd" id="omLd"><i><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></i><span id="omLb">Borrar embed</span></div></div>
     <div id="edm"><div class="edc">
       <label class="edl" for="edName">Modificar nombre</label>
       <input class="edi" id="edName" maxlength="200" spellcheck="false" autocomplete="off">
       <label class="edl m2" for="edTags">Agregar tags (separar por coma)</label>
-      <input class="edi" id="edTags" maxlength="120" spellcheck="false" autocomplete="off">
+      <input class="edi" id="edTags" maxlength="400" placeholder="mv, [Canción](https://music.youtube.com/watch?v=...)" spellcheck="false" autocomplete="off">
       <div class="edth">
         <div class="edl m3">Cambiar miniatura</div>
         <div class="edch"><b id="edMt" class="on">Tiempo</b><b id="edMf">Fotogramas</b></div>
@@ -964,7 +1004,7 @@ html.light #detail .dsh{box-shadow:none}
         <img class="xi" id="xC" src="img/comment.png" alt=""><div class="xn" id="nC">0</div>
         <img class="xi" id="xS" src="img/share.png" alt=""><div class="xn" id="nS">0</div>
       </div>
-      <div id="xUser"><img id="xAv" src="img/logo.png" alt=""><div id="xNick" class="lx" style="letter-spacing:0"></div><div id="xAt" class="lx" style="letter-spacing:0"></div><div id="xJoin"></div><div class="fbtn" id="xFb">Seguir</div></div><div id="xTags"></div>
+      <div id="xUser"><img id="xAv" src="img/logo.png" alt=""><div id="xNick" class="lx" style="letter-spacing:0"></div><div id="xAt" class="lx" style="letter-spacing:0"></div><div id="xJoin"></div><div class="fbtn" id="xFb">Seguir</div></div><div id="xTags"></div><div class="songp" id="xSong"></div>
     </div></div>
   </section>
 
@@ -988,7 +1028,8 @@ html.light #detail .dsh{box-shadow:none}
       <img id="acAv" src="img/logo.png" alt=""><div id="acAvHQ" class="hq"></div>
       <div id="acNick" class="lx"></div><div id="acAt" class="lx"></div><div id="acJoin"></div>
       <div id="acOut">Cerrar sesión</div>
-      <div class="st" id="stA">Amigues:
+      <div class="st" id="stF">Siguiendo:
+-</div><div class="st" id="stA">Amigues:
 -</div><div class="st" id="stS">Seguidores:
 -</div><div class="st" id="stL">Likes:
 -</div>
@@ -1078,6 +1119,7 @@ html.light #detail .dsh{box-shadow:none}
           <div class="fbtn" id="dFb">Seguir</div>
         </div>
         <div id="dTags"></div>
+        <div class="songp" id="dSong"></div>
         <div class="dacts">
           <div class="act a1" id="dOpen"><img src="img/discord.png" alt=""><div>Mensaje original</div></div>
           <div class="act a2" id="dDl"><img src="img/download.png" alt=""><div id="dDlTx">Descargar vídeo</div></div>
@@ -1087,7 +1129,7 @@ html.light #detail .dsh{box-shadow:none}
       </div>
     </div></div>
     <div id="dtScrim"></div>
-    <div id="dtSheet"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o" id="dtDl" style="top:calc(90*var(--u))">Descargar video</div><div class="o" id="dtLow" style="top:calc(147*var(--u))">Cargar vídeo en menor calidad</div><div class="o" id="dtMsg" style="top:calc(205*var(--u))">Ir al mensaje original</div></div>
+    <div id="dtSheet" style="top:calc(100% - 406*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-edit" id="dtEd" style="top:calc(84*var(--u));display:none">Editar embed</div><div class="o i-copy" id="dtCp" style="top:calc(84*var(--u))">Copiar enlace</div><div class="o i-dl" id="dtDl" style="top:calc(134*var(--u))">Descargar video</div><div class="o i-msg" id="dtMsg" style="top:calc(184*var(--u))">Ir al mensaje original</div><div class="o i-star" id="dtFv" style="top:calc(284*var(--u))">Añadir a favorito</div><div class="o i-warn" id="dtRp" style="top:calc(334*var(--u))">Reportar embed</div></div>
     <div id="dAdd" role="button" aria-label="Agregar embed al comentario"></div>
     <div class="fade top" style="background:var(--navy)"></div>
     <div class="fade bot" id="dFadeB" style="background:var(--navy)"></div>
@@ -1113,7 +1155,7 @@ html.light #detail .dsh{box-shadow:none}
     <div class="track" id="pTrack"><div class="fill" id="pFill"></div></div>
     <div id="plDots"><i></i><i></i><i></i></div>
     <div id="opScrim"></div>
-    <div id="opSheet"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o" id="opDl" style="top:calc(90*var(--u))">Descargar video</div><div class="o" id="opLow" style="top:calc(147*var(--u))">Cargar vídeo en menor calidad</div><div class="o" id="opMsg" style="top:calc(205*var(--u))">Ir al mensaje original</div></div>
+    <div id="opSheet" style="top:calc(100% - 406*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-edit" id="opEd" style="top:calc(84*var(--u));display:none">Editar embed</div><div class="o i-copy" id="opCp" style="top:calc(84*var(--u))">Copiar enlace</div><div class="o i-dl" id="opDl" style="top:calc(134*var(--u))">Descargar video</div><div class="o i-msg" id="opMsg" style="top:calc(184*var(--u))">Ir al mensaje original</div><div class="o i-star" id="opFv" style="top:calc(284*var(--u))">Añadir a favorito</div><div class="o i-warn" id="opRp" style="top:calc(334*var(--u))">Reportar embed</div></div>
     <div class="tm lx l" id="pCur">0:00</div>
     <div class="tm lx r" id="pDur">0:00</div>
   </section>
@@ -1130,7 +1172,7 @@ html.light #detail .dsh{box-shadow:none}
       <div id="cFn"></div><input type="file" id="cFile" accept="video/*" hidden="">
     </div>
     <div id="cIA"><i></i>Mierd-IA (hecho con inteligencia artificial)</div>
-    <input id="cTg" maxlength="120" placeholder="Más tags (ej: Semi-IA, Meme)" spellcheck="false" autocomplete="off">
+    <input id="cTg" maxlength="400" placeholder="Más tags (ej: Semi-IA, [Canción](enlace))" spellcheck="false" autocomplete="off">
     <div class="cbtn lx" id="cDel" style="letter-spacing:0">BORRAR</div>
     <div class="cbtn lx off" id="cPub" style="letter-spacing:0">PUBLICAR</div>
   </section>
@@ -1218,7 +1260,7 @@ html.light #detail .dsh{box-shadow:none}
   <section id="social" class="screen bg-main" data-bar="">
     <div class="back flat" data-back=""></div>
     <div class="hd lx" id="scTitle">Seguidores</div>
-    <div id="scTabs"><b data-s="friends">Amigues</b><b data-s="followers" class="on">Seguidores</b></div>
+    <div id="scTabs"><b data-s="following">Siguiendo</b><b data-s="followers" class="on">Seguidores</b><b data-s="friends">Amigues</b></div>
     <div id="scList"></div>
     <div id="scMsg"></div>
   </section>
@@ -1299,6 +1341,28 @@ html.light #detail .dsh{box-shadow:none}
 #dlChip.on{display:flex}
 #player .err{pointer-events:auto;cursor:pointer}
 #player .err small{display:block;font-size:calc(14*var(--u));opacity:.8;margin-top:calc(6*var(--u))}
+
+/* ===== Canción: tarjeta (miniatura + título + artista) y hoja inferior al tocarla ===== */
+.songp{display:block;min-height:0;padding:calc(12*var(--u)) calc(12*var(--u)) calc(14*var(--u));border-radius:calc(30*var(--u));background:linear-gradient(180deg,#1f9a2b 0%,#0b5f14 100%)}
+.songp img{display:block;width:auto;height:auto;max-width:calc(176*var(--u));max-height:calc(176*var(--u));border-radius:calc(18*var(--u));object-fit:contain;background:transparent}
+.songp .st{margin-top:calc(8*var(--u));text-align:center}
+.songp .sn{font-weight:600}
+#xSong{position:relative;bottom:auto;margin:calc(14*var(--u)) calc(14*var(--u)) calc(20*var(--u));width:auto}
+#dSong{margin-top:calc(14*var(--u))}
+#sgScrim{position:absolute;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+#sgSheet{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;min-height:calc(250*var(--u));padding:calc(26*var(--u)) calc(14*var(--u)) calc(34*var(--u)) calc(12*var(--u));border-radius:calc(30*var(--u)) calc(30*var(--u)) 0 0;background:linear-gradient(180deg,#1f9a2b 0%,#0b5f14 100%);display:flex;gap:calc(12*var(--u));align-items:flex-start;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:91;touch-action:none;-webkit-user-select:none;user-select:none}
+#sgSheet.drag{transition:none}
+#sgSheet::before{content:"";position:absolute;left:50%;top:calc(8*var(--u));width:calc(44*var(--u));height:calc(5*var(--u));margin-left:calc(-22*var(--u));border-radius:calc(5*var(--u));background:rgba(255,255,255,.35)}
+#sgSheet #sgI,#sgSheet #sgN{cursor:pointer}
+#sgSheet .st{flex:1 1 auto;min-width:0;padding-top:calc(6*var(--u))}
+#sgSheet .sn{font-weight:600;font-size:calc(17*var(--u));line-height:calc(21*var(--u));color:#d4ff8f;overflow-wrap:anywhere}
+#sgSheet .sa{margin-top:calc(6*var(--u));font-weight:400;font-size:calc(16*var(--u));line-height:calc(20*var(--u));color:#aef2a6;overflow-wrap:anywhere}
+#sgSheet img{flex:none;display:block;width:auto;height:auto;max-width:calc(176*var(--u));max-height:calc(190*var(--u));border-radius:calc(18*var(--u));object-fit:contain;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(0,0,0,.35)}
+#app.sg #sgScrim{opacity:1;pointer-events:auto}
+#app.sg #sgSheet{transform:none}
+
+/* la miniatura se oculta cuando el video ya se reproduce (si el video es más angosto que el recuadro no se asoma nada detrás) */
+#detail .vbox.vplay #dThumb,#kThumbBox.vplay #kThumb{visibility:hidden}
 </style>
 <div id="shOv"><div id="shBox"><img id="shIc" src="img/share.png" alt=""><div id="shTitle">Compartir</div><div id="shGrid"></div></div></div>
 <div id="rpOv"><div id="rpBox"><div id="rpT">Reportar</div><div class="rpL" style="top:calc(54*var(--u))">Selecciona</div><div id="rpSel"><div id="rpSelTx">Elige un problema...</div><i id="rpArrow"></i></div><div class="rpL" style="top:calc(112*var(--u))">o Escriba aquí</div><input id="rpMsg" type="text" maxlength="300" placeholder="Escriba su problema" autocomplete="off"><button id="rpSend" type="button">Enviar reporte</button><div id="rpList"></div></div></div>
@@ -1468,12 +1532,13 @@ function navMark() {   // resalta el botón de la barra de la pantalla actual
     document.querySelectorAll(".bar b[data-g]").forEach(b => b.classList.toggle("cur", b.dataset.g === g)); } catch (e) {}
 }
 function goBack() {
+  if ($("app").classList.contains("sg")) { sgClose(); return true; }
   if (rpOn) { rpClose(); return true; }
   if (shCtx) { shClose(); return true; }
   if (current === "zoom") { zmExit(false); return true; }   // zoom del embed -> Menu Inicio_Vertical
   if (current === "crop") { crClose(); return true; }   // recortar foto/banner -> Configuración (sin guardar)
   if (current === "list" && pickMode) { exitPick(); show(stack.pop() || "comments", false); return true; }
-  if (current === "menu" && $("menu").classList.contains("edm")) { edClose(); return true; }   // cierra solo el editor y deja las Opciones
+  if ($("edm").classList.contains("on")) { edClose(); return true; }   // cierra solo el editor y deja las Opciones
   if (current === "menu" && ($("menu").classList.contains("hold") || $("menu").classList.contains("ownop"))) { holdOff(); return true; }
   if (current === "social") {   // vuelve a la cuenta de la que vino (se vuelve a pintar: pudo cambiar al entrar a un perfil desde la lista)
     const o = scOwner; if (stack[stack.length - 1] === "account") { stack.pop(); openAccount(true, o); } else show(stack.pop() || "account", false);
@@ -1561,16 +1626,126 @@ function setThumb(img, it, now) {   // now=true: sin esperar a que se vea (imág
   if (!img) return;
   if (!it || it.id == null) { img.dispatchEvent(new Event("nomedia")); return; }
   const my = img._tk = (img._tk || 0) + 1;
+  if (img._tid !== it.id) { img._tid = it.id; img.removeAttribute("src"); img.classList.remove("ok"); }   // otro embed: fuera la miniatura vieja
   img.onload = () => img.classList.add("ok"); img.onerror = () => img.dispatchEvent(new Event("nomedia"));
   img._go = () => thumbOf(it).then(u => { if (img._tk === my) img.src = u; }, () => { if (img._tk === my) img.dispatchEvent(new Event("nomedia")); });
   if (thumbIO && !now) thumbIO.observe(img); else img._go();
 }
-function tagBox(it, tap) {   // una pastilla por tag ("IA" se muestra como "Tag IA")
+/* Tag "canción": se escribe [Canción](https://music.youtube.com/watch?v=...) y se muestra como pastilla que abre el enlace */
+/* El servidor recorta cada tag a 24 caracteres, y un enlace no cabe. Por eso la canción se guarda como "cancion:ID" (ID del video, 11 caracteres)
+   y aquí se vuelve a armar el enlace de YouTube Music. Lo que se escribe sigue siendo [Canción](enlace). */
+function songTag(t) {
+  t = String(t || "").trim();
+  let m = /^cancion:([\w-]{6,20})$/i.exec(t);
+  if (m) return { label: "Canción", url: "https://music.youtube.com/watch?v=" + m[1], id: m[1] };
+  m = /^\[([^\]]*)\]\(\s*(https?:\/\/[^\s)]+)\s*\)$/i.exec(t);
+  if (m) return { label: m[1].trim() || "Canción", url: m[2], id: songId(m[2]) };
+  m = /^\[([^\]]*)\]\(\s*([\w-]{11})\s*\)$/.exec(t);   // [Canción](pu21o4LGtKs): solo el ID del video
+  return m ? { label: m[1].trim() || "Canción", url: "https://music.youtube.com/watch?v=" + m[2], id: m[2] } : null;
+}
+const songCompact = t => { const s = songTag(t); return s && s.id ? "cancion:" + s.id : t; };      // [Canción](enlace) -> cancion:ID (lo que se guarda)
+const songExpand = t => { const s = songTag(t); return s && s.id ? "[Canción](" + s.url + ")" : t; };   // cancion:ID -> [Canción](enlace) (lo que se edita)
+/* separa los tags por coma sin romper los enlaces: "mv, [Canción](https://...)" -> ["mv", "[Canción](https://...)"] */
+function splitTags(str) {
+  const out = []; let cur = "", dep = 0;
+  for (const ch of String(str || "")) {
+    if (ch === "[" || ch === "(") dep++; else if ((ch === "]" || ch === ")") && dep > 0) dep--;
+    if (ch === "," && dep === 0) { out.push(cur); cur = ""; } else cur += ch;
+  }
+  out.push(cur);
+  return out.map(x => songCompact(x.trim())).filter(Boolean);
+}
+/* Panel de canción: la portada sale del ID del video de YouTube Music (watch?v=ID); título y artista, del oEmbed de YouTube
+   (directo o, si el navegador lo bloquea, por el bot en /api/song). */
+const SONG_CACHE = new Map();
+function songId(url) {
+  try { const u = new URL(url); if (/(^|\.)youtu\.be$/i.test(u.hostname)) return u.pathname.slice(1).split("/")[0] || ""; if (/(^|\.)youtube\.com$/i.test(u.hostname)) return u.searchParams.get("v") || ""; } catch (e) {}
+  return "";
+}
+function songMeta(id) {
+  if (SONG_CACHE.has(id)) return SONG_CACHE.get(id);
+  const clean = j => ({ title: String(j.title || "").trim(), artist: String(j.author_name || j.artist || "").replace(/\s+-\s+Topic$/i, "").replace(/VEVO$/i, "").trim() });
+  const p = (async () => {
+    try {
+      const r = await fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id));
+      if (r.ok) return clean(await r.json());
+    } catch (e) {}
+    const j = await Bot.songInfo(id); return clean(j);
+  })();
+  SONG_CACHE.set(id, p); p.catch(() => SONG_CACHE.delete(id));
+  return p;
+}
+/* miniatura con su proporción real: se recortan las barras negras que YouTube añade (si el navegador no deja leer los píxeles, se usa tal cual) */
+const THUMB_CACHE = new Map();
+function songThumb(id) {
+  if (THUMB_CACHE.has(id)) return THUMB_CACHE.get(id);
+  const base = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg";
+  const p = new Promise(res => {
+    const im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = () => {
+      try {
+        const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h;
+        const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0);
+        const d = g.getImageData(0, 0, w, h).data, dark = (x, y) => { const k = (y * w + x) * 4; return d[k] + d[k + 1] + d[k + 2] < 60; };
+        const rowDark = y => { let n = 0; for (let x = 0; x < w; x += 4) if (dark(x, y)) n++; return n >= (w / 4) * 0.97; };
+        const colDark = x => { let n = 0; for (let y = 0; y < h; y += 4) if (dark(x, y)) n++; return n >= (h / 4) * 0.97; };
+        let t = 0, b = h - 1, l = 0, r = w - 1;
+        while (t < b && rowDark(t)) t++; while (b > t && rowDark(b)) b--;
+        while (l < r && colDark(l)) l++; while (r > l && colDark(r)) r--;
+        t += 1; l += 1; b -= 1; r -= 1;   // 1 px de margen para no dejar un borde oscuro
+        const cw = r - l + 1, ch = b - t + 1;
+        if (cw < 40 || ch < 40 || (cw >= w * 0.98 && ch >= h * 0.98)) { res(base); return; }
+        const o = document.createElement("canvas"); o.width = cw; o.height = ch; o.getContext("2d").drawImage(c, l, t, cw, ch, 0, 0, cw, ch);
+        res(o.toDataURL("image/jpeg", 0.92));
+      } catch (e) { res(base); }
+    };
+    im.onerror = () => res(base);
+    im.src = base;
+  });
+  THUMB_CACHE.set(id, p); return p;
+}
+/* hoja inferior de la canción (se abre al tocar la tarjeta; se cierra deslizando hacia abajo o tocando fuera) */
+let sgUrl = "", sgId = "";
+function sgOpen(sg, id, src, nm, ar) {
+  sgUrl = sg.url; sgId = id;
+  $("sgN").textContent = nm || sg.label; $("sgA").textContent = ar || "";
+  const im = $("sgI"); im.src = src || "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg";
+  const sh = $("sgSheet"); sh.classList.remove("drag"); sh.style.transform = "";
+  $("app").classList.add("sg");
+  if (!nm || !ar) songMeta(id).then(m => { if (sgId !== id) return; if (m.title) $("sgN").textContent = m.title; $("sgA").textContent = m.artist || ""; }, () => {});
+  songThumb(id).then(u => { if (sgId === id && $("app").classList.contains("sg")) im.src = u; });
+}
+function sgClose() { const sh = $("sgSheet"); sh.classList.remove("drag"); sh.style.transform = ""; $("app").classList.remove("sg"); sgId = ""; }
+$("sgScrim").addEventListener("click", sgClose);
+(() => {
+  const sh = $("sgSheet"); let y0 = 0, dy = 0, on = false, moved = false, t0 = 0, hit = false;
+  sh.addEventListener("pointerdown", e => { hit = !!(e.target.closest && e.target.closest("#sgI, #sgN")); on = true; moved = false; y0 = e.clientY; dy = 0; t0 = Date.now(); sh.classList.add("drag"); try { sh.setPointerCapture(e.pointerId); } catch (x) {} });
+  sh.addEventListener("pointermove", e => { if (!on) return; dy = Math.max(0, e.clientY - y0); if (dy > 6) moved = true; sh.style.transform = "translateY(" + dy + "px)"; });
+  const end = () => {
+    if (!on) return; on = false; sh.classList.remove("drag");
+    const fast = dy / Math.max(1, Date.now() - t0) > 0.5;
+    if (dy > sh.clientHeight * 0.25 || (fast && dy > 30)) { sgClose(); return; }
+    sh.style.transform = "";
+    if (!moved && hit && sgUrl) openExternal(sgUrl);   // un toque (sin arrastrar) en la miniatura o el título abre el video
+  };
+  sh.addEventListener("pointerup", end); sh.addEventListener("pointercancel", () => { on = false; sh.classList.remove("drag"); sh.style.transform = ""; });
+})();
+function songPanel(el) { if (el) { el.innerHTML = ""; el.onclick = null; el._song = ""; } }   // ya no hay tarjeta en la pantalla: la canción sale al tocar su tag
+function sgFromTag(sg) { const id = songId(sg.url); if (!id) { openExternal(sg.url); return; } sgOpen(sg, id, null, null, null); }
+function tagBox(it, tap) {   // una pastilla por tag ("IA" se muestra como "Tag IA"; las canciones abren YouTube Music)
   const l = (it && it.tags) || []; if (!l.length) return null;
   const b = document.createElement("div"); b.className = "tagbox";
-  l.forEach(t => { const g = document.createElement("div"); g.className = "tagia" + (t === "IA" || t === "Semi-IA" ? " ia" : ""); g.textContent = t === "IA" ? "Mierd-IA" : t;
+  l.forEach(t => {
+    const sg = songTag(t), g = document.createElement("div");
+    if (sg) {
+      g.className = "tagia song"; g.textContent = sg.label;
+      if (tap) { g.classList.add("tap"); g.onclick = ev => { ev.stopPropagation(); sgFromTag(sg); }; }
+      b.appendChild(g); return;
+    }
+    g.className = "tagia" + (t === "IA" || t === "Semi-IA" ? " ia" : ""); g.textContent = t === "IA" ? "Mierd-IA" : t;
     if (tap) { g.classList.add("tap"); g.onclick = ev => { ev.stopPropagation(); tagSearch(t); }; }
-    b.appendChild(g); });
+    b.appendChild(g);
+  });
   return b;
 }
 /* tocar un tag: va a la pestaña Buscador y deja ese tag escrito en el buscador (busca embeds con ese tag).
@@ -1613,9 +1788,9 @@ function makeCard(it) {
 /* ---------- Búsqueda por tags ----------
    El buscador ya filtra por título/usuario en el bot; aquí se suma el nombre de los tags (parcial, sin mayúsculas; "IA" también se encuentra como "Mierd-IA").
    Se arma un índice en memoria con todos los embeds (se refresca cada 2 min) y se filtra en el teléfono. */
-const tagName = t => (t === "IA" ? "Mierd-IA" : String(t));
+const tagName = t => { const sg = songTag(t); return sg ? sg.label : (t === "IA" ? "Mierd-IA" : String(t)); };
 function tagMatch(it, ql) {
-  const tags = ((it && it.tags) || []).map(t => (String(t) + " " + tagName(t)).toLowerCase());
+  const tags = ((it && it.tags) || []).map(t => (songTag(t) ? tagName(t) + " cancion canción" : String(t) + " " + tagName(t)).toLowerCase());
   if (!tags.length) return false;
   const k = ql.replace(/^(tag:|#)/, "").trim(); if (!k) return false;
   if (tags.some(t => t.includes(k))) return true;
@@ -1751,7 +1926,7 @@ function fillDetail(it, d) {
   fbSet("dFb", uidOf(d, it));
   $("dOpen").style.display = d.message_url ? "" : "none";
   $("dCopy").style.display = d.content != null || d.message_url ? "" : "none";
-  { const t = $("dTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }, true); if (tb) t.appendChild(tb); }
+  { const t = $("dTags"); t.innerHTML = ""; const tg = (d.tags && d.tags.length ? d.tags : it.tags) || [], tb = tagBox({ tags: tg }, true); if (tb) t.appendChild(tb); songPanel($("dSong"), tg); }
   media = d.media || null;
   $("dDlTx").textContent = media && media.isImage ? "Descargar imagen" : "Descargar vídeo";
   if (media && media.isImage) { it.isImage = true; dvStop(); $("detail").classList.add("dimg"); }
@@ -2060,8 +2235,40 @@ $("dVideo").onclick = () => { if (dtLP) { dtLP = false; return; } openPlayer(); 
   box.addEventListener("contextmenu", e => e.preventDefault());
   $("dtScrim").onclick = () => $("detail").classList.remove("op");
   $("dtDl").onclick = () => { $("detail").classList.remove("op"); $("dDl").onclick(); };
-  $("dtLow").onclick = () => { $("detail").classList.remove("op"); toast("Esta opción aún no está disponible"); };
-  $("dtMsg").onclick = () => { $("detail").classList.remove("op"); if (detail && detail.message_url) openExternal(detail.message_url); else toast("No hay mensaje original"); };
+    $("dtMsg").onclick = () => { $("detail").classList.remove("op"); if (detail && detail.message_url) openExternal(detail.message_url); else toast("No hay mensaje original"); };
+})();
+/* ===== Velocidad por embed: se elige en las Opciones (FYP, detalle, reproductor, zoom) y se aplica a ese embed en todas las pantallas ===== */
+const SPD_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2], SPD_TXT = ["0.5×", "0.75×", "1.0×", "1.25×", "1.5×", "2.0×"];
+const spdMap = (() => { try { return JSON.parse(localStorage.getItem("embed_speed") || "{}") || {}; } catch (e) { return {}; } })();
+const spdGet = id => { const r = spdMap[String(id)]; return SPD_RATES.includes(r) ? r : 1; };
+function spdBind(v, id) {   // todo <video> de un embed nace con su velocidad y la conserva aunque el navegador la reinicie al cargar
+  if (!v || id == null) return; v._sid = String(id);
+  const ap = () => { const r = spdGet(v._sid); try { if (v.playbackRate !== r) v.playbackRate = r; v.defaultPlaybackRate = r; } catch (e) {} };
+  ap(); ["loadedmetadata", "loadeddata", "playing"].forEach(n => v.addEventListener(n, ap));
+}
+function spdSet(id, r) {
+  if (id == null || !SPD_RATES.includes(r)) return; id = String(id);
+  if (r === 1) delete spdMap[id]; else spdMap[id] = r;
+  const ks = Object.keys(spdMap); if (ks.length > 3000) ks.slice(0, ks.length - 3000).forEach(k => delete spdMap[k]);
+  try { localStorage.setItem("embed_speed", JSON.stringify(spdMap)); } catch (e) {}
+  [F.vid, dvV, kvV, vid, Z.v].forEach(v => { if (v && v._sid === id) { try { v.playbackRate = r; v.defaultPlaybackRate = r; } catch (e) {} } });
+  spdPaint();
+}
+const SPD_SHEETS = [["mnSheet", () => F.sl && F.sl._it && F.sl._it.id, 234], ["ownSheet", () => F.sl && F.sl._it && F.sl._it.id, 284], ["opSheet", () => cur && cur.id, 234], ["dtSheet", () => cur && cur.id, 234]];
+function spdPaint() {
+  SPD_SHEETS.forEach(([sid, gid]) => { const sh = $(sid); if (!sh) return; let id = null; try { id = gid(); } catch (e) {} const r = id == null ? 1 : spdGet(id); sh.querySelectorAll(".spc b").forEach(b => b.classList.toggle("on", +b.dataset.r === r)); });
+}
+(function () {
+  SPD_SHEETS.forEach(([sid, gid, top]) => {
+    const sh = $(sid); if (!sh) return;
+    const row = document.createElement("div"); row.className = "spr"; row.style.top = "calc(" + top + "*var(--u))";
+    row.innerHTML = '<span class="spl">Velocidad</span><span class="spc">' + SPD_RATES.map((r, i) => '<b data-r="' + r + '">' + SPD_TXT[i] + '</b>').join("") + '</span>';
+    row.addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest && e.target.closest("b[data-r]"); if (!b) return; const id = gid(); if (id == null) return; spdSet(id, +b.dataset.r); });
+    row.addEventListener("pointerdown", e => e.stopPropagation());
+    sh.appendChild(row);
+  });
+  const mo = new MutationObserver(() => { spdPaint(); try { opsSync(); } catch (e) {} });
+  ["menu", "player", "detail"].forEach(i => { const el = $(i); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); });   // se repinta al abrir cualquier hoja de Opciones (F aún no existe aquí, por eso no se pinta de inmediato)
 })();
 async function openPlayer() {
   // si venimos del detalle, el reproductor continúa el mismo video desde el mismo segundo y con el mismo estado (play/pausa)
@@ -2076,7 +2283,7 @@ async function openPlayer() {
   $("player").classList.toggle("img", !!m.isImage);
   if (m.isImage) { const im = new Image(); im.src = m.url; im.onerror = () => $("pErr").style.display = "block"; im.onclick = plTap; box.appendChild(im); return; }
   const v = document.createElement("video");
-  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.autoplay = true; v.loop = true;
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.autoplay = true; v.loop = true; spdBind(v, cur.id);
   v.preload = "auto"; thumbOf(cur).then(u => { if (!v.currentTime) v.poster = u; }, () => {});
   let retried = false;
   v.onerror = async () => {
@@ -2201,7 +2408,7 @@ $("cPub").onclick = async () => {
       const up = await Bot.uploadVideo(cFile);
       link = /^https?:/i.test(up.url || "") ? up.url : ((window.APP_CONFIG && window.APP_CONFIG.API) || "") + (up.url || "");
     }
-    const r = await Bot.addEmbed({ title, url: link, publish: true, ia: $("cIA").classList.contains("on"), tags: $("cTg").value.split(",").map(t => t.trim()).filter(Boolean) });
+    const r = await Bot.addEmbed({ title, url: link, publish: true, ia: $("cIA").classList.contains("on"), tags: splitTags($("cTg").value) });
     toast("¡Embed publicado! #" + r.id);
     items = []; $("grid").innerHTML = ""; goBack(); loadList(true);
   } catch (e) { toast(errMsg(e)); }
@@ -2356,7 +2563,7 @@ $("kList").addEventListener("scroll", () => { const l = $("kList"); if (kNext &&
     drag = false; dy = 0; vy = 0; armed = false;
     if (current !== "comments" || C.classList.contains("typing") || C.classList.contains("emo")) return;
     if (t && t.closest && t.closest(SKIP)) return;
-    if (t && L.contains(t) && L.scrollTop > 0) return;
+    if (t && L.contains(t)) return;   // en la lista, tirar hacia abajo refresca (ptr); se cierra arrastrando la cabecera o el video
     armed = true; sy = y; last = y; lt = performance.now(); st = lt;
   }
   function move(y, ev) {
@@ -2525,7 +2732,6 @@ function kOpenEmbed(e) {   // embed de un comentario -> "Al clickear embed" (rep
 $("plDots").onclick = () => $("player").classList.add("op");
 $("opScrim").onclick = () => $("player").classList.remove("op");
 $("opDl").onclick = () => { $("player").classList.remove("op"); $("dDl").onclick(); };
-$("opLow").onclick = () => { $("player").classList.remove("op"); toast("Esta opción aún no está disponible"); };
 $("opMsg").onclick = () => { $("player").classList.remove("op"); if (detail && detail.message_url) openExternal(detail.message_url); else toast("No hay mensaje original"); };
 
 /* ---------- accesos ---------- */
@@ -2586,7 +2792,7 @@ async function fMore() {
   return added;
 }
 /* Tags ocultos (Ajustes -> "Ocultar tags en el FYP"). "IA" y "Mierd-IA" son el mismo tag. */
-const tgKey = t => { t = String(t).trim().toLowerCase(); return t === "mierd-ia" ? "ia" : t; };
+const tgKey = t => { if (songTag(t)) return "cancion"; t = String(t).trim().toLowerCase(); return t === "mierd-ia" ? "ia" : (t === "canción" || t === "cancion") ? "cancion" : t; };
 function fBlocked(it) { const b = S.fypBlock; if (!b || !b.length) return false; const set = new Set(b.map(tgKey)); return ((it && it.tags) || []).some(t => set.has(tgKey(t))); }
 /* Embeds ignorados: los que marcaste con "Ignorar embed" (se guardan en tu cuenta) + los de corazón roto. Se ocultan en FYP y buscador salvo con "Mostrar embeds ignorados". */
 const ignSet = () => { const s = new Set((S.ign || []).map(String)); F.dis.forEach(id => s.add(String(id))); return s; };
@@ -2746,7 +2952,7 @@ function fSlide(it) {
   d.querySelector(".f-s").onclick = () => fShare(d);
   d.querySelector(".f-f").onclick = () => fFav(d);
   if (fOwn(it)) d.classList.add("own");   // VIDEO PROPIO: aparece el icono Opciones
-  d.querySelector(".f-o").onclick = e => { e.stopPropagation(); $("menu").classList.add("ownop"); };   // abre VIDEO PROPIO_OPCIONES
+  d.querySelector(".f-o").onclick = e => { e.stopPropagation(); $("menu").classList.add("ownop", "om"); };   // abre la hoja Opciones (solo Editar / Borrar)
   return d;
 }
 /* ===== Animación del corazón (doble toque) — convertida de "corazón.xml" (Alight Motion, 1080x1920, tiempos en s) =====
@@ -2810,7 +3016,7 @@ const fCanPlay = () => !document.hidden && (current === "menu" || current === "z
 function fPlay(sl, m) {
   if (!m || !m.url || m.isImage) return;
   const v = document.createElement("video"), it = sl._it;
-  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.loop = true; v.preload = "auto"; thumbOf(it).then(u => { if (!v.currentTime) v.poster = u; }, () => {});
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.loop = true; v.preload = "auto"; spdBind(v, it.id); thumbOf(it).then(u => { if (!v.currentTime) v.poster = u; }, () => {});
   v.onplaying = () => { v.classList.add("on"); $("fProg").style.display = "block"; $("menu").classList.add("pg"); };
   v.ontimeupdate = () => { if (v.duration) { if (!fDrag) $("fProg").firstElementChild.style.width = (v.currentTime / v.duration * 100) + "%"; $("fTc").textContent = fmtTime(v.currentTime); $("fTd").textContent = fmtTime(v.duration); } };
   v.onpause = () => { sl.classList.add("paused"); $("menu").classList.add("ps"); }; v.onplay = () => { sl.classList.remove("paused"); $("menu").classList.remove("ps"); };
@@ -2845,7 +3051,7 @@ let fFade = () => {};
 fS.addEventListener("scroll", () => { clearTimeout(F.st); F.st = setTimeout(() => { const h = fS.clientHeight; if (!h || F.x || F.k || fBusy) return; const i = Math.round(fS.scrollTop / h); if (i !== F.idx) fActivate(i); }, 90); }, { passive: true });
 const fOwn = it => { const u = Bot.auth.user; const id = it && (it.user_id != null ? it.user_id : it.userId); return !!(u && id != null && String(id) === String(u.id)); };
 let delArm = 0;
-$("ownDl").onclick = $("ownLd").onclick = async () => {   // 1.er toque pide confirmar, 2.º toque (en 4 s) borra
+$("ownLd").onclick = async () => {   // 1.er toque pide confirmar, 2.º toque (en 4 s) borra
   const sl = F.sl; if (!sl || !fOwn(sl._it)) return;
   if (Date.now() > delArm) { delArm = Date.now() + 4000; $("ownLd").textContent = "Toca otra vez"; return; }
   holdOff();
@@ -2891,17 +3097,20 @@ function edSet(ev) {
   ED.p = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)); edUi(); edBubble();
 }
 function edClose() {
-  $("menu").classList.remove("edm"); ED.tok++; ED.run = false; ED.q = []; ED.pend = null; ED.drag = false;
+  $("edm").classList.remove("on"); ED.tok++; ED.run = false; ED.q = []; ED.pend = null; ED.drag = false;
   if (ED.v) { try { ED.v.pause(); ED.v.removeAttribute("src"); ED.v.load(); } catch (e) {} ED.v = null; }
   ED.sl = null; if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
-function edOpen() {
-  const sl = F.sl; if (!sl || !fOwn(sl._it)) return;
-  const it = sl._it; ED.sl = sl; ED.tok++; ED.q = []; ED.pend = null; ED.run = false; ED.dur = 0;
-  $("edName").value = it.title || ""; $("edTags").value = (it.tags || []).join(", ");
+function edOpen(src) {   // sin argumento: el embed del FYP; con un embed (detalle / reproductor): ese embed, solo si es del usuario
+  let sl = F.sl, it;
+  if (src && src.id != null) { it = src; sl = [...fS.children].find(c => c._it && String(c._it.id) === String(it.id)) || { _it: it, querySelector: () => null, appendChild() {} }; }
+  else { if (!sl) return; it = sl._it; }
+  if (!it || !fOwn(it)) return;
+  ED.sl = sl; ED.tok++; ED.q = []; ED.pend = null; ED.run = false; ED.dur = 0;
+  $("edName").value = it.title || ""; $("edTags").value = (it.tags || []).map(songExpand).join(", ");
   const f = thumbFrac(it.id); ED.p = ED.p0 = f == null ? 0.25 : f; ED.mode = "t";
   const noth = !!it.isImage; $("edm").classList.toggle("noth", noth);
-  $("edm").scrollTop = 0; $("menu").classList.add("edm");
+  $("edm").scrollTop = 0; $("edm").classList.add("on");
   edUi();
   document.querySelectorAll("#edFr canvas,#edCv").forEach(c => c.getContext("2d").clearRect(0, 0, c.width, c.height));
   if (noth) return;
@@ -2917,7 +3126,10 @@ function edOpen() {
   v.onerror = () => {};
   v.src = withKey("/api/media/" + it.id);
 }
-$("ownEd").onclick = $("ownLe").onclick = edOpen;
+$("app").appendChild($("edm"));   // capa global: se ve encima de cualquier pantalla
+$("ownEd").onclick = () => edOpen();
+$("omEd").onclick = () => edOpen();
+$("omLd").onclick = async () => { await $("ownLd").onclick(); $("omLb").textContent = delArm && Date.now() < delArm ? "Toca otra vez" : "Borrar embed"; };   // 1.er toque confirma, 2.º borra
 $("edMt").onclick = () => { ED.mode = "t"; edUi(); };
 $("edMf").onclick = () => { ED.mode = "f"; edUi(); };
 { const tr = $("edTr");
@@ -2937,9 +3149,9 @@ function edCapture() {   // JPEG del cuadro elegido (mismo tamaño que las minia
 }
 $("edOk").onclick = async () => {
   const sl = ED.sl, it = sl && sl._it, t = $("edName").value.trim(); if (!sl || !fOwn(it)) return; if (!t) return toast("Escribe un título");
-  const tags = $("edTags").value.split(",").map(x => x.trim()).filter(Boolean), changedThumb = !it.isImage && ED.dur && Math.abs(ED.p - ED.p0) > 0.0005;
+  const tags = splitTags($("edTags").value), changedThumb = !it.isImage && ED.dur && Math.abs(ED.p - ED.p0) > 0.0005;
   try {
-    const r = await Bot.editEmbed(it.id, { title: t }); it.title = r.title || t; fTitle(sl);
+    const r = await Bot.editEmbed(it.id, { title: t }); it.title = r.title || t; if (sl.querySelector(".fti")) fTitle(sl);
     const tg = await Bot.setTags(it.id, tags);
     it.tags = tg.tags || []; const old = sl.querySelector(".tagbox"); if (old) old.remove(); const nb = tagBox(it, true); if (nb) sl.appendChild(nb);
     if (changedThumb) {
@@ -2953,6 +3165,7 @@ $("edOk").onclick = async () => {
       if (typeof Bot.setThumbnail === "function") { try { await Bot.setThumbnail(it.id, { time: ED.p * ED.dur, frame: Math.round(ED.p * ED.dur * ED.fps), image: b }); } catch (e) {} }   // si bot.js algún día lo soporta
     }
     items = []; toast("Embed editado"); edClose(); holdOff();
+    if (cur && String(cur.id) === String(it.id) && detail && String(detail.id) === String(it.id)) { detail.title = it.title; detail.tags = it.tags; try { fillDetail(cur, detail); } catch (e) {} }
   }
   catch (e) { toast(errMsg(e)); }
 };
@@ -3032,7 +3245,7 @@ function fExpand() {
   $("xName").innerHTML = Bot.renderText((it.title || "SIN NOMBRE").replace(/\s+/g, " ").trim()) + '<span class="lk" id="xLess">menos</span>';
   $("xLess").onclick = fCollapse; $("fSheet").scrollTop = 0;
   $("xBy").textContent = "by " + (it.username || "User");
-  { const t = $("xTags"); t.innerHTML = ""; const tb = tagBox({ tags: (d.tags && d.tags.length ? d.tags : it.tags) || [] }, true); if (tb) t.appendChild(tb); }
+  { const t = $("xTags"); t.innerHTML = ""; const tg = (d.tags && d.tags.length ? d.tags : it.tags) || [], tb = tagBox({ tags: tg }, true); if (tb) t.appendChild(tb); songPanel($("xSong"), tg); }
   $("xH").src = s.hearted ? "img/heart_red.png" : "img/heart.png";
   $("xD").classList.toggle("on", F.dis.has(it.id)); $("nS").textContent = cnt(s.shares != null ? s.shares : it.shares); $("nD").textContent = cnt(s.dislikes != null ? s.dislikes : it.dislikes); $("nH").textContent = cnt(s.hearts != null ? s.hearts : it.hearts); $("nC").textContent = cnt(s.comments != null ? s.comments : it.comments);
   $("xAv").src = d.avatar || "img/logo.png";
@@ -3067,7 +3280,7 @@ function embedVideo(box, it) {
   box.innerHTML = "";
   if (!it || it.id == null || it.isImage) return null;
   const v = document.createElement("video");
-  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.loop = true; v.autoplay = true; v.preload = "auto"; v._id = it.id;
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.loop = true; v.autoplay = true; v.preload = "auto"; v._id = it.id; spdBind(v, it.id);
   let retried = false;
   v.onerror = async () => {   // enlace caducado: pide uno nuevo al bot (una sola vez)
     if (retried) return; retried = true;
@@ -3088,12 +3301,13 @@ function dvStart(it) {
   dvStop(); $("detail").classList.toggle("dimg", !!it.isImage);
   const v = dvV = embedVideo(box, it); if (!v) return;
   v.ontimeupdate = () => { if (!dvDrag) dvUpd(); }; v.onloadedmetadata = dvUpd; v.ondurationchange = dvUpd;
+  v.addEventListener("playing", () => { if (dvV === v) $("dVideo").classList.add("vplay"); });
   const rs = dvResume; dvResume = null;   // al volver del reproductor: mismo segundo y mismo estado
   if (rs && rs.id === it.id && rs.t > 0.05) v.addEventListener("loadedmetadata", () => { try { v.currentTime = Math.min(rs.t, Math.max(0, (v.duration || rs.t) - 0.05)); } catch (e) {} dvUpd(); }, { once: true });
   if (rs && rs.id === it.id && rs.paused) { v.autoplay = false; return; }
   embedPlay(v);
 }
-function dvStop() { embedKill(dvV); dvV = null; $("dMedia").innerHTML = ""; dvUpd(); }
+function dvStop() { embedKill(dvV); dvV = null; $("dMedia").innerHTML = ""; $("dVideo").classList.remove("vplay"); dvUpd(); }
 function dvSeek(ev) {
   const v = dvV; if (!v || !v.duration) return;
   const r = $("dvTrack").getBoundingClientRect(), p = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
@@ -3108,9 +3322,9 @@ function kvStart(it) {
   const box = $("kMedia"); if (!box || !it) return;
   if ($("comments").classList.contains("over")) { kvStop(); return; }   // sobre el FYP ya se ve el video del menú
   if (kvV && kvV._id === it.id && box.contains(kvV)) { embedPlay(kvV); return; }
-  kvStop(); kvV = embedVideo(box, it); embedPlay(kvV);
+  kvStop(); kvV = embedVideo(box, it); if (kvV) kvV.addEventListener("playing", () => { $("kThumbBox").classList.add("vplay"); }); embedPlay(kvV);
 }
-function kvStop() { embedKill(kvV); kvV = null; const b = $("kMedia"); if (b) b.innerHTML = ""; }
+function kvStop() { embedKill(kvV); kvV = null; const b = $("kMedia"); if (b) b.innerHTML = ""; const tb = $("kThumbBox"); if (tb) tb.classList.remove("vplay"); }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { if (dvV) dvV.pause(); if (kvV) kvV.pause(); }
   else { if (current === "detail") embedPlay(dvV); if (current === "comments") embedPlay(kvV); }
@@ -3119,7 +3333,8 @@ document.addEventListener("visibilitychange", () => {
 function fOnShow(id) {
   if (id === "detail") dvStart(cur); else dvStop();
   if (id === "comments") kvStart(cur); else kvStop();
-  if (id !== "menu") { $("menu").classList.remove("hold", "ownop"); if ($("menu").classList.contains("edm")) edClose(); }
+  if (id !== "menu") { $("menu").classList.remove("hold", "ownop", "om"); }
+  if (id !== "menu" && $("edm").classList.contains("on")) edClose();
   if (id === "menu" && F.k) { F.k = false; $("menu").classList.remove("k"); $("comments").classList.remove("over"); fSyncH(); fS.scrollTop = F.idx * fS.clientHeight; }
   if (id === "comments" && F.k) return;   // comentarios sobre el video: no se pausa
   if (id === "login") $("login").classList.toggle("first", !appStarted);
@@ -3146,7 +3361,7 @@ window.addEventListener("needlogin", () => { if (current !== "login") goLogin();
 let mineRun = 0;
 const gv = (o, ...k) => { for (const x of k) if (o && o[x] != null) return o[x]; };
 const num = v => v == null ? "-" : cnt(v);
-function setStats(a, sg, l) { $("stA").textContent = "Amigues:\n" + num(a); $("stS").textContent = "Seguidores:\n" + num(sg); $("stL").textContent = "Likes:\n" + num(l); }
+function setStats(a, sg, l, f) { if (arguments.length < 4 || f != null) $("stF").textContent = "Siguiendo:\n" + num(f); $("stA").textContent = "Amigues:\n" + num(a); $("stS").textContent = "Seguidores:\n" + num(sg); $("stL").textContent = "Likes:\n" + num(l); }
 let acOther = null, acRun = 0, acLikes = null;   // acLikes: likes recibidos del perfil abierto   // acOther: perfil ajeno que se está viendo (null = mi cuenta)
 let acTab = "emb", acMine = null, favRun = 0;   // pestaña de la cuenta (emb = embeds, fav = favoritos privados) y lista de embeds ya cargada
 function acGrid(list) {
@@ -3215,6 +3430,7 @@ function openAccount(nopush, other) {
     { const b = bannerOf(p, u.id); $("acBanner").style.backgroundImage = b ? "url(" + b + ")" : ""; }
     const j = p.joined_at || u.since; $("acJoin").textContent = j ? "Unido el " + dmy(j, true) : "";
     if (p.likes != null) { acLikes = p.likes; $("stL").textContent = "Likes:\n" + num(p.likes); }
+    { const fg = gv(p, "following", "following_count", "follows"); if (fg != null) $("stF").textContent = "Siguiendo:\n" + num(fg); }
     if (acOther) { acFollowUI(!!p.is_following); if (typeof p.is_following === "boolean") folSet(acOther.id, p.is_following); }
     acLocal();
     if (Array.isArray(p.embeds)) acMineSet(p.embeds); else if (!acOther) loadMine(u);
@@ -3223,7 +3439,7 @@ function openAccount(nopush, other) {
     if (run !== acRun || current !== "account") return;
     const lk = gv(r, "likes", "hearts", "likes_received", "hearts_received");
     if (lk != null) acLikes = lk;
-    setStats(gv(r, "friends", "mutuals"), gv(r, "followers"), acLikes);
+    setStats(gv(r, "friends", "mutuals"), gv(r, "followers"), acLikes, gv(r, "following", "following_count", "follows", "siguiendo"));
   }).catch(() => {});
 }
 async function loadMine(u) {
@@ -3526,7 +3742,7 @@ function openSettings() { renderSettings(); if (current !== "settings") show("se
 $("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").onclick = $("atGear").onclick = $("tpGear").onclick = $("acGear").onclick = $("dtGear").onclick = $("lgGear").onclick = openSettings;
 /* Mantener apretado el inicio (.fig: "AL DEJAR APRETADO") muestra la lupa de usuarios y el engranaje */
 let holdT, holdX = 0, holdY = 0, holdHide, holdFired = false;
-const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").classList.remove("hold"); $("menu").classList.remove("ownop"); delArm = 0; $("ownLd").textContent = "Borrar embed"; edClose(); };
+const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").classList.remove("hold"); $("menu").classList.remove("ownop", "om"); delArm = 0; $("ownLd").textContent = "Borrar embed"; $("omLb").textContent = "Borrar embed"; edClose(); };
 /* deslizar rígido tipo TikTok: el video sigue al dedo 1:1, al soltar salta SIEMPRE al embed anterior/siguiente (o vuelve),
    con una animación de duración fija. Sin inercia nativa: un gesto = un solo embed. */
 (function () {
@@ -3579,7 +3795,7 @@ const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").c
     snapTo((anim ? tgt : Math.round(fS.scrollTop / H())) + (e.deltaY > 0 ? 1 : -1), 300);
   }, { passive: false });
 })();
-fS.addEventListener("pointerdown", e => { holdOff(); holdFired = false; if (F.x || F.k) return; holdX = e.clientX; holdY = e.clientY; holdT = setTimeout(() => { holdFired = true; const ig = $("mnIg"), sl = F.sl; if (ig) ig.textContent = sl && ignSet().has(String(sl._it.id)) ? "Dejar de ignorar" : "Ignorar embed"; $("menu").classList.add("hold"); }, 450); });
+fS.addEventListener("pointerdown", e => { holdOff(); holdFired = false; if (F.x || F.k) return; holdX = e.clientX; holdY = e.clientY; holdT = setTimeout(() => { holdFired = true; const ig = $("mnIg"), sl = F.sl; if (ig) ig.textContent = sl && ignSet().has(String(sl._it.id)) ? "Dejar de ignorar" : "Ignorar embed"; $("menu").classList.add(sl && fOwn(sl._it) ? "ownop" : "hold"); }, 450); });
 fS.addEventListener("pointermove", e => { if (Math.abs(e.clientX - holdX) > 10 || Math.abs(e.clientY - holdY) > 10) clearTimeout(holdT); });
 ["pointerup", "pointercancel"].forEach(ev => fS.addEventListener(ev, () => clearTimeout(holdT)));
 fS.addEventListener("click", e => { if (holdFired) { e.stopPropagation(); e.preventDefault(); holdFired = false; } }, true);
@@ -3640,7 +3856,7 @@ $("rwIgn").onclick = () => { S.showIgn = !S.showIgn; saveS(); renderSettings(); 
 let usRun = 0, usT;
 function usMsg(h) { const m = $("usMsg"); m.innerHTML = h || ""; m.style.display = h ? "block" : "none"; }
 $("lsUser").onclick = $("mnUser").onclick = $("dtUser").onclick = $("lgUser").onclick = $("acUser").onclick = () => { $("uq").value = ""; $("usList").innerHTML = ""; usMsg(""); usRun++; show("usearch"); setTimeout(() => $("uq").focus(), 250); };
-function usRow(u, p) {
+function usRow(u, p, o) {   // o.unf: en tu lista de Siguiendo el botón dice "Dejar de Seguir"
   const d = document.createElement("div"); d.className = "ur";
   d.innerHTML = '<img class="av" alt=""><div class="nk lx"></div><div class="at lx"></div><div class="jn"></div><div class="fb">Seguir</div>';
   d.querySelector(".av").src = p.avatar || "img/logo.png";
@@ -3650,7 +3866,7 @@ function usRow(u, p) {
   const fb = d.querySelector(".fb");
   if (p.is_me) fb.style.display = "none";
   else {
-    let on = !!p.is_following; const up = () => { fb.textContent = on ? "Siguiendo" : "Seguir"; }; up();
+    let on = !!p.is_following; const up = () => { fb.textContent = on ? (o && o.unf ? "Dejar de Seguir" : "Siguiendo") : "Seguir"; }; up();
     fb.onclick = async e => {
       e.stopPropagation(); const was = on; on = !on; up(); folSet(p.id, on);
       try { const r = await Bot.follow(p.id, on); if (typeof r.is_following === "boolean") { on = r.is_following; up(); } folSet(p.id, on); }
@@ -3689,17 +3905,18 @@ async function scLoad() {
   const my = ++scRun, L = $("scList"), tab = scTab; L.innerHTML = ""; scMsg("Cargando...");
   try {
     const me = Bot.auth.user || {};
-    const r = tab === "friends" ? await Bot.friends() : await Bot.followers(scOwner ? scOwner.id : me.id);
+    const oid = scOwner ? scOwner.id : me.id;
+    const r = tab === "friends" ? await Bot.friends() : tab === "following" ? await (Bot.following ? Bot.following(oid) : api("/api/users/" + oid + "/following", 2)) : await Bot.followers(oid);
     if (my !== scRun || current !== "social") return;
     const list = (r && r.items) || [];
-    if (!list.length) { scMsg(tab === "friends" ? "<b>Aún no tienes amigues</b>\nSon quienes te siguen y a quienes sigues" : "<b>Aún no hay seguidores</b>"); return; }
+    if (!list.length) { scMsg(tab === "friends" ? "<b>Aún no tienes amigues</b>\nSon quienes te siguen y a quienes sigues" : tab === "following" ? (scOwner ? "<b>Aún no sigue a nadie</b>" : "<b>Aún no sigues a nadie</b>") : "<b>Aún no hay seguidores</b>"); return; }
     scMsg("");
-    list.forEach(p => { if (me.id != null && String(p.id) === String(me.id)) p.is_me = true; L.appendChild(usRow(p, p)); });
+    list.forEach(p => { if (me.id != null && String(p.id) === String(me.id)) p.is_me = true; if (tab === "following" && !scOwner && p.is_following == null) p.is_following = true; L.appendChild(usRow(p, p, { unf: tab === "following" && !scOwner })); });
   } catch (e) { if (my === scRun) { scMsg("<b>No se pudo cargar</b>\nRevisa tu conexión e inténtalo de nuevo"); if (!e.needLogin) toast(errMsg(e)); } }
 }
 function scSetTab(t) {
   if (scOwner && t === "friends") t = "followers";   // los amigues solo se ven en tu propia cuenta
-  scTab = t; $("scTitle").textContent = t === "friends" ? "Amigues" : "Seguidores";
+  scTab = t; $("scTitle").textContent = t === "friends" ? "Amigues" : t === "following" ? "Siguiendo" : "Seguidores";
   document.querySelectorAll("#scTabs b").forEach(b => b.classList.toggle("on", b.dataset.s === t));
   scLoad();
 }
@@ -3708,6 +3925,7 @@ function openSocial(tab) {
   scOwner = acOther; $("social").classList.toggle("other", !!acOther);
   show("social"); scSetTab(tab);
 }
+$("stF").onclick = () => openSocial("following");
 $("stA").onclick = () => openSocial("friends");
 $("stS").onclick = () => openSocial("followers");
 document.querySelectorAll("#scTabs b").forEach(b => b.onclick = () => { if (b.dataset.s !== scTab) scSetTab(b.dataset.s); });
@@ -3936,9 +4154,9 @@ $("kList").addEventListener("pointerdown", () => $("kSort").classList.remove("op
 /* ================= Zoom del embed con dos dedos (.fig "Al abrir embed MENU VERTICAL" / "PAUSE") =================
    FYP: separar dos dedos sobre el embed -> la interfaz se apaga y queda solo el embed (mismo video, sin recargar) y los MISMOS dedos siguen haciendo zoom:
    acercar (hasta 4x), alejar (hasta 0.84x) y mover. Al soltar, el embed vuelve a su estado original con la animación de zoom.xml y regresa la interfaz.
-   Abajo: barra de progreso (se puede arrastrar), pausa/play y la velocidad (toca "1x": 1x > 1.25x > 1.5x > 2x > 0.5x > 0.75x). Al salir la velocidad vuelve a 1x. */
+   Abajo: barra de progreso (se puede arrastrar), pausa/play y la velocidad (toca "1x": 1x > 1.25x > 1.5x > 2x > 0.5x > 0.75x). La velocidad es la misma del embed en todas las pantallas (se elige también en Opciones). */
 const Z = { on: false, exiting: false, imm: false, lock: false, wt: 0, v: null, im: null, s: 1, s0: 1, tx: 0, ty: 0, seek: false, rates: [1, 1.25, 1.5, 2, 0.5, 0.75] };
-const ZM_REVEAL = false;   // true: al soltar con zoom in aparece la interfaz del Figma (progreso, pausa, velocidad) en vez de volver al FYP
+const ZM_REVEAL = true;    // true: al soltar con zoom in aparece la interfaz del Figma (progreso, pausa, velocidad) en vez de volver al FYP
 const ZM_MIN = 0.8427;      // zoom out máximo (zoom.xml)
 const ZM_IN = { ms: 240, ease: "cubic-bezier(.4905,0,.6664,1)" };    // soltar desde zoom in  -> vuelve a 1x
 const ZM_OUT = { ms: 200, ease: "cubic-bezier(.5822,0,.6216,1)" };   // soltar desde zoom out -> vuelve a 1x
@@ -3995,7 +4213,7 @@ function zmDetach() {
   const v = Z.v; clearTimeout(Z.wt); Z.on = false; Z.imm = false; $("zoom").classList.remove("imm");
   if (v) {
     ZE.forEach(([n, f]) => v.removeEventListener(n, f));
-    const was = !v.paused; try { v.playbackRate = 1; } catch (e) {}
+    const was = !v.paused;
     const fm = F.sl && F.sl.querySelector(".fm");
     if (fm && F.vid === v) fm.appendChild(v); else v.remove();
     if (was) v.play().catch(() => {});
@@ -4021,6 +4239,16 @@ function zmBackToFyp() {   // al soltar: el embed vuelve a su estado original (1
   clearTimeout(Z.wt); const a = Z.s >= 1 ? ZM_IN : ZM_OUT;
   Z.s = 1; Z.tx = Z.ty = 0; zmPaint(true, a.ms, a.ease); Z.lock = true;
   setTimeout(() => { Z.lock = false; zmExit(false); }, a.ms + 25);
+}
+function zmReveal() {   // "al soltar" tras zoom in: el embed vuelve a 1x con la curva de zoom.xml y aparece la interfaz de la pantalla "Al abrir embed MENU VERTICAL"
+  clearTimeout(Z.wt); Z.imm = false; $("zoom").classList.remove("imm");
+  Z.s = Z.s0 = 1; Z.tx = Z.ty = 0; zmPaint(true, ZM_IN.ms, ZM_IN.ease);
+  Z.lock = true; setTimeout(() => { Z.lock = false; }, ZM_IN.ms + 25);
+}
+function zmWheelEnd() {   // trackpad: al terminar el gesto, con zoom in se queda en la pantalla del embed (con su interfaz); si no, vuelve al FYP
+  if (!Z.on || Z.exiting || Z.lock) return;
+  if (ZM_REVEAL && Z.imm && Z.s >= 1.12) zmReveal();
+  else zmBackToFyp();
 }
 function zmToggle() {
   const v = Z.v; if (!v) return;
@@ -4070,7 +4298,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   };
   window.addEventListener("pointerup", up, true); window.addEventListener("pointercancel", up, true);
   // trackpad (Ctrl + rueda): separar = acercar
-  fS.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); if (ok() && e.deltaY < -4) { zmBlock = Date.now() + 300; zmOpen(true); clearTimeout(Z.wt); Z.wt = setTimeout(zmBackToFyp, 300); } }, { passive: false });   // el trackpad hace lo mismo: sin eventos de rueda = soltó
+  fS.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault(); if (ok() && e.deltaY < -4) { zmBlock = Date.now() + 300; zmOpen(true); clearTimeout(Z.wt); Z.wt = setTimeout(zmWheelEnd, 300); } }, { passive: false });   // el trackpad hace lo mismo: sin eventos de rueda = soltó
 })();
 
 /* ---- Zoom: pellizcar, mover, tocar para pausar ---- */
@@ -4100,8 +4328,9 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   st.addEventListener("pointermove", e => {
     const p = pts.get(e.pointerId); if (!p || !Z.on) return; p.x = e.clientX; p.y = e.clientY;
     if (mode === "pinch" && pts.size >= 2) {
-      const m = info(), c = ctr(), min = Z.imm ? ZM_MIN : Z.s0 <= 1.05 ? 0.5 : 1;   // desde 1x se puede pasar por debajo (= salir); desde más zoom el piso es 1x
+      const m = info(), c = ctr(), min = (Z.imm || Z.s0 <= 1.05) ? ZM_MIN : 1;   // desde 1x se puede pasar por debajo (= salir); desde más zoom el piso es 1x
       const s1 = Math.max(min, Math.min(4, Z.s0 * m.d / d0));
+      if (!Z.imm && s1 < 0.97) { Z.imm = true; $("zoom").classList.add("imm"); }   // zoom out: la interfaz se apaga y queda solo el embed
       Z.s = s1; Z.tx = (m.x - c.x) - c0.x * s1; Z.ty = (m.y - c.y) - c0.y * s1; zmClamp(); zmPaint(false);
     } else if (mode === "pan" && pts.size === 1) {
       if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) moved = true;
@@ -4117,9 +4346,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
       zmBlock = Date.now() + 350;
       if (Z.imm) {   // fin del gesto inmersivo: vuelve al estado original (o, con ZM_REVEAL, muestra la interfaz del Figma si quedó con zoom in)
         if (ZM_REVEAL && Z.s >= 1.12 && e.type !== "pointercancel") {
-          Z.imm = false; $("zoom").classList.remove("imm");
-          Z.s = Math.min(4, Z.s); zmClamp(); zmPaint(true);
-          if (pts.size === 1) { const a = [...pts.values()][0]; mode = "pan"; moved = true; lx = sx = a.x; ly = sy = a.y; } else mode = "";
+          pts.clear(); mode = ""; zmReveal();
         } else { pts.clear(); mode = ""; zmBackToFyp(); }
         return;
       }
@@ -4134,8 +4361,8 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   st.addEventListener("wheel", e => {   // trackpad: Ctrl + rueda acerca/aleja; alejar estando en 1x sale
     e.preventDefault(); if (!Z.on || Z.exiting || Z.lock) return;
     if (!e.ctrlKey) { if (Z.s > 1) { Z.tx -= e.deltaX; Z.ty -= e.deltaY; zmClamp(); zmPaint(false); } return; }
-    if (Z.imm) { clearTimeout(Z.wt); Z.wt = setTimeout(zmBackToFyp, 300); }
-    else if (Z.s <= 1.001 && e.deltaY > 0) { const n = Date.now(); if (n - accT > 350) acc = 0; accT = n; acc += e.deltaY; if (acc > 40) { acc = 0; zmExit(true); } return; }
+    if (Z.imm) { clearTimeout(Z.wt); Z.wt = setTimeout(zmWheelEnd, 300); }
+    else if (Z.s <= 1.001 && e.deltaY > 0) { Z.imm = true; $("zoom").classList.add("imm"); clearTimeout(Z.wt); Z.wt = setTimeout(zmWheelEnd, 300); }
     const c = ctr(), s1 = Math.max(Z.imm ? ZM_MIN : 1, Math.min(4, Z.s * Math.exp(-e.deltaY * 0.012)));
     const px = (e.clientX - c.x - Z.tx) / Z.s, py = (e.clientY - c.y - Z.ty) / Z.s;
     Z.s = s1; Z.tx = (e.clientX - c.x) - px * s1; Z.ty = (e.clientY - c.y) - py * s1; zmClamp(); zmPaint(false);
@@ -4151,7 +4378,63 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   tr.addEventListener("pointermove", e => { if (Z.seek) seek(e); });
   ["pointerup", "pointercancel"].forEach(ev => tr.addEventListener(ev, () => { Z.seek = false; }));
   $("zmPlay").onclick = zmToggle;
-  $("zmSpB").onclick = () => { const v = Z.v; if (!v) return; const i = Z.rates.indexOf(v.playbackRate); v.playbackRate = Z.rates[(i + 1) % Z.rates.length]; };
+  $("zmSpB").onclick = () => { const v = Z.v; if (!v) return; const i = Z.rates.indexOf(v.playbackRate); spdSet(v._sid, Z.rates[(i + 1) % Z.rates.length]); };
+})();
+
+/* ===== Opciones completas (.fig): Copiar enlace, Descargar, Mensaje original, Ignorar, Velocidad, Favorito, Reportar ===== */
+const fCtx = sl => { const it = sl._it; return { it, bump: () => fBump(sl), isFav: () => !!(sl._s && sl._s.favorited), toggleFav: () => fFav(sl), afterIgnore: () => fDrop(sl, true), getD: async () => sl._d || (sl._d = await api("/api/embeds/" + it.id, 2)) }; };
+const dCtx = () => { const it = cur; return it ? { it, bump: () => dBump(it), isFav: () => !!dS.favorited, toggleFav: () => dFav(), getD: async () => { if (cur === it && detail) return detail; const d = await api("/api/embeds/" + it.id, 2); if (cur === it) detail = d; return d; } } : null; };
+function opsAct(k, ctx, close) { if (!ctx) return; if (close) close(); shCtx = ctx; shAct(k); }
+function opsFav(ctx) { if (!ctx) return; const p = ctx.toggleFav(); opsSync(); Promise.resolve(p).then(opsSync, opsSync); }
+function dOwn() { if (!cur) return false; if (fOwn(cur)) return true; if (detail && String(detail.id) === String(cur.id) && fOwn(detail)) { cur.user_id = detail.user_id != null ? detail.user_id : detail.userId; return true; } return false; }
+function opsOwn() {   // "Editar embed" solo aparece si el embed lo publicó el usuario; el resto de filas bajan para dejarle sitio
+  const own = (() => { try { return dOwn(); } catch (e) { return false; } })();
+  [["dtSheet", "dtEd"], ["opSheet", "opEd"]].forEach(([sid, eid]) => {
+    const sh = $(sid); $(eid).style.display = own ? "" : "none";
+    sh.style.top = "calc(100% - " + (own ? 456 : 406) + "*var(--u))";
+    sh.querySelectorAll(".o,.spr").forEach(el => { if (el.id !== eid) el.style.transform = own ? "translateY(calc(50*var(--u)))" : ""; });
+  });
+}
+function opsSync() {   // textos que cambian: favorito / ignorar
+  opsOwn();
+  const sl = F.sl, fv = !!(sl && sl._s && sl._s.favorited), ig = !!(sl && sl._it && ignSet().has(String(sl._it.id))), df = !!(dS && dS.favorited);
+  ["mnFv", "ownFv"].forEach(i => { $(i).textContent = fv ? "Quitar de favoritos" : "Añadir a favorito"; });
+  ["mnIg", "ownIg"].forEach(i => { $(i).textContent = ig ? "Dejar de ignorar" : "Ignorar embed"; });
+  ["dtFv", "opFv"].forEach(i => { $(i).textContent = df ? "Quitar de favoritos" : "Añadir a favorito"; });
+}
+(function () {
+  const fc = () => F.sl ? fCtx(F.sl) : null, cd = () => $("detail").classList.remove("op"), cp = () => $("player").classList.remove("op");
+  $("mnCp").onclick = () => opsAct("copy", fc(), holdOff); $("mnRp").onclick = () => opsAct("rep", fc(), holdOff); $("mnFv").onclick = () => opsFav(fc());
+  $("ownCp").onclick = () => opsAct("copy", fc(), holdOff); $("ownRp").onclick = () => opsAct("rep", fc(), holdOff); $("ownFv").onclick = () => opsFav(fc());
+  $("ownDl").onclick = $("mnDl").onclick; $("ownMsg").onclick = $("mnMsg").onclick; $("ownIg").onclick = $("mnIg").onclick;
+  $("dtEd").onclick = () => { cd(); edOpen(cur); }; $("opEd").onclick = () => { cp(); edOpen(cur); };
+  $("dtCp").onclick = () => opsAct("copy", dCtx(), cd); $("dtRp").onclick = () => opsAct("rep", dCtx(), cd); $("dtFv").onclick = () => opsFav(dCtx());
+  $("opCp").onclick = () => opsAct("copy", dCtx(), cp); $("opRp").onclick = () => opsAct("rep", dCtx(), cp); $("opFv").onclick = () => opsFav(dCtx());
+})();
+
+/* ===== Opciones deslizables: arrastra la hoja hacia abajo para cerrarla (si no llegas lo suficiente, vuelve a su sitio) ===== */
+(function () {
+  const close = { mnSheet: () => holdOff(), ownSheet: () => holdOff(), omSheet: () => holdOff(), opSheet: () => $("player").classList.remove("op"), dtSheet: () => $("detail").classList.remove("op") };
+  Object.keys(close).forEach(id => {
+    const sh = $(id); if (!sh) return; sh.style.touchAction = "none";
+    let sy = 0, dy = 0, t0 = 0, on = false, drag = false, pid = null;
+    sh.addEventListener("pointerdown", e => { if (e.button > 0) return; e.stopPropagation(); sy = e.clientY; dy = 0; t0 = Date.now(); on = true; drag = false; pid = e.pointerId; });
+    sh.addEventListener("pointermove", e => {
+      if (!on || e.pointerId !== pid) return;
+      dy = e.clientY - sy;
+      if (!drag) { if (dy < 8) return; drag = true; sh.style.transition = "none"; try { sh.setPointerCapture(pid); } catch (x) {} }
+      sh.style.transform = "translateY(" + Math.max(0, dy) * 0.9 + "px)";   // sigue al dedo, un poco "pesada"
+    });
+    const end = e => {
+      if (!on || e.pointerId !== pid) return; on = false;
+      if (!drag) return; drag = false;
+      sh.style.transition = ""; sh.style.transform = "";   // la transición CSS la lleva a su sitio o la esconde
+      const fast = dy / Math.max(1, Date.now() - t0) > 0.5;
+      if (dy > sh.offsetHeight * 0.25 || (fast && dy > 40)) close[id]();
+      const sw = ev => { ev.stopPropagation(); ev.preventDefault(); }; window.addEventListener("click", sw, { capture: true, once: true }); setTimeout(() => window.removeEventListener("click", sw, true), 50);   // el arrastre no cuenta como toque en una fila
+    };
+    sh.addEventListener("pointerup", end); sh.addEventListener("pointercancel", end);
+  });
 })();
 
 /* ================= Swipe Buscador <-> FYP (estilo TikTok) =================
@@ -4165,7 +4448,7 @@ $("app").addEventListener("click", e => { if (Date.now() < zmBlock) { e.stopProp
   app.addEventListener("pointerdown", e => {
     on = false; axis = "";
     if (busy || !e.isPrimary || !okScreen() || (e.pointerType === "mouse" && e.button !== 0) || typingNow()) return;
-    if (e.target.closest && e.target.closest("#fProg,#sbTrack,.bar b,.tabs b,.tico,#mnSheet,#ownSheet,#fSheet,input,textarea")) return;
+    if (e.target.closest && e.target.closest("#fProg,#sbTrack,.bar b,.tabs b,.tico,#mnSheet,#ownSheet,#omSheet,#fSheet,input,textarea")) return;
     on = true; sx = e.clientX; sy = e.clientY; st = performance.now(); pid = e.pointerId; window.__hz = false;
   }, true);
   function begin(dir) {
@@ -4641,4 +4924,171 @@ try { if (window.Native && typeof Native.otaBootOk === "function") Native.otaBoo
 })();
 </script>
 
+
+<script>
+/* ===== Tirar para refrescar (estilo YouTube): círculo gris con la flecha que baja desde arriba, gira al tirar y al soltar recarga la pantalla ===== */
+(function () {
+  const app = document.getElementById("app"); if (!app) return;
+  const st = document.createElement("style");
+  st.textContent =
+    '#ptr{position:absolute;left:50%;top:calc(98*var(--u));width:calc(46*var(--u));height:calc(46*var(--u));margin:calc(-23*var(--u)) 0 0 calc(-23*var(--u));border-radius:50%;background:#d9d9d9;box-shadow:0 calc(2*var(--u)) calc(8*var(--u)) rgba(0,0,0,.45);z-index:55;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:translateY(-200px);will-change:transform,opacity}' +
+    '#ptr svg{width:calc(28*var(--u));height:calc(28*var(--u));display:block}' +
+    '#ptr.spin svg{animation:ptrSpin .8s linear infinite}' +
+    '@keyframes ptrSpin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(st);
+  const el = document.createElement("div"); el.id = "ptr"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = '<svg viewBox="0 0 800 800" fill="none" stroke="#000" stroke-width="66"><path d="M700 400A300 300 0 1 1 640 220"/><path d="M500 300H700V100" stroke-linejoin="miter"/></svg>';
+  app.appendChild(el);
+  const svg = el.firstChild;
+  const TH = 56, K = 0.6, HIDE = 150;   // umbral (u, ya con resistencia), resistencia del dedo y recorrido de entrada (u)
+  let lastSh = 0, busy = false, pulling = false, armed = false, cfg = null, x0 = 0, y0 = 0, area = null, sc = null;
+  const u = () => (typeof U === "number" && U > 0 ? U : 1);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const wait = async (f, max) => { const t0 = Date.now(); while (f() && Date.now() - t0 < max) await sleep(120); };
+  const ui = () => { let o = false; try { o = !!(rpOn || shCtx || document.getElementById("edm").classList.contains("on")); } catch (e) {} return o; };
+
+  function paint(sh) {   // sh: 0 = escondido, 1 = en su sitio
+    lastSh = sh;
+    el.style.transition = "none"; el.style.opacity = Math.min(1, sh * 1.4);
+    el.style.transform = "translateY(" + (-(1 - Math.min(sh, 1.12)) * HIDE * u()) + "px)";
+    svg.style.transform = "rotate(" + Math.round(Math.min(sh, 1.12) * 270) + "deg)";
+  }
+  function hide() {
+    el.style.transition = "transform .25s ease, opacity .25s ease"; el.style.opacity = 0; el.style.transform = "translateY(" + (-HIDE * u()) + "px)";
+    setTimeout(() => { if (!busy && !pulling) { el.classList.remove("spin"); el.style.transition = "none"; } }, 270);
+  }
+  async function run(c) {
+    busy = true; el.classList.add("spin"); svg.style.transform = "";
+    el.style.transition = "transform .18s ease, opacity .18s ease"; el.style.opacity = 1; el.style.transform = "translateY(0)";
+    const t0 = Date.now();
+    try { await Promise.race([Promise.resolve().then(() => c.refresh()).catch(() => {}), sleep(12000)]); } catch (e) {}
+    await sleep(Math.max(0, 800 - (Date.now() - t0)));
+    busy = false; hide();
+  }
+  // --- núcleo común: begin(y) / drag(y) / finish() ---
+  function begin(c, a, scr, x, y) { if (busy || ui()) return false; cfg = c; area = a; sc = scr; armed = true; pulling = false; x0 = x; y0 = y; return true; }
+  function drag(x, y, ev) {   // devuelve true si el gesto es de refrescar
+    if (!armed) return false;
+    const dy = y - y0, dx = x - x0;
+    if (!pulling) {
+      if (dy < -6 || (Math.abs(dx) > 8 && Math.abs(dx) > dy)) { armed = false; return false; }
+      if (sc && sc.scrollTop > 1) { armed = false; return false; }
+      if (dy > 8 && dy > Math.abs(dx)) { pulling = true; } else return false;
+    }
+    if (ev && ev.cancelable) ev.preventDefault();
+    paint(((dy - 8) * K) / (TH * u()));
+    return true;
+  }
+  function finish() {
+    if (!armed) return; armed = false;
+    if (!pulling) return; pulling = false;
+    const sh = lastSh;
+    if (sh >= 1) run(cfg); else hide();
+  }
+  // --- qué hace cada pantalla ---
+  const mine = () => (typeof acOther === "undefined" || !acOther);
+  const CF = {
+    notifs: { area: "notifs", sc: null, ok: () => !!Bot.auth.token, refresh: async () => { await nfRefresh(); nfHub(); try { await embCount(); } catch (e) {} } },
+    activity: { area: "nfScroll", sc: "nfScroll", ok: () => true, refresh: async () => { await nfRefresh(); nfRender(); } },
+    top: { area: "tpScroll", sc: "tpScroll", ok: () => true, refresh: async () => { tpSet(TP.s, true); await sleep(150); await wait(() => TP.busy, 10000); } },
+    list: { area: "listScroll", sc: "listScroll", ok: () => true, refresh: async () => { await wait(() => loading, 6000); await loadList(true); } },
+    account: { area: "acScroll", sc: "acScroll", ok: () => true, refresh: async () => {
+      const t = acTab, o = acOther; openAccount(true, o); if (t === "fav") acSetTab("fav", true);
+      await sleep(900); } },
+    detail: { area: "dScroll", sc: "dScroll", ok: () => !document.getElementById("detail").classList.contains("op"), refresh: async () => {
+      const it = cur; if (!it) return;
+      const r = await Promise.all([Bot.embedSocial(it.id).catch(() => null), api("/api/embeds/" + it.id, 2).catch(() => null)]);
+      if (cur !== it) return;
+      if (r[0]) dStats(r[0]);
+      if (r[1]) { detail = r[1]; fillDetail(it, r[1]); fadeBottom(); } } },
+    comments: { area: "kList", sc: "kList", ok: () => { const C = document.getElementById("comments"); return !C.classList.contains("typing") && !C.classList.contains("emo") && !!cur; }, refresh: async () => { await wait(() => kBusy, 6000); await kLoad(true); } },
+    usearch: { area: "usList", sc: "usList", ok: () => true, refresh: async () => { const v = document.getElementById("uq").value.trim(); if (v) await uSearch(v); else await sleep(500); } },
+    social: { area: "scList", sc: "scList", ok: () => true, refresh: async () => { await scLoad(); } }
+  };
+  Object.keys(CF).forEach(id => {
+    const S = document.getElementById(id); if (!S) return;
+    const c = CF[id];
+    const arm = (x, y, t) => {
+      if (current !== id || !c.ok()) return false;
+      const a = document.getElementById(c.area); if (!a || !(t && a.contains(t))) return false;
+      if (t.closest && t.closest("input,textarea,select,[contenteditable]")) return false;
+      return begin(c, a, c.sc ? document.getElementById(c.sc) : null, x, y);
+    };
+    S.addEventListener("touchstart", e => { if (e.touches.length !== 1) { armed = false; return; } arm(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+    S.addEventListener("touchmove", e => { if (armed && cfg === c) drag(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
+    S.addEventListener("touchend", () => { if (cfg === c) finish(); }); S.addEventListener("touchcancel", () => { if (cfg === c) finish(); });
+    let md = false;   // ratón (escritorio)
+    S.addEventListener("mousedown", e => { if (e.button === 0 && arm(e.clientX, e.clientY, e.target)) md = true; });
+    window.addEventListener("mousemove", e => { if (md && cfg === c) drag(e.clientX, e.clientY, e); });
+    window.addEventListener("mouseup", () => { if (md) { md = false; if (cfg === c) finish(); } });
+  });
+  // --- FYP: arriba del todo (embed nº 1), tirar hacia abajo recarga el feed ---
+  (function () {
+    const fs = document.getElementById("fScroll"); if (!fs) return;
+    const c = { refresh: async () => { await fReset(); } };
+    let pid = null;
+    const okF = () => current === "menu" && !F.x && !F.k && !Z.on && !window.__hz && F.idx <= 0 && fs.scrollTop <= 1 && !document.getElementById("menu").classList.contains("hold") && !document.getElementById("menu").classList.contains("ownop");
+    fs.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (!okF()) { armed = false; return; }
+      if (begin(c, fs, null, e.clientX, e.clientY)) pid = e.pointerId;
+    }, true);
+    fs.addEventListener("pointermove", e => { if (armed && cfg === c && e.pointerId === pid && okF()) drag(e.clientX, e.clientY, e); });
+    const end = e => { if (cfg === c && e.pointerId === pid) { pid = null; finish(); } };
+    fs.addEventListener("pointerup", end); fs.addEventListener("pointercancel", end);
+  })();
+})();
+</script>
+
+<script>
+/* ===== Seguidores / Siguiendo / Amigues: deslizar a los lados para cambiar de pestaña ===== */
+(function () {
+  const S = document.getElementById("social"), L = document.getElementById("scList"); if (!S || !L) return;
+  let armed = false, on = false, x0 = 0, y0 = 0, t0 = 0, dx = 0, lastX = 0, lastT = 0, vx = 0, busy = false, swallow = false, md = false;
+  const W = () => S.clientWidth || 412;
+  const tabs = () => [...document.querySelectorAll("#scTabs b")].filter(b => getComputedStyle(b).display !== "none").map(b => b.dataset.s);
+  const near = (dir) => { const t = tabs(), i = t.indexOf(scTab); return t[i + dir]; };   // dir +1 = siguiente (dedo a la izquierda)
+  function start(x, y, tg) {
+    if (busy || current !== "social") return;
+    if (tg && tg.closest && tg.closest(".back,input,textarea")) return;
+    armed = true; on = false; x0 = lastX = x; y0 = y; t0 = lastT = performance.now(); dx = 0; vx = 0;
+  }
+  function move(x, y, ev) {
+    if (!armed) return;
+    const mx = x - x0, my = y - y0;
+    if (!on) {
+      if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { armed = false; return; }   // es un scroll vertical
+      if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my)) { on = true; L.style.transition = "none"; L.style.willChange = "transform"; } else return;
+    }
+    if (ev && ev.cancelable) ev.preventDefault();
+    const now = performance.now(); if (now > lastT) vx = (x - lastX) / (now - lastT); lastX = x; lastT = now;
+    dx = mx; const can = near(dx < 0 ? 1 : -1);
+    const k = can ? 1 : 0.25;   // sin pestaña en ese lado: se estira un poco y vuelve
+    L.style.transform = "translate3d(" + dx * k + "px,0,0)"; L.style.opacity = String(Math.max(0.35, 1 - Math.abs(dx * k) / W() * 0.8));
+  }
+  function end() {
+    if (!armed) return; armed = false;
+    if (!on) return; on = false;
+    swallow = true; setTimeout(() => { swallow = false; }, 80);
+    const dir = dx < 0 ? 1 : -1, nx = near(dir), w = W();
+    const go = nx && (Math.abs(dx) > w * 0.22 || (Math.abs(vx) > 0.45 && Math.abs(dx) > 30 && (vx < 0) === (dir === 1)));
+    if (!go) { L.style.transition = "transform .2s ease, opacity .2s ease"; L.style.transform = ""; L.style.opacity = ""; setTimeout(() => { L.style.transition = L.style.willChange = ""; }, 220); return; }
+    busy = true;
+    L.style.transition = "transform .16s ease-in, opacity .16s ease-in"; L.style.transform = "translate3d(" + (-dir * w) + "px,0,0)"; L.style.opacity = "0";
+    setTimeout(() => {
+      scSetTab(nx);
+      L.style.transition = "none"; L.style.transform = "translate3d(" + (dir * w) + "px,0,0)"; void L.offsetWidth;
+      L.style.transition = "transform .22s cubic-bezier(.2,.8,.2,1), opacity .22s ease"; L.style.transform = ""; L.style.opacity = "";
+      setTimeout(() => { L.style.transition = L.style.willChange = ""; busy = false; }, 240);
+    }, 170);
+  }
+  S.addEventListener("touchstart", e => { if (e.touches.length !== 1) { armed = false; return; } start(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+  S.addEventListener("touchmove", e => move(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+  S.addEventListener("touchend", end); S.addEventListener("touchcancel", end);
+  S.addEventListener("mousedown", e => { if (e.button !== 0) return; start(e.clientX, e.clientY, e.target); md = armed; });
+  window.addEventListener("mousemove", e => { if (md) move(e.clientX, e.clientY, e); });
+  window.addEventListener("mouseup", () => { if (md) { md = false; end(); } });
+  S.addEventListener("click", e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);   // el arrastre no abre un perfil
+})();
+</script>
 </body></html>

@@ -6,7 +6,7 @@ window.APP_CONFIG = {
   //   Render:     "https://tu-bot.onrender.com"
   //   Tu PC/red:  "http://192.168.1.50:3000"  (o "http://localhost:3000")
   //   "" = mismo origen que la página
-  API: "https://botparahacercosas-7a2b.onrender.com",
+  API: "https://botparahacercosas0-uwte.onrender.com",
 
   // Clave que el bot espera en la cabecera x-api-key (la misma que tienes en el .env / variables de Render).
   // Ojo: al estar en el cliente, cualquiera que abra la app puede verla.

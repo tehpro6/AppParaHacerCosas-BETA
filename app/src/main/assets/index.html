@@ -3288,6 +3288,7 @@ const GH_REPO = "tehpro6/App-Para-Hacer-Cosas";   // repo donde se PUBLICAN los 
 const AUTO_UPDATE = true;   // true: al abrir la app, si hay versión nueva se muestra el aviso y se descarga sola (el sistema pide confirmar la instalación)
 const APK_NAME = "appparahacercosas.apk";
 const APK_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/" + APK_NAME;   // enlace fijo al .apk del último release
+const OTA_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/appparahacercosas-assets.zip";   // paquete de la interfaz (assets) para actualizar SIN instalar un APK
 /* version.json (está en la raíz del repo de GitHub, NO dentro del APK, así siempre es la última):
    { "name": "App Para Hacer Cosas", "version": "0.0.011", "notes": "texto de la descripción", "apk": "(opcional) enlace directo al .apk" } */
 const VERSION_URLS = ["main", "master"].flatMap(br => ["version.json", "app/src/main/assets/version.json"].map(f => "https://raw.githubusercontent.com/" + GH_REPO + "/" + br + "/" + f));
@@ -3314,8 +3315,22 @@ async function verLatest() {   // 1º el último release de GitHub (solo existe 
   throw new Error("no se pudo leer la última versión");
 }
 /** Descarga el .apk dentro de la app y lo deja listo para instalar. setTxt(texto) actualiza el botón. */
+/** Actualización interna: el shell baja el paquete de la interfaz, lo aplica y recarga la app. Devuelve "ok" o "needs_apk" (el cambio toca código nativo). */
+function otaInstall(info, setTxt) {
+  return new Promise((resolve, reject) => {
+    window.__otaProgress = p => setTxt("Actualizando " + p + "%");
+    window.__otaResult = r => { if (r && r.ok) resolve("ok"); else if (r && r.needsApk) resolve("needs_apk"); else reject(new Error((r && r.error) || "error")); };
+    try { Native.updateContent(OTA_URL, String(info.version || "")); } catch (e) { reject(e); }
+  });
+}
 async function updInstall(info, setTxt) {
   const url = /^https?:\/\//i.test(info.url || "") ? info.url : APK_URL;
+  if (window.Native && typeof Native.updateContent === "function") {   // shell con actualización interna: no se descarga ningún APK
+    setTxt("Actualizando...");
+    const r = await otaInstall(info, setTxt);
+    if (r === "ok") { toast("Actualizado a la versión " + info.version + ". Reiniciando..."); return; }
+    toast("Esta versión cambia partes nativas: hay que instalar el APK");   // r === "needs_apk": cae al camino antiguo
+  }
   if (window.Native && typeof Native.installApk === "function") { Native.installApk(url); toast("Descargando la actualización..."); return; }   // el shell descarga, valida e instala
   if (window.Native && typeof Native.download === "function") {                                                   // el shell descarga (DownloadManager)
     Native.download(url, APK_NAME); toast("Descargando la actualización... al terminar toca la notificación para instalar"); return;
@@ -3402,7 +3417,7 @@ async function updCheck(manual) {
       if (manual || (current !== "update" && updSkip !== info.version)) {
         updOpen(info);
         // aviso + descarga automática: el sistema pide confirmar la instalación al terminar
-        if (!manual && AUTO_UPDATE && window.Native && typeof Native.installApk === "function") {
+        if (!manual && AUTO_UPDATE && window.Native && (typeof Native.updateContent === "function" || typeof Native.installApk === "function")) {
           setTimeout(() => { if (updSkip !== info.version && current === "update") $("upGo").click(); }, 1200);
         }
       }
@@ -4555,6 +4570,7 @@ $("nfMark").onclick = () => { NF.mark = Date.now(); NF.seen = NF.mark; nfSave();
 setInterval(() => { if (!document.hidden) nfRefresh(); }, 180000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(nfRefresh, 800); });
 setTimeout(nfRefresh, 4000);
+try { if (window.Native && typeof Native.otaBootOk === "function") Native.otaBootOk(); } catch (e) {}   // llegó hasta el final sin errores: la versión actualizada queda confirmada
 </script>
 
 <script>

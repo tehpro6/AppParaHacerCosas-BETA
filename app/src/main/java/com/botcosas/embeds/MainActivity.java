@@ -24,17 +24,23 @@ import android.widget.Toast;
 
 import androidx.webkit.WebViewAssetLoader;
 
+import org.json.JSONObject;
+
 public class MainActivity extends Activity {
     private WebView web;
-    private ApkInstaller installer;   // descarga e instala las actualizaciones (APK de GitHub)
+    private static final String START_URL = "https://appassets.androidplatform.net/assets/index.html";
+    private ApkInstaller installer;   // camino antiguo: descarga e instala un APK (solo si el cambio toca código nativo)
+    private OtaUpdater ota;           // camino normal: actualiza la interfaz por dentro, sin APK
     private String pendingUrl, pendingName;
     private ValueCallback<Uri[]> filePathCb; // selector de imágenes (<input type=file>) para comentarios
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        ota = new OtaUpdater(this);
+        ota.sanitizeOnStart();
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .addPathHandler("/assets/", ota.handler(new WebViewAssetLoader.AssetsPathHandler(this)))   // 1º la versión descargada, 2º los assets del APK
                 .build();
         web = new WebView(this);
         setContentView(web);
@@ -72,7 +78,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+        ota.markLoading();
+        web.loadUrl(START_URL);
     }
 
     @Override
@@ -147,11 +154,51 @@ public class MainActivity extends Activity {
         /** Versión real instalada (versionName del APK). La interfaz la usa para saber si hay algo más nuevo en GitHub. */
         @JavascriptInterface
         public String getVersion() {
+            String o = ota.version();   // si ya se actualizó por dentro, esa es la versión que tienes
+            if (!o.isEmpty()) return o;
             try {
                 return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             } catch (Exception e) {
                 return "";
             }
+        }
+
+        /** Actualiza la app por dentro (sin APK): baja el paquete de la interfaz, lo aplica y recarga. Responde a window.__otaProgress / window.__otaResult. */
+        @JavascriptInterface
+        public void updateContent(final String url, final String version) {
+            ota.update(url, version, new OtaUpdater.Listener() {
+                @Override
+                public void onProgress(final int pct) {
+                    runOnUiThread(() -> web.evaluateJavascript("window.__otaProgress&&window.__otaProgress(" + pct + ")", null));
+                }
+
+                @Override
+                public void onDone(final boolean ok, final boolean needsApk, final String ver, final String error) {
+                    runOnUiThread(() -> {
+                        try {
+                            JSONObject j = new JSONObject();
+                            j.put("ok", ok);
+                            j.put("needsApk", needsApk);
+                            j.put("version", ver);
+                            j.put("error", error);
+                            web.evaluateJavascript("window.__otaResult&&window.__otaResult(" + j + ")", null);
+                        } catch (Exception ignored) {
+                        }
+                        if (ok) {
+                            web.postDelayed(() -> {
+                                ota.markLoading();
+                                web.loadUrl(START_URL);   // vuelve a cargar con los archivos nuevos
+                            }, 1200);
+                        }
+                    });
+                }
+            });
+        }
+
+        /** La interfaz llama a esto cuando terminó de arrancar bien (si no, el próximo inicio descarta la versión descargada). */
+        @JavascriptInterface
+        public void otaBootOk() {
+            ota.bootOk();
         }
 
         /** Descarga el .apk de la URL (solo github.com) y abre el instalador del sistema. */

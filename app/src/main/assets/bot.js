@@ -48,12 +48,26 @@ window.Bot = (function () {
   const url = p => API + p + (p.includes("?") ? "&" : "?") + "k=" + encodeURIComponent(KEY); // para <img src>
 
   // ---- emojis del servidor (el bot los lee con EMOJI_GUILD_ID) ----
-  let emojiList = null, emojiMap = null;
-  async function emojis() {
-    if (emojiList) return emojiList;
-    emojiList = (await get("/api/emojis")).items;
-    emojiMap = new Map(emojiList.map(e => [e.id, e]));
-    return emojiList;
+  let emojiList = null, emojiMap = null, emojiAt = 0, emojiPending = null;
+  const EMOJI_TTL = 5 * 60 * 1000; // la lista se renueva sola cada 5 min
+  /** Lista de emojis del servidor. emojis(true) fuerza la actualización (úsalo al abrir el selector). */
+  async function emojis(force) {
+    const fresh = emojiList && (Date.now() - emojiAt) < EMOJI_TTL;
+    if (fresh && !force) return emojiList;
+    if (emojiPending) return emojiPending; // evita pedidos duplicados en paralelo
+    emojiPending = (async () => {
+      try {
+        const r = await get("/api/emojis" + (force ? "?t=" + Date.now() : ""));
+        emojiList = r.items || [];
+        emojiMap = new Map(emojiList.map(e => [e.id, e]));
+        emojiAt = Date.now();
+        return emojiList;
+      } catch (e) {
+        if (emojiList) return emojiList; // sin conexión: usa la lista anterior
+        throw e;
+      } finally { emojiPending = null; }
+    })();
+    return emojiPending;
   }
   /** Convierte <:nombre:id> / <a:nombre:id> en <img> (el texto se escapa). Sirve para títulos y comentarios. */
   function renderText(text) {

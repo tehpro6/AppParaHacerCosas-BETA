@@ -4075,8 +4075,19 @@ function hqReq(method, path, body, ctype) {
   return fetch(withKey(path), { method, headers: h, body }).then(r => { if (!r.ok) { const e = new Error("http " + r.status); e.status = r.status; throw e; } return r; });
 }
 async function hqUp(kind, rec) {
-  const m = btoa(JSON.stringify({ crop: rec.crop, gif: !!rec.gif, h: lowId(rec.low) })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  await hqReq("PUT", "/api/me/hq/" + kind + "?m=" + m, rec.blob, (rec.blob && rec.blob.type) || "application/octet-stream");
+  const m = btoa(JSON.stringify({ crop: rec.crop, gif: !!rec.gif, h: lowId(rec.low), pk: rec.packed ? 1 : 0 })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const r = await hqReq("PUT", "/api/me/hq/" + kind + "?m=" + m, rec.blob, (rec.blob && rec.blob.type) || "application/octet-stream");
+  let meta = null; try { meta = await r.json(); } catch (e) {}
+  if (meta && meta.packed && !rec.packed) {   // el servidor comprimió el GIF (y lo recortó): este dispositivo pasa a usar esa versión liviana
+    try {
+      const blob = await (await hqReq("GET", "/api/me/hq/" + kind)).blob(), nr = { blob, crop: meta.crop, gif: !!meta.gif, low: rec.low, packed: true };
+      const cur = HQ.rec[kind];
+      if (cur && cur.low === rec.low) {   // si mientras tanto cambió la imagen, no se toca
+        try { await hqPut(kind, nr); } catch (e) {}
+        hqDrop(kind); HQ.rec[kind] = nr; hqCfg(); if (current === "account") hqAcc();
+      }
+    } catch (e) {}
+  }
 }
 async function hqSync() {
   if (HQ.syn || !(Bot.auth && Bot.auth.token)) return; HQ.syn = true;
@@ -4087,7 +4098,7 @@ async function hqSync() {
       const m = r && r[k], loc = HQ.rec[k], same = !!(loc && loc.blob && loc.low === low);
       if (m && m.h === lowId(low)) {
         if (!same) {   // la cuenta tiene la versión buena de ESTA imagen (la subió otro dispositivo): se baja y se guarda aquí
-          const blob = await (await hqReq("GET", "/api/me/hq/" + k)).blob(), rec = { blob, crop: m.crop, gif: !!m.gif, low };
+          const blob = await (await hqReq("GET", "/api/me/hq/" + k)).blob(), rec = { blob, crop: m.crop, gif: !!m.gif, low, packed: !!m.packed };
           try { await hqPut(k, rec); } catch (e) {}
           hqDrop(k); HQ.rec[k] = rec;
         }

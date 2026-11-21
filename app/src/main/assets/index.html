@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#050412">
+<script>try{var __s=JSON.parse(localStorage.getItem("app_settings")||"{}");if(__s.mode==="light"){var __r=document.documentElement;__r.classList.add("light");__r.style.setProperty("--bg-main","#f1f0ff");__r.style.colorScheme="light";document.querySelector('meta[name="theme-color"]').setAttribute("content","#f1f0ff");document.querySelector('meta[name="color-scheme"]').setAttribute("content","light")}}catch(e){}</script>
 <title>app para hacer cosas</title>
 <!-- Lexend: se carga de Google Fonts y, si pones los .woff2 en assets/fonts (ver fonts/LEEME.txt), también funciona sin internet -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -646,7 +647,6 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 .ajl .rw:active{background:rgba(217,217,217,.08)}
 .ajl .ck{position:absolute;left:calc(17*var(--u));top:calc(14*var(--u));width:calc(15*var(--u));height:calc(15*var(--u));border-radius:50%;border:calc(2*var(--u)) solid rgba(217,217,217,.7);transition:background .2s}
 .ajl .ck.on{background:#d9d9d9;border-color:#d9d9d9}
-#cpBox{display:none;position:relative;height:calc(99*var(--u))}#cpBox.open{display:block}
 #tgBox{display:none;padding:calc(6*var(--u)) calc(24*var(--u)) calc(14*var(--u)) calc(44*var(--u))}#tgBox.open{display:block}
 #tgBox input{display:block;width:100%;box-sizing:border-box;margin:calc(8*var(--u)) 0 0;height:calc(38*var(--u));padding:0 calc(12*var(--u));border-radius:calc(10*var(--u));border:calc(1.5*var(--u)) solid rgba(217,217,217,.45);background:rgba(217,217,217,.12);color:inherit;font:500 calc(15*var(--u))/calc(38*var(--u)) Inter,system-ui,sans-serif;outline:none}
 #tgBox .sb{display:inline-block;margin:calc(10*var(--u)) calc(8*var(--u)) 0 0;padding:0 calc(14*var(--u));height:calc(32*var(--u));border-radius:calc(10*var(--u));background:#d9d9d9;color:#000;font:700 calc(14*var(--u))/calc(32*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
@@ -657,11 +657,10 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 #tgBox #tgAll .tgc.on{background:#d9d9d9;color:#000}
 #tgBox .tgc i{font-style:normal;opacity:.6;margin-left:calc(5*var(--u));font-size:calc(12*var(--u))}
 #tgBox .svh{margin-top:calc(8*var(--u));font:500 calc(13*var(--u))/calc(18*var(--u)) Inter,system-ui,sans-serif;opacity:.85;white-space:pre-line;word-break:break-all}
-#cpBox .md{position:absolute;top:calc(2*var(--u));width:calc(61*var(--u));height:calc(24*var(--u));border-radius:calc(6*var(--u));text-align:center;font:500 calc(16*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
-#cpBox .md.on{background:rgba(217,217,217,.25)}
-#mdDark{left:calc(41*var(--u))}#mdLight{left:calc(127*var(--u))}
-#cpSw i{position:absolute;top:calc(40*var(--u));width:calc(50*var(--u));height:calc(50*var(--u));border-radius:50%;cursor:pointer;box-shadow:0 0 0 calc(1*var(--u)) rgba(255,255,255,.18);transition:box-shadow .15s}
-#cpSw i.on{box-shadow:0 0 0 calc(3*var(--u)) var(--bg-main),0 0 0 calc(5*var(--u)) #fff}
+/* Tema: selector simple Oscuro / Claro en la misma fila */
+.ajl .rw .tp{position:absolute;right:calc(24*var(--u));top:calc(5*var(--u));display:flex;gap:calc(2*var(--u));padding:calc(3*var(--u));border-radius:calc(10*var(--u));background:rgba(217,217,217,.14)}
+.ajl .rw .tp b{display:block;padding:0 calc(14*var(--u));height:calc(30*var(--u));border-radius:calc(8*var(--u));font:600 calc(14*var(--u))/calc(30*var(--u)) Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.ajl .rw .tp b.on{background:rgba(217,217,217,.32)}
 #usearch .search{left:calc(32*var(--u));top:calc(80*var(--u))}
 #usList{position:absolute;left:calc(26*var(--u));top:calc(136*var(--u));right:0;bottom:calc(110*var(--u));overflow-y:auto;scrollbar-width:none}
 #usList::-webkit-scrollbar{display:none}
@@ -1191,9 +1190,9 @@ html.light #detail .dsh{box-shadow:none}
     <div id="kPill">
       <div id="kRep"><span></span><b aria-label="Cancelar respuesta">×</b></div>
       <div id="kIn" contenteditable="true" data-ph="Comenta aquí..." enterkeyhint="send"></div>
-      <img class="ic press" id="kEmb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 27' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='21' height='17' rx='4'/%3E%3Cpath d='M11 10.2v6.6l5.6-3.3z' fill='%23000'/%3E%3C/svg%3E" alt="Adjuntar embed">
-      <img class="ic press" id="kEmo" src="img/emoji.png" alt="" style="filter:none">
-      <img class="ic press" id="kGal" src="img/gallery.png" alt="">
+      <img class="ic press" id="kEmb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23a8a7c6' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='22' height='18' rx='3.8'/%3E%3Cpath d='M8 5v18M20 5v18'/%3E%3Cpath d='M12 10.6v6.8l5.8-3.4z'/%3E%3C/svg%3E" alt="Adjuntar embed">
+      <img class="ic press" id="kEmo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23a8a7c6' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='14' r='10'/%3E%3Ccircle cx='9.4' cy='11.8' r='1.2' fill='%23a8a7c6' stroke='none'/%3E%3Ccircle cx='16.6' cy='11.8' r='1.2' fill='%23a8a7c6' stroke='none'/%3E%3Cpath d='M8.6 16.4q4.4 4 8.8 0'/%3E%3Ccircle cx='22' cy='22' r='6' fill='%231e1b44' stroke='none'/%3E%3Ccircle cx='22' cy='22' r='4.6' fill='%23a8a7c6' stroke='none'/%3E%3Cpath d='M22 19.6v4.8M19.6 22h4.8' stroke='%231e1b44' stroke-width='1.8'/%3E%3C/svg%3E" alt="Emojis">
+      <img class="ic press" id="kGal" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23a8a7c6' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6.2 21.6 3.6q2-.3 2.4 1.7l.4 2'/%3E%3Crect x='3.5' y='8.5' width='20.5' height='15.5' rx='3'/%3E%3Cpath d='M3.8 21 10 14.8l4.6 4.4 3-2.8 6.2 5.4'/%3E%3Ccircle cx='17.6' cy='13.4' r='1.6'/%3E%3C/svg%3E" alt="Imagen">
       <div id="kSend"></div>
     </div>
     <input type="file" id="kFile" accept="image/*" hidden="">
@@ -1225,8 +1224,7 @@ html.light #detail .dsh{box-shadow:none}
     <div class="hd lx">Ajustes</div>
     <div class="ajl">
       <div class="ln"></div>
-      <div class="rw lx" id="rwColor">Cambiar color del fondo</div>
-      <div id="cpBox"><div class="md" id="mdDark">Oscuro</div><div class="md" id="mdLight">Claro</div><div id="cpSw"></div></div>
+      <div class="rw lx" id="rwColor">Tema<span class="tp"><b id="mdDark">Oscuro</b><b id="mdLight">Claro</b></span></div>
       <div class="ln"></div>
       <div class="rw lx" id="rwMedia"><i class="ck"></i>No mostrar embeds sin multimedia</div>
       <div class="ln"></div>
@@ -1313,8 +1311,8 @@ html.light #detail .dsh{box-shadow:none}
 .shI span{margin-top:calc(2*var(--u));width:100%;text-align:center;font-weight:500;font-size:calc(9*var(--u));line-height:calc(11*var(--u))}
 .shI.mas i{background:#fff}
 .shI.mas i::before,.shI.mas i::after{content:"";position:absolute;left:50%;top:50%;background:#000;border-radius:calc(4*var(--u))}
-.shI.mas i::before{width:calc(6.5*var(--u));height:calc(24.5*var(--u));margin:U(-12.25) 0 0 U(-3.25)}
-.shI.mas i::after{width:calc(24.5*var(--u));height:calc(6.5*var(--u));margin:U(-3.25) 0 0 U(-12.25)}
+.shI.mas i::before{width:calc(6.5*var(--u));height:calc(24.5*var(--u));margin:calc(-12.25*var(--u)) 0 0 calc(-3.25*var(--u))}
+.shI.mas i::after{width:calc(24.5*var(--u));height:calc(6.5*var(--u));margin:calc(-3.25*var(--u)) 0 0 calc(-12.25*var(--u))}
 /* ---- "Reportar" (.fig: fondo desenfocado + panel 385x322 con borde blanco) ---- */
 #rpOv{position:absolute;inset:0;z-index:112;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(calc(9*var(--u)));backdrop-filter:blur(calc(9*var(--u)));display:none;opacity:0;transition:opacity .2s}
 #rpOv.on{display:block}#rpOv.in{opacity:1}
@@ -1419,7 +1417,7 @@ function kbFit() {
   const app = document.getElementById("app"); if (!app) return;
   const vv = window.visualViewport, ae = document.activeElement;
   let dy = 0;
-  if (vv && typingNow()) {
+  if (vv && typingNow() && !(ae.closest && ae.closest("#comments"))) {   // en comentarios la barra ya sube sola con el teclado: no mover también la app (era el desfase)
     const r = ae.getBoundingClientRect(), bottom = vv.offsetTop + vv.height - 8;
     if (r.bottom > bottom) dy = r.bottom - bottom;
   }
@@ -2478,6 +2476,32 @@ function kItem(c) {
   const rb = document.createElement("span"); rb.className = "rb"; rb.setAttribute("role", "button"); rb.textContent = "Responder";
   rb.onclick = ev => { ev.stopPropagation(); kSetReply({ id: c.id, username: nm }); kIn.focus(); };
   dt.appendChild(rb);
+  const cr = document.createElement("div"); cr.className = "cr";
+  cr.innerHTML = '<span class="h" role="button" tabindex="0" aria-label="Corazón"><img src="img/heart.png" alt=""><b></b></span><span class="d" role="button" tabindex="0" aria-label="Corazón roto"><img src="img/icon6.png" alt=""><b></b></span>';
+  d.appendChild(cr);
+  const rxPaint = () => {
+    const h = cr.querySelector(".h"), x = cr.querySelector(".d");
+    h.querySelector("b").textContent = cnt(c.hearts || 0); x.querySelector("b").textContent = cnt(c.dislikes || 0);
+    h.classList.toggle("on", c.my_react === "heart"); x.classList.toggle("on", c.my_react === "dislike");
+    h.querySelector("img").src = c.my_react === "heart" ? "img/heart_red.png" : "img/heart.png";
+  };
+  rxPaint();
+  const rxTap = kind => async ev => {
+    ev.stopPropagation();
+    if (cr.dataset.busy) return; cr.dataset.busy = "1";
+    const prev = { hearts: c.hearts || 0, dislikes: c.dislikes || 0, my_react: c.my_react || null }, was = prev.my_react, next = was === kind ? null : kind;
+    if (was === "heart") c.hearts = Math.max(0, prev.hearts - 1); if (was === "dislike") c.dislikes = Math.max(0, prev.dislikes - 1);
+    if (next === "heart") c.hearts = (c.hearts || 0) + 1; if (next === "dislike") c.dislikes = (c.dislikes || 0) + 1;
+    c.my_react = next; rxPaint();   // se ve al instante; si el bot falla, se deshace
+    try {
+      const r = await Bot.reactComment(c.id, next);
+      if (r) { c.hearts = r.hearts; c.dislikes = r.dislikes; c.my_react = r.my_react; rxPaint(); }
+    } catch (e) {
+      Object.assign(c, prev); rxPaint();
+      if (!e.needLogin) toast(e.status === 404 ? "Tu bot aún no tiene la ruta para reaccionar a comentarios" : errMsg(e));
+    } finally { delete cr.dataset.busy; }
+  };
+  cr.querySelector(".h").onclick = rxTap("heart"); cr.querySelector(".d").onclick = rxTap("dislike");
   const ed = d.querySelector(".ed"), del = d.querySelector(".del");
   if (ed) ed.onclick = () => kEdit(c, d);
   if (del) del.onclick = () => kAskDelete(c, d);
@@ -2552,8 +2576,8 @@ $("kList").addEventListener("scroll", () => { const l = $("kList"); if (kNext &&
   const C = $("comments"), sheet = C.querySelector(".sheet"), L = $("kList");
   const moving = () => [sheet, $("kPill"), $("kAtt"), $("kEAtt"), $("kThumbBox")].filter(Boolean);
   let peeked = false;   // se encendió el menú principal debajo para que se vea al deslizar
-  const SKIP = "#kSort,.ca,.cf,.ked,textarea,input,[contenteditable],.rb,.ci .im,.ci .emb";
-  let sy = 0, st = 0, dy = 0, armed = false, drag = false, last = 0, lt = 0, vy = 0, swallow = false;
+  const SKIP = "#kSort,.ca,.cf,.cr,.ked,textarea,input,[contenteditable],.rb,.ci .im,.ci .emb";
+  let inList = false, sy = 0, st = 0, dy = 0, armed = false, drag = false, last = 0, lt = 0, vy = 0, swallow = false;
   const unit = () => (C.clientWidth || 412) / 412;
   function put(y, anim) {
     moving().forEach(el => { el.style.transition = anim ? "transform .24s cubic-bezier(.2,.8,.2,1)" : "none"; el.style.transform = y ? "translate3d(0," + y + "px,0)" : ""; });
@@ -2563,14 +2587,15 @@ $("kList").addEventListener("scroll", () => { const l = $("kList"); if (kNext &&
     drag = false; dy = 0; vy = 0; armed = false;
     if (current !== "comments" || C.classList.contains("typing") || C.classList.contains("emo")) return;
     if (t && t.closest && t.closest(SKIP)) return;
-    if (t && L.contains(t)) return;   // en la lista, tirar hacia abajo refresca (ptr); se cierra arrastrando la cabecera o el video
+    inList = !!(t && L.contains(t));
+    if (inList && L.scrollTop > 1) return;   // dentro de la lista solo arranca si ya está arriba del todo (si no, es un scroll normal)
     armed = true; sy = y; last = y; lt = performance.now(); st = lt;
   }
   function move(y, ev) {
     if (!armed) return;
     dy = y - sy;
     if (!drag) {
-      if (dy < -8) { armed = false; return; }
+      if (dy < -8 || (inList && L.scrollTop > 1)) { armed = false; return; }
       if (dy > 8) {
         drag = true; moving().forEach(el => el.style.willChange = "transform");
         if (!C.classList.contains("over")) { C.classList.add("peek"); $("menu").classList.add("on"); peeked = true; }   // desde el detalle: debajo aparece el menú principal
@@ -3693,7 +3718,7 @@ function apBind(uid, cb) { uid = String(uid || ""); if (!uid) return; const c = 
 /* ---------- Ajustes en la cuenta: se abren igual desde cualquier dispositivo ----------
    Contrato con el bot:  GET /api/me/settings -> { settings: {...} }   PUT /api/me/settings  { settings: {...} }  (ver ajustes-servidor.js)
    Gana el más reciente (S.t). Si el bot aún no tiene la ruta, todo sigue funcionando solo en este teléfono. */
-const SYNC_KEYS = ["mode", "color", "noMedia", "fypBlock", "ign", "showIgn", "nick", "avatar", "banner"];
+const SYNC_KEYS = ["mode", "noMedia", "fypBlock", "ign", "showIgn", "nick", "avatar", "banner"];
 let setSrvOff = false, setPushT = null, setPullAt = 0;
 const setSnap = () => { const o = { t: S.t || 0 }; SYNC_KEYS.forEach(k => { if (S[k] !== undefined) o[k] = S[k]; }); return o; };
 function setReq(method, body) {
@@ -3717,13 +3742,15 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { try { if (F.vid) F.vid.pause(); if (vid) vid.pause(); } catch (e) {} }   // app en segundo plano: nada suena
   else { try { if (F.vid && fCanPlay()) F.vid.play().catch(() => {}); if (vid && plCanPlay()) vid.play().catch(() => {}); } catch (e) {} if (Date.now() - setPullAt > 30000) pullSettings(); }
 });
-const THEMES = { dark: ["#050412", "#120111", "#120103", "#100b02", "#030d02", "#011212"], light: ["#bcb8ff", "#ffbdfb", "#ffb2bc", "#ffe7ba", "#a8ff9d", "#aefdff"] };
+const THEMES = { dark: "#050412", light: "#f1f0ff" };   // un solo fondo por modo
 function hexMul(h, k) { const n = parseInt(h.slice(1), 16); return "#" + [16, 8, 0].map(sh => Math.max(0, Math.min(255, Math.round(((n >> sh) & 255) * k))).toString(16).padStart(2, "0")).join(""); }
 function hexTint(h, t) { const n = parseInt(h.slice(1), 16); return "#" + [16, 8, 0].map(sh => { const v = (n >> sh) & 255; return Math.round(v + (255 - v) * t).toString(16).padStart(2, "0"); }).join(""); }
 function applyTheme() {
-  const light = S.mode === "light", i = Math.min(Math.max(S.color | 0, 0), 5), c = THEMES[light ? "light" : "dark"][i], root = document.documentElement;
+  const light = S.mode === "light", c = THEMES[light ? "light" : "dark"], root = document.documentElement;
   root.classList.toggle("light", light);
   root.style.setProperty("--bg-main", c);   // fondo sólido
+  root.style.colorScheme = light ? "light" : "dark";   // barras de scroll / controles nativos acordes al tema
+  const cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute("content", light ? "light" : "dark");
   const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", c);
 }
 applyTheme();
@@ -3731,11 +3758,6 @@ function renderSettings() {
   $("rwMedia").querySelector(".ck").classList.toggle("on", !!S.noMedia);
   $("rwIgn").querySelector(".ck").classList.toggle("on", !!S.showIgn);
   const light = S.mode === "light"; $("mdDark").classList.toggle("on", !light); $("mdLight").classList.toggle("on", light);
-  const box = $("cpSw"); box.innerHTML = "";
-  THEMES[light ? "light" : "dark"].forEach((c, i) => {
-    const e = document.createElement("i"); e.style.left = calcU(44 + 58 * i); e.style.background = c; if (i === (S.color | 0)) e.className = "on";
-    e.onclick = () => { S.color = i; saveS(); applyTheme(); renderSettings(); }; box.appendChild(e);
-  });
 }
 const calcU = n => "calc(" + n + "*var(--u))";
 function openSettings() { renderSettings(); if (current !== "settings") show("settings"); }
@@ -3818,7 +3840,6 @@ $("mnMsg").onclick = async () => {
   if (!d) { try { d = sl._d = await api("/api/embeds/" + sl._it.id, 2); } catch (e) {} }
   if (d && d.message_url) openExternal(d.message_url); else toast("No hay mensaje original");
 };
-$("rwColor").onclick = () => $("cpBox").classList.toggle("open");
 /* ---------- Tags ocultos en el FYP (solo FYP; el buscador no cambia) ---------- */
 function renderTg() {
   const L = $("tgList"); L.innerHTML = "";
@@ -5012,7 +5033,6 @@ try { if (window.Native && typeof Native.otaBootOk === "function") Native.otaBoo
       if (cur !== it) return;
       if (r[0]) dStats(r[0]);
       if (r[1]) { detail = r[1]; fillDetail(it, r[1]); fadeBottom(); } } },
-    comments: { area: "kList", sc: "kList", ok: () => { const C = document.getElementById("comments"); return !C.classList.contains("typing") && !C.classList.contains("emo") && !!cur; }, refresh: async () => { await wait(() => kBusy, 6000); await kLoad(true); } },
     usearch: { area: "usList", sc: "usList", ok: () => true, refresh: async () => { const v = document.getElementById("uq").value.trim(); if (v) await uSearch(v); else await sleep(500); } },
     social: { area: "scList", sc: "scList", ok: () => true, refresh: async () => { await scLoad(); } }
   };
@@ -5102,4 +5122,186 @@ try { if (window.Native && typeof Native.otaBootOk === "function") Native.otaBoo
   S.addEventListener("click", e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);   // el arrastre no abre un perfil
 })();
 </script>
+<style id="kStyle2">
+/* ===== Comentarios: nuevo diseño (tarjeta grande, botones circulares, corazones abajo a la derecha) ===== */
+#kList{padding-left:calc(14*var(--u));padding-right:calc(14*var(--u))}
+.ci{padding:calc(14*var(--u)) calc(16*var(--u)) calc(14*var(--u));margin-bottom:calc(16*var(--u));border-radius:calc(22*var(--u));background:#181824;border:1px solid rgba(160,175,255,.16);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 calc(2*var(--u)) calc(10*var(--u)) rgba(0,0,0,.25)}
+.ci .av{left:calc(16*var(--u));top:calc(14*var(--u));width:calc(36*var(--u));height:calc(36*var(--u));background:#fff;color:#14123a;box-shadow:0 0 0 calc(2*var(--u)) #fff}
+.ci .un{margin-left:calc(46*var(--u));height:calc(36*var(--u));line-height:calc(36*var(--u));font-size:calc(20*var(--u));font-weight:700;color:#fff;padding-right:calc(84*var(--u))}
+.ci .tx{margin-top:calc(8*var(--u));font-size:calc(17*var(--u));line-height:calc(22*var(--u));font-weight:500;color:#fff}
+.ci .dt{margin-top:calc(10*var(--u));font-size:calc(14*var(--u));line-height:calc(24*var(--u));font-weight:600;opacity:1;color:#8d8d99}
+.ci .dt i{color:#8d8d99}
+.ci .rb{margin-left:calc(14*var(--u));font-weight:700;opacity:1;color:#8d8d99}
+.ci .rt{margin-left:calc(46*var(--u));color:#8d8d99;opacity:1}
+/* editar / borrar */
+.ci .ca{right:calc(14*var(--u));top:calc(14*var(--u));gap:calc(8*var(--u))}
+.ci .ca b{width:calc(34*var(--u));height:calc(34*var(--u));background:#3a3a46}
+.ci .ca b:hover{background:#4a4a58}
+.ci .ca b.del{background:rgba(150,30,30,.55)}
+.ci .ca b.del:hover{background:rgba(190,40,40,.7)}
+.ci .ca svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:#fff;stroke:#fff;stroke-width:1}
+.ci .ca b.del svg{fill:none;stroke:#e0342c;stroke-width:2}
+/* corazones */
+.ci .cr{position:absolute;right:calc(16*var(--u));bottom:calc(14*var(--u));display:flex;align-items:center;gap:calc(18*var(--u))}
+.ci .cr span{display:flex;align-items:center;gap:calc(4*var(--u));cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}.ci .cr span:active{transform:scale(.88)}
+.ci .cr .d.on img{filter:brightness(0) invert(23%) sepia(96%) saturate(5500%) hue-rotate(350deg) brightness(95%)}
+.ci .cr img{width:calc(23*var(--u));height:calc(23*var(--u));object-fit:contain}
+.ci .cr b{font-weight:700;font-size:calc(15*var(--u));color:#fff}
+.ci .cf{margin-bottom:calc(30*var(--u))}
+/* tema claro */
+html.light .ci{background:#fff;border-color:rgba(20,18,58,.15)}
+html.light .ci .un,html.light .ci .tx,html.light .ci .cr b{color:#14123a}
+html.light .ci .ca b{background:#e2e2ea}
+html.light .ci .ca b.del{background:rgba(224,52,44,.15)}
+html.light .ci .ca svg{fill:#14123a;stroke:#14123a}
+html.light .ci .ca b.del svg{fill:none;stroke:#e0342c}
+html.light .ci .cr span:not(.on) img{filter:invert(1)}
+</style>
+<style id="kStyle3">
+/* ===== Barra de comentar: píldora oscura con iconos grises (emoji, imagen, embed) ===== */
+#kPill{background:#1e1b44;border:1px solid rgba(160,175,255,.14);box-shadow:0 calc(4*var(--u)) calc(16*var(--u)) rgba(0,0,0,.3)}
+#kIn{color:#fff;font-weight:500}
+#kIn:empty::before{color:#8e8ca8}
+#kPill .ic{bottom:calc(9*var(--u));width:calc(28*var(--u));height:calc(28*var(--u))}
+#kEmo{left:calc(196*var(--u))}
+#kGal{left:calc(233*var(--u))}
+#kEmb{left:calc(270*var(--u))}
+#kSend{background:#3a42d0}
+html.light #kPill{background:#e6e6f4;border-color:rgba(20,18,58,.15)}
+html.light #kIn{color:#14123a}
+html.light #kIn:empty::before{color:rgba(20,18,58,.5)}
+html.light #kPill .ic{filter:brightness(.4)}
+</style>
+<script>
+/* Marca #account / #uconfig con la clase "hasbn" cuando tienen banner (para el estilo del texto en modo claro) */
+(function () {
+  [["acBanner", "account"], ["ucBanner", "uconfig"]].forEach(function (p) {
+    var b = document.getElementById(p[0]), sec = document.getElementById(p[1]); if (!b || !sec) return;
+    var sync = function () { sec.classList.toggle("hasbn", !!(b.style.backgroundImage && b.style.backgroundImage !== "none")); };
+    new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ["style"] }); sync();
+  });
+})();
+</script>
+<style id="lightCss">
+/* =====================================================================
+   MODO CLARO (solo Oscuro / Claro). Se activa con <html class="light">.
+   Los videos, el reproductor y el zoom siguen en negro a propósito.
+   ===================================================================== */
+html.light{--ink:#14123a;--mute:rgba(20,18,58,.6);--line:rgba(20,18,58,.14);--soft:rgba(20,18,58,.08);--link:#3a42d0}
+
+/* ---- pestañas, lupa y engranaje ---- */
+html.light .tabs b{color:var(--ink);text-shadow:none}
+html.light .tabs .pill{background:rgba(20,18,58,.1)}
+html.light .tico{filter:invert(1)}
+html.light #menu.hold .tico,html.light #menu.ownop .tico,html.light #menu.om .tico{filter:none}   /* encima del velo oscuro se quedan blancos */
+html.light #tpTabs b.on,html.light #scTabs b.on{background:rgba(20,18,58,.1)}
+
+/* ---- barra de abajo ---- */
+html.light .bar{--navbg:#fff}
+html.light .bar b:not(.cur):not(.bA){box-shadow:0 calc(2*var(--u)) calc(8*var(--u)) rgba(20,18,58,.22)}
+
+/* ---- buscador ---- */
+html.light .search{background:#fff}
+html.light .search:not(:focus-within){box-shadow:0 0 0 1px var(--line)}
+
+/* ---- lista ---- */
+html.light #sbTrack{background:rgba(20,18,58,.1)}
+html.light #sbThumb{background:rgba(20,18,58,.35)}
+html.light #state .load{color:var(--ink)}
+html.light #state .empty{color:var(--mute)}
+html.light #state .fail{color:#0a7bb0;text-shadow:none}
+html.light .tr{color:var(--ink)}
+html.light .acT.on,html.light #pkSw b.on{background:var(--ink)}
+html.light .acT.on img,html.light #pkSw b.on img{filter:brightness(0) invert(1)}
+
+/* ---- iconos blancos (corazón, comentarios, compartir...) sobre fondo claro ---- */
+html.light #detail .dstat img:not(.on):not([src*="red"]){filter:invert(1)}
+html.light .xi:not(.on):not([src*="red"]){filter:invert(1)}
+
+/* ---- botón Seguir / cuenta / usuarios ---- */
+html.light .fbtn:not(.on){background:var(--ink);color:#fff}
+html.light .fbtn.on{background:rgba(20,18,58,.12);color:var(--ink)}
+html.light #acOut,html.light .ur .fb{background:var(--ink);color:#fff}
+html.light #acNick,html.light #ucNick{-webkit-text-stroke:0;text-shadow:0 0 calc(8*var(--u)) rgba(255,255,255,.95)}
+html.light #acAt,html.light #acJoin{text-shadow:0 0 calc(6*var(--u)) rgba(255,255,255,.95)}
+/* con banner: el texto vuelve al estilo del modo oscuro (blanco con sombra negra) */
+html.light #account.hasbn #acNick,html.light #uconfig.hasbn #ucNick{color:#fff;-webkit-text-stroke:calc(.5*var(--u)) #000;paint-order:stroke fill;text-shadow:0 0 calc(14.9*var(--u)) #000}
+html.light #account.hasbn #acAt{color:#fff;text-shadow:0 0 calc(4*var(--u)) #000}
+html.light #account.hasbn #acJoin{color:#fff;text-shadow:0 0 calc(9*var(--u)) #000}
+
+/* ---- Ajustes ---- */
+html.light .ajl .ln{background:var(--line)}
+html.light .ajl .rw:active{background:var(--soft)}
+html.light .ajl .rw .tp{background:var(--soft)}
+html.light .ajl .rw .tp b.on{background:var(--ink);color:#fff}
+html.light .ajl .ck{border-color:rgba(20,18,58,.5)}
+html.light .ajl .ck.on{background:var(--ink);border-color:var(--ink)}
+html.light #tgBox input{border-color:var(--line);background:var(--soft)}
+html.light #tgBox .sb{background:var(--ink);color:#fff}
+html.light #tgBox .tgc{background:var(--soft)}
+html.light #tgBox #tgAll .tgc.on{background:var(--ink);color:#fff}
+
+/* ---- Crear embed ---- */
+html.light #cTitle,html.light #cUrl,html.light #cTg{color:var(--ink)}
+html.light #cTitle::placeholder{color:rgba(20,18,58,.45)}
+html.light #cUrl::placeholder,html.light #cTg::placeholder{color:rgba(20,18,58,.55)}
+html.light #cDrop,html.light #cTg{background:rgba(20,18,58,.08)}
+html.light #cDrop .vi{filter:none}
+html.light #create.filled #cUrl{color:#fff}
+html.light .cop{background:rgba(20,18,58,.1);color:var(--ink)}
+html.light .cop:active{background:rgba(20,18,58,.18)}
+html.light #cIA{background:rgba(20,18,58,.08);color:var(--ink)}
+html.light #cIA i{border-color:var(--ink)}
+html.light #cIA.on{background:#7c4dff;color:#fff}
+html.light #cIA.on i{background:#fff;border-color:#fff}
+html.light .cbtn{color:#fff}
+
+/* ---- Configuración de usuario / recortar ---- */
+html.light #ucName{color:var(--ink);border-bottom-color:var(--line)}
+html.light #ucName::placeholder{color:var(--ink);opacity:.5}
+html.light #crZw{color:var(--ink)}
+html.light #crCancel{background:var(--soft);color:var(--ink)}
+html.light #crOk{background:var(--ink);color:#fff}
+
+/* ---- Comentarios ---- */
+html.light #kSort{background:#fff;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgba(20,18,58,.22),0 0 0 1px var(--line)}
+html.light #kSort b.on{background:var(--soft)}
+html.light .ci .ked textarea{background:#fff;color:var(--ink);border-color:var(--line)}
+html.light .ci .cf b.yes,html.light .ci .ked .kbt b.ok{color:#fff}
+
+/* ---- hojas de opciones (menú, mi video, detalle) ---- */
+html.light #mnSheet,html.light #ownSheet,html.light #dtSheet,html.light #omSheet{background:#fff;color:var(--ink);box-shadow:0 calc(-6*var(--u)) calc(24*var(--u)) rgba(20,18,58,.18)}
+html.light #mnSheet .dd i,html.light #ownSheet .dd i,html.light #dtSheet .dd i{background:var(--ink)}
+html.light body #mnSheet .o,html.light body #ownSheet .o,html.light body #dtSheet .o{color:var(--ink)}
+html.light body #mnSheet .o.rd,html.light body #ownSheet .o.rd,html.light body #dtSheet .o.rd{color:#ff5b5b}
+html.light #mnSheet .spr,html.light #ownSheet .spr,html.light #dtSheet .spr{color:var(--ink)}
+html.light #mnSheet .spc,html.light #ownSheet .spc,html.light #dtSheet .spc{background:var(--soft)}
+html.light #mnSheet .spc b.on,html.light #ownSheet .spc b.on,html.light #dtSheet .spc b.on{background:rgba(20,18,58,.18)}
+html.light #omSheet .ob{color:var(--ink)}
+html.light #omSheet .ob.rd{color:#ff2d2d}
+
+/* ---- hoja Compartir ---- */
+html.light #shBox{background:#fff;color:var(--ink);box-shadow:0 calc(-6*var(--u)) calc(24*var(--u)) rgba(20,18,58,.18)}
+html.light #shIc{filter:invert(1)}
+html.light .shI.ln i{border-color:var(--ink)}
+html.light .shI.ln i img{filter:invert(1)}
+html.light .shI.ln.on i{background:var(--soft)}
+html.light .shI.mas i{background:var(--ink)}
+html.light .shI.mas i::before,html.light .shI.mas i::after{background:#fff}
+
+/* ---- Reportar y Editar embed ---- */
+html.light #rpBox{background:#fff;color:var(--ink);border-color:var(--line)}
+html.light #rpMsg{background:#ececf6}
+html.light #edm{background:rgba(241,240,255,.6);color:var(--ink)}
+html.light #edm .edc{background:#fff;border-color:var(--line)}
+html.light #edm .edi{background:#ececf6}
+html.light #edm .edch b.on{background:var(--soft)}
+html.light #edm .edf{background:#e3e2f2;border-color:var(--line)}
+html.light #edm .edf canvas+canvas{border-left-color:var(--line)}
+html.light #edm .edbt div{color:#fff}
+html.light #edm .edbt div.g{background:var(--soft);color:var(--ink)}
+
+/* ---- aviso flotante ---- */
+html.light #toast{background:var(--ink);color:#fff}
+</style>
 </body></html>

@@ -135,6 +135,8 @@ window.Bot = (function () {
     deleteComment: id => post("/api/comments/" + id + "/delete"),
     /** Edita el texto de un comentario propio. Requiere POST /api/comments/:id/edit en el bot. */
     editComment: (id, { text }) => post("/api/comments/" + id + "/edit", { text }, { tries: 1 }),
+    /** Corazón / corazón roto de un comentario. kind = "heart" | "dislike" | null (quitar). Requiere POST /api/comments/:id/react. Devuelve { hearts, dislikes, my_react }. */
+    reactComment: (id, kind) => post("/api/comments/" + id + "/react", { kind: kind || null }, { tries: 1 }),
     follow: (userId, on = true) => post("/api/users/" + userId + "/follow", { follow: on }),
     userSocial: userId => get("/api/users/" + userId + "/social"),
     /** Seguidores de un usuario (cualquier cuenta): { items:[{ id, username, nickname, avatar, joined_at, is_following }] }. Requiere GET /api/users/:id/followers en el bot. */

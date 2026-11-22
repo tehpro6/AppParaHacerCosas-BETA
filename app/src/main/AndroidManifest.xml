@@ -4,6 +4,8 @@
     <!-- Permisos originales y nuevos combinados -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <!-- Picture-in-picture: ventana flotante sobre otras apps (el usuario lo activa en Ajustes) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
         android:label="app para hacer cosas"
@@ -24,6 +26,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Ventana flotante del picture-in-picture -->
+        <service android:name=".PipService" android:exported="false" />
 
     </application>
 </manifest>

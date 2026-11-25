@@ -423,6 +423,14 @@ body #mnSheet .o::before,body #ownSheet .o::before,body #opSheet .o::before,body
 .spr::before{top:calc(4*var(--u))}
 .spl{font-size:calc(18*var(--u))!important}
 .spc b{font-size:calc(12*var(--u))}
+/* Desplazamiento automático (fila con interruptor en las Opciones del FYP) */
+.spr.aut{padding-left:calc(36*var(--u));cursor:pointer;-webkit-user-select:none;user-select:none;--ic:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M7 6l5 5 5-5%27/%3E%3Cpath d=%27M7 13l5 5 5-5%27/%3E%3C/svg%3E")}
+.spr.aut:active{opacity:.6}
+.spr.aut .spl{flex:1;font-size:calc(16*var(--u))!important}
+.sw{position:relative;flex:none;width:calc(40*var(--u));height:calc(22*var(--u));border-radius:calc(11*var(--u));background:rgba(255,255,255,.18);transition:background .15s}
+.sw::after{content:"";position:absolute;left:calc(3*var(--u));top:calc(3*var(--u));width:calc(16*var(--u));height:calc(16*var(--u));border-radius:50%;background:#fff;transition:transform .15s}
+.sw.on{background:#43e3ff}.sw.on::after{transform:translateX(calc(18*var(--u)))}
+html.light .sw{background:#c5d3ef}html.light .sw.on{background:#5b8cff}
 
 /* ---------- botón + (Group 6) en la lista ---------- */
 #plus{position:absolute;left:calc(176*var(--u));bottom:calc(26*var(--u));width:calc(61*var(--u));height:calc(60*var(--u));border-radius:50%;background:#d9d9d9;cursor:pointer;z-index:4;box-shadow:0 calc(4*var(--u)) calc(14*var(--u)) rgba(0,0,0,.35)}
@@ -970,9 +978,9 @@ html.light #detail .dsh{box-shadow:none}
   <!-- Menu Inicio_Vertical (FYP de embeds random) -->
   <section id="menu" class="screen bg-main" data-tabs="emb" data-bar="">
     <div id="mnScrim"></div>
-    <div id="mnSheet" style="top:calc(100% - 506*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-copy" id="mnCp" style="top:calc(84*var(--u))">Copiar enlace</div><div class="o i-dl" id="mnDl" style="top:calc(134*var(--u))">Descargar video</div><div class="o i-msg" id="mnMsg" style="top:calc(184*var(--u))">Ir al mensaje original</div><div class="o i-eye" id="mnIg" style="top:calc(284*var(--u))">Ignorar embed</div><div class="o i-star" id="mnFv" style="top:calc(334*var(--u))">Añadir a favorito</div><div class="o i-warn" id="mnRp" style="top:calc(384*var(--u))">Reportar embed</div><div class="o i-pip" id="mnPip" style="top:calc(434*var(--u))">Picture-in-picture</div></div>
+    <div id="mnSheet" style="top:calc(100% - 556*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-copy" id="mnCp" style="top:calc(84*var(--u))">Copiar enlace</div><div class="o i-dl" id="mnDl" style="top:calc(134*var(--u))">Descargar video</div><div class="o i-msg" id="mnMsg" style="top:calc(184*var(--u))">Ir al mensaje original</div><div class="spr aut" id="mnAuto" style="top:calc(284*var(--u))"><span class="spl">Desplazamiento automático</span><span class="sw"></span></div><div class="o i-eye" id="mnIg" style="top:calc(334*var(--u))">Ignorar embed</div><div class="o i-star" id="mnFv" style="top:calc(384*var(--u))">Añadir a favorito</div><div class="o i-warn" id="mnRp" style="top:calc(434*var(--u))">Reportar embed</div><div class="o i-pip" id="mnPip" style="top:calc(484*var(--u))">Picture-in-picture</div></div>
     <div id="ownScrim"></div>
-    <div id="ownSheet" style="top:calc(100% - 606*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-edit" id="ownEd" style="top:calc(84*var(--u))">Editar embed</div><div class="o i-copy" id="ownCp" style="top:calc(134*var(--u))">Copiar enlace</div><div class="o i-dl" id="ownDl" style="top:calc(184*var(--u))">Descargar video</div><div class="o i-msg" id="ownMsg" style="top:calc(234*var(--u))">Ir al mensaje original</div><div class="o i-eye" id="ownIg" style="top:calc(334*var(--u))">Ignorar embed</div><div class="o i-star" id="ownFv" style="top:calc(384*var(--u))">Añadir a favorito</div><div class="o i-warn" id="ownRp" style="top:calc(434*var(--u))">Reportar embed</div><div class="o i-del rd" id="ownLd" style="top:calc(484*var(--u))">Borrar embed</div><div class="o i-pip" id="ownPip" style="top:calc(534*var(--u))">Picture-in-picture</div></div>
+    <div id="ownSheet" style="top:calc(100% - 656*var(--u))"><div class="dd"><i></i><i></i><i></i></div><div class="h">Opciones</div><div class="o i-edit" id="ownEd" style="top:calc(84*var(--u))">Editar embed</div><div class="o i-copy" id="ownCp" style="top:calc(134*var(--u))">Copiar enlace</div><div class="o i-dl" id="ownDl" style="top:calc(184*var(--u))">Descargar video</div><div class="o i-msg" id="ownMsg" style="top:calc(234*var(--u))">Ir al mensaje original</div><div class="spr aut" id="ownAuto" style="top:calc(334*var(--u))"><span class="spl">Desplazamiento automático</span><span class="sw"></span></div><div class="o i-eye" id="ownIg" style="top:calc(384*var(--u))">Ignorar embed</div><div class="o i-star" id="ownFv" style="top:calc(434*var(--u))">Añadir a favorito</div><div class="o i-warn" id="ownRp" style="top:calc(484*var(--u))">Reportar embed</div><div class="o i-del rd" id="ownLd" style="top:calc(534*var(--u))">Borrar embed</div><div class="o i-pip" id="ownPip" style="top:calc(584*var(--u))">Picture-in-picture</div></div>
     <div id="omSheet"><div class="h">Opciones</div><div class="ob ed" id="omEd"><i><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><span>Editar embed</span></div><div class="ob rd" id="omLd"><i><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></i><span id="omLb">Borrar embed</span></div></div>
     <div id="edm"><div class="edc">
       <label class="edl" for="edName">Modificar nombre</label>
@@ -2770,6 +2778,7 @@ document.querySelectorAll("#pkSw b").forEach(b => b.onclick = () => {   // alter
 $("dCom").onclick = openComments;
 
 /* ================= FYP: embeds al azar (Menu Inicio_Vertical) ================= */
+let fAutoNext = () => false;   // lo define el deslizador del FYP (salta al embed siguiente con su animación)
 const F = { total: 0, lastUser: "", lastSrc: -1, seen: new Set(), dis: new Set(), idx: -1, sl: null, vid: null, tok: 0, busy: false, x: false, err: false, mutedByForce: false };
 const fS = $("fScroll");
 let fBusy = false;   // arrastrando / animando el cambio de embed: no activar hasta que termine
@@ -3042,9 +3051,14 @@ const fCanPlay = () => !document.hidden && (current === "menu" || current === "z
 function fPlay(sl, m) {
   if (!m || !m.url || m.isImage) return;
   const v = document.createElement("video"), it = sl._it;
-  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.loop = true; v.preload = "auto"; spdBind(v, it.id); thumbOf(it).then(u => { if (!v.currentTime) v.poster = u; }, () => {});
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.loop = !S.autoscroll; v.preload = "auto"; spdBind(v, it.id); thumbOf(it).then(u => { if (!v.currentTime) v.poster = u; }, () => {});
   v.onplaying = () => { v.classList.add("on"); $("fProg").style.display = "block"; $("menu").classList.add("pg"); };
   v.ontimeupdate = () => { if (v.duration) { if (!fDrag) $("fProg").firstElementChild.style.width = (v.currentTime / v.duration * 100) + "%"; $("fTc").textContent = fmtTime(v.currentTime); $("fTd").textContent = fmtTime(v.duration); } };
+  v.onended = () => {   // desplazamiento automático: al terminar el video pasa al siguiente embed (si no se puede, se repite)
+    if (F.vid !== v) return;
+    if (S.autoscroll && current === "menu" && !F.x && !F.k && fS.children.length - 1 > F.idx && fAutoNext()) return;
+    v.currentTime = 0; v.play().catch(() => {});
+  };
   v.onpause = () => { sl.classList.add("paused"); $("menu").classList.add("ps"); }; v.onplay = () => { sl.classList.remove("paused"); $("menu").classList.remove("ps"); };
   let retried = false;
   v.onerror = async () => {
@@ -3817,6 +3831,7 @@ const holdOff = () => { clearTimeout(holdT); clearTimeout(holdHide); $("menu").c
     if (!lock() || e.ctrlKey) return; e.preventDefault(); const n = Date.now(); if (n < wl || Math.abs(e.deltaY) < 6) return; wl = n + 520;
     snapTo((anim ? tgt : Math.round(fS.scrollTop / H())) + (e.deltaY > 0 ? 1 : -1), 300);
   }, { passive: false });
+  fAutoNext = () => { if (!lock() || down || fBusy) return false; snapTo(Math.round(fS.scrollTop / H()) + 1, 300); return true; };
 })();
 fS.addEventListener("pointerdown", e => { holdOff(); holdFired = false; if (F.x || F.k) return; holdX = e.clientX; holdY = e.clientY; holdT = setTimeout(() => { holdFired = true; const ig = $("mnIg"), sl = F.sl; if (ig) ig.textContent = sl && ignSet().has(String(sl._it.id)) ? "Dejar de ignorar" : "Ignorar embed"; $("menu").classList.add(sl && fOwn(sl._it) ? "ownop" : "hold"); }, 450); });
 fS.addEventListener("pointermove", e => { if (Math.abs(e.clientX - holdX) > 10 || Math.abs(e.clientY - holdY) > 10) clearTimeout(holdT); });
@@ -3872,6 +3887,15 @@ $("tgIn").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); tgAdd(
 $("mdDark").onclick = () => { S.mode = "dark"; saveS(); applyTheme(); renderSettings(); };
 $("mdLight").onclick = () => { S.mode = "light"; saveS(); applyTheme(); renderSettings(); };
 $("rwMedia").onclick = () => { S.noMedia = !S.noMedia; saveS(); renderSettings(); fRefresh(); };   // solo afecta al FYP
+function autoSync() { document.querySelectorAll(".spr.aut .sw").forEach(x => x.classList.toggle("on", !!S.autoscroll)); }
+function autoToggle() {   // Desplazamiento automático (igual que en PC): apagado por defecto
+  S.autoscroll = !S.autoscroll; saveS(); autoSync();
+  if (F.vid) { F.vid.loop = !S.autoscroll; if (S.autoscroll && F.vid.ended) F.vid.onended && F.vid.onended(); }
+  toast(S.autoscroll ? "Desplazamiento automático activado" : "Desplazamiento automático desactivado");
+}
+["mnAuto", "ownAuto"].forEach(i => { const r = $(i); if (!r) return; r.addEventListener("click", e => { e.stopPropagation(); autoToggle(); }); r.addEventListener("pointerdown", e => e.stopPropagation()); });
+autoSync();
+new MutationObserver(autoSync).observe($("menu"), { attributes: true, attributeFilter: ["class"] });
 $("rwIgn").onclick = () => { S.showIgn = !S.showIgn; saveS(); renderSettings(); fRefresh(); toast(S.showIgn ? "Se mostrarán los embeds ignorados" : "Los embeds ignorados vuelven a ocultarse"); };
 
 /* ---------- Buscar usuario ---------- */
@@ -4446,6 +4470,16 @@ function opsSync() {   // textos que cambian: favorito / ignorar
 })();
 
 /* ===== Picture-in-picture: ventana flotante sobre otras apps (pide el permiso "Mostrar sobre otras apps") ===== */
+let pipRetry = null;
+function pipAsk() {   // pide al shell abrir la pantalla del permiso (se prueban los nombres habituales del puente) o, si no, la de Android
+  const np = window.NativePip;
+  if (np) for (const k of ["requestPermission", "askPermission", "requestOverlayPermission", "openOverlaySettings", "openSettings", "grantPermission"]) {
+    if (typeof np[k] === "function") { try { np[k](); return true; } catch (e) {} }
+  }
+  try { if (native && native.open) { native.open("intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;end"); return true; } } catch (e) {}
+  return false;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && pipRetry) { const f = pipRetry; pipRetry = null; setTimeout(f, 500); } });   // al volver de los ajustes de Android se reintenta una vez
 async function pipGo(ctx, getV, close) {
   if (!ctx) return; if (close) close();
   const it = ctx.it, v = (() => { try { return getV(); } catch (e) { return null; } })();
@@ -4457,7 +4491,10 @@ async function pipGo(ctx, getV, close) {
     const t = v && isFinite(v.currentTime) ? Math.round(v.currentTime * 1000) : 0;
     let r = ""; try { r = String(np.start(m.url, t, String(it.title || ""), (v && v.playbackRate) || 1)); } catch (e) {}
     if (r === "ok") { try { if (v) v.pause(); } catch (e) {} toast("Picture-in-picture activado"); }
-    else if (r === "permission") toast("Activa «Mostrar sobre otras apps» para esta app y vuelve a tocar la opción");
+    else if (r === "permission") {   // falta «Mostrar sobre otras apps»: se abre su pantalla y, al volver con el permiso, el PiP arranca solo
+      if (pipAsk()) { pipRetry = () => pipGo(ctx, getV, null); toast("Activa «Mostrar sobre otras apps» para esta app y vuelve"); }
+      else toast("Activa «Mostrar sobre otras apps» para esta app y vuelve a tocar la opción");
+    }
     else toast("No se pudo abrir el picture-in-picture");
     return;
   }

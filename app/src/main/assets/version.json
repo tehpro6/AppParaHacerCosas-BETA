@@ -1,7 +1,7 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.020",
-  "notes": "La opción de cambiar el color del fondo se ha simplificado para solo tener blanco y oscuro",
+  "version": "0.0.021",
+  "notes": "Nueva opción de deslizamiento automatico y arreglos con el picture-in-picture",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk",
   "minShell": 1
 }

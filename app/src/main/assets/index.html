@@ -3563,7 +3563,7 @@ function instVersion() {
   return v;
 }
 const GH_REPO = "tehpro6/App-Para-Hacer-Cosas";   // repo donde se PUBLICAN los releases (.apk)
-const AUTO_UPDATE = true;   // true: al abrir la app, si hay versión nueva se muestra el aviso y se descarga sola (el sistema pide confirmar la instalación)
+const AUTO_UPDATE = false;   // false: al abrir la app, si hay versión nueva solo se muestra el aviso; la actualización empieza únicamente al tocar "Actualizar"
 const APK_NAME = "appparahacercosas.apk";
 const APK_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/" + APK_NAME;   // enlace fijo al .apk del último release
 const OTA_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/appparahacercosas-assets.zip";   // paquete de la interfaz (assets) para actualizar SIN instalar un APK
@@ -3694,10 +3694,7 @@ async function updCheck(manual) {
     if (verCmp(info.version, IV) > 0) {
       if (manual || (current !== "update" && updSkip !== info.version)) {
         updOpen(info);
-        // aviso + descarga automática: el sistema pide confirmar la instalación al terminar
-        if (!manual && AUTO_UPDATE && window.Native && (typeof Native.updateContent === "function" || typeof Native.installApk === "function")) {
-          setTimeout(() => { if (updSkip !== info.version && current === "update") $("upGo").click(); }, 1200);
-        }
+        // solo se muestra el aviso: la descarga/instalación empieza cuando la persona toca "Actualizar" (botón upGo)
       }
     }
     else if (manual) { $("nuVer").textContent = "Versión: " + IV; if (info.name) $("nuName").textContent = info.name; show("noupdate"); }

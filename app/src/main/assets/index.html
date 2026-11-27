@@ -3548,7 +3548,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.017";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "0.0.024";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {
@@ -3601,9 +3601,15 @@ function otaInstall(info, setTxt) {
     try { Native.updateContent(OTA_URL, String(info.version || "")); } catch (e) { reject(e); }
   });
 }
+const OTA_ENABLED = false;   // false: "Actualizar" instala el APK completo (cambia versión, icono y todo). true: solo reemplaza la interfaz (assets) sin tocar el APK
 async function updInstall(info, setTxt) {
   const url = /^https?:\/\//i.test(info.url || "") ? info.url : APK_URL;
-  if (window.Native && typeof Native.updateContent === "function") {   // shell con actualización interna: no se descarga ningún APK
+  const NI = window.NativeInstaller;   // ApkInstaller (si tu shell lo tiene): permiso + descarga + "¿Quieres actualizar esta aplicación?"
+  if (NI && typeof NI.installApk === "function") {
+    if (typeof NI.canInstallApks === "function" && !NI.canInstallApks()) toast("Permite instalar desde esta fuente y vuelve a la app");
+    NI.installApk(url); toast("Descargando la actualización..."); return;
+  }
+  if (OTA_ENABLED && window.Native && typeof Native.updateContent === "function") {   // shell con actualización interna: no se descarga ningún APK
     setTxt("Actualizando...");
     const r = await otaInstall(info, setTxt);
     if (r === "ok") { toast("Actualizado a la versión " + info.version + ". Reiniciando..."); return; }

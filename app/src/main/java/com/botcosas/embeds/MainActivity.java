@@ -97,6 +97,12 @@ public class MainActivity extends AppCompatActivity {
     private class NativeBridge {
         @JavascriptInterface public void open(String u) { runOnUiThread(() -> openExternal(u)); }
 
+        /** Versión real del APK (versionName): la usa la página para saber si hay actualización. */
+        @JavascriptInterface public String getVersion() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+            catch (Exception e) { return ""; }
+        }
+
         @JavascriptInterface public void copy(String t) {
             runOnUiThread(() -> ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE))
                     .setPrimaryClip(ClipData.newPlainText("texto", t)));

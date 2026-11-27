@@ -198,7 +198,7 @@ public class OtaUpdater {
         l.onDone(ok, needsApk, ver, err);
     }
 
-    private void download(String url, File dest, Listener l) throws IOException {
+    static void download(String url, File dest, Listener l) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);
@@ -232,7 +232,7 @@ public class OtaUpdater {
         }
     }
 
-    private byte[] downloadSmall(String url, int max) throws IOException {
+    static byte[] downloadSmall(String url, int max) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);
@@ -253,7 +253,7 @@ public class OtaUpdater {
         }
     }
 
-    private void verifySignature(File zip, byte[] sig) throws IOException {
+    static void verifySignature(File zip, byte[] sig) throws IOException {
         if (OTA_PUBLIC_KEY.isEmpty()) throw new IOException("Falta la clave pública de actualizaciones en la app");
         try {
             PublicKey pk = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.decode(OTA_PUBLIC_KEY, Base64.DEFAULT)));

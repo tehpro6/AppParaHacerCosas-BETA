@@ -21,19 +21,27 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import org.json.JSONObject;
+
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends AppCompatActivity {
+    private static final String START_URL = "https://appassets.androidplatform.net/assets/index.html";
     private WebView web;
+    private ApkInstaller apkInstaller;   // actualiza todo el APK desde dentro
+    private OtaUpdater ota;   // actualización de la interfaz sin instalar APK
     private ValueCallback<Uri[]> filePicker;
     private static final int REQ_FILE = 77;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);   // edge-to-edge
+        apkInstaller = new ApkInstaller(this);
+        ota = new OtaUpdater(this);
+        ota.sanitizeOnStart();   // si la interfaz descargada no arrancó o hay APK nuevo, vuelve a los assets del APK
         web = new WebView(this);
         setContentView(web);
 
@@ -45,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Sirve la carpeta assets/ como https://appassets.androidplatform.net/assets/...
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+                .addPathHandler("/assets/", ota.handler(new WebViewAssetLoader.AssetsPathHandler(this))).build();
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 return loader.shouldInterceptRequest(r.getUrl());
@@ -78,7 +86,8 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+        ota.markLoading();
+        web.loadUrl(START_URL);
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
@@ -97,10 +106,38 @@ public class MainActivity extends AppCompatActivity {
     private class NativeBridge {
         @JavascriptInterface public void open(String u) { runOnUiThread(() -> openExternal(u)); }
 
-        /** Versión real del APK (versionName): la usa la página para saber si hay actualización. */
+        /** Versión instalada: la de la interfaz descargada (si hay) o, si no, la del APK (versionName). */
         @JavascriptInterface public String getVersion() {
+            String o = ota.version();
+            if (o != null && !o.isEmpty()) return o;
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
             catch (Exception e) { return ""; }
+        }
+
+        /** Actualiza el APK completo: descarga, comprueba la firma e instala sin salir de la app. */
+        @JavascriptInterface public void installApk(String url) { apkInstaller.install(url); }
+
+        /** La página llama a esto al terminar de arrancar bien: confirma la interfaz descargada. */
+        @JavascriptInterface public void otaBootOk() { ota.bootOk(); }
+
+        /** Descarga y aplica el paquete de interfaz; avisa a la página con window.__otaProgress / window.__otaResult. */
+        @JavascriptInterface public void updateContent(String url, String version) {
+            ota.update(url, version, new OtaUpdater.Listener() {
+                @Override public void onProgress(int pct) {
+                    runOnUiThread(() -> web.evaluateJavascript("window.__otaProgress&&window.__otaProgress(" + pct + ")", null));
+                }
+                @Override public void onDone(boolean ok, boolean needsApk, String ver, String error) {
+                    runOnUiThread(() -> {
+                        try {
+                            JSONObject r = new JSONObject();
+                            r.put("ok", ok); r.put("needsApk", needsApk);
+                            r.put("version", ver == null ? "" : ver); r.put("error", error == null ? "" : error);
+                            web.evaluateJavascript("window.__otaResult&&window.__otaResult(" + r + ")", null);
+                        } catch (Exception ignored) {}
+                        if (ok) web.postDelayed(() -> { ota.markLoading(); web.loadUrl(START_URL); }, 1200);   // recarga con la interfaz nueva
+                    });
+                }
+            });
         }
 
         @JavascriptInterface public void copy(String t) {

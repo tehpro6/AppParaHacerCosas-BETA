@@ -78,8 +78,9 @@ jobs:
           fi
           echo "$OTA_SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/ota.pem"
           openssl dgst -sha256 -sign "$RUNNER_TEMP/ota.pem" -out appparahacercosas-assets.zip.sig appparahacercosas-assets.zip
+          openssl dgst -sha256 -sign "$RUNNER_TEMP/ota.pem" -out appparahacercosas.apk.sig appparahacercosas.apk
           rm -f "$RUNNER_TEMP/ota.pem"
-          ls -la appparahacercosas-assets.zip.sig
+          ls -la appparahacercosas-assets.zip.sig appparahacercosas.apk.sig
 
       - name: Comprobar token de releases
         env:
@@ -101,4 +102,5 @@ jobs:
             appparahacercosas.apk
             appparahacercosas-assets.zip
             appparahacercosas-assets.zip.sig
+            appparahacercosas.apk.sig
           make_latest: true

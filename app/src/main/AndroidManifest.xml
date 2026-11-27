@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <!-- Picture-in-picture: ventana flotante sobre otras apps (el usuario lo activa en Ajustes) -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Actualizar el APK desde dentro de la app (PackageInstaller) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <application
         android:label="app para hacer cosas"
@@ -29,6 +32,9 @@
 
         <!-- Ventana flotante del picture-in-picture -->
         <service android:name=".PipService" android:exported="false" />
+
+        <!-- Resultado de la instalación del APK -->
+        <receiver android:name=".InstallReceiver" android:exported="false" />
 
     </application>
 </manifest>

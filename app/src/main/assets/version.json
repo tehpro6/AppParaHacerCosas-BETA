@@ -1,7 +1,7 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.024",
-  "notes": "Arreglo de bugs y asi",
+  "version": "0.0.026",
+  "notes": "Arreglo: la app se cerraba sola al abrir (tema AppCompat) y actualización del APK completo desde dentro de la app",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk",
   "minShell": 1
 }

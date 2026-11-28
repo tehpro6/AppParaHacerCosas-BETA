@@ -1,7 +1,7 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.031",
-  "notes": "Aún sigo arreglando cosas.",
+  "version": "0.0.032",
+  "notes": "Nuevo modo para tener la app en miniatura junto a nuevas funciones: camara instantanea, audio instantaneo y ver embeds.",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk",
   "minShell": 2
 }

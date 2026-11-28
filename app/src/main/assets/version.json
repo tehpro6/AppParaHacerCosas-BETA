@@ -1,7 +1,7 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.028",
-  "notes": "Nuevo: picture-in-picture con botones de anterior, pausa y siguiente sincronizados con el FYP (y con el desplazamiento automático).",
+  "version": "0.0.029",
+  "notes": "Arreglos en el fondo navideño: ahora tiene el modo claro funcionando también.",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk",
   "minShell": 2
 }

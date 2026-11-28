@@ -17,7 +17,7 @@ android {
         targetSdk 34
         // El workflow los calcula solos (versionName = version de version.json, versionCode = 1000 + nº de ejecución).
         versionCode((project.findProperty('appVersionCode') ?: 1024) as int)
-        versionName((project.findProperty('appVersionName') ?: '0.0.024') as String)
+        versionName((project.findProperty('appVersionName') ?: '0.0.029') as String)
     }
 
     signingConfigs {

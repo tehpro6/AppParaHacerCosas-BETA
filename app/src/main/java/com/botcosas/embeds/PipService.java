@@ -39,6 +39,7 @@ public class PipService extends Service {
     static volatile PipService cur;
 
     private static final float[] SPEEDS = {1f, 1.25f, 1.5f, 2f, 0.5f};
+    private static final float ASPECT = 16f / 9f;   // el alto siempre sale del ancho: grande y pequeño tienen exactamente la misma proporción
     private final Handler ui = new Handler(Looper.getMainLooper());
     private WindowManager wm;
     private FrameLayout root;
@@ -81,7 +82,7 @@ public class PipService extends Service {
         wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
         d = getResources().getDisplayMetrics().density;
         int type = Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE;
-        lp = new WindowManager.LayoutParams(dp(300), dp(169), type,
+        lp = new WindowManager.LayoutParams(dp(300), Math.round(dp(300) / ASPECT), type,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.START; lp.x = dp(16); lp.y = dp(120);
@@ -191,7 +192,7 @@ public class PipService extends Service {
     private void toggleSize() { big = !big; applySize(); }
     private void applySize() {
         if (lp == null || root == null) return;
-        lp.width = dp(big ? 300 : 210); lp.height = dp(big ? 169 : 118);
+        lp.width = dp(big ? 300 : 210); lp.height = Math.round(lp.width / ASPECT);
         pill.setVisibility(big ? View.VISIBLE : View.GONE);
         try { wm.updateViewLayout(root, lp); root.invalidateOutline(); } catch (Exception ignored) {}
     }

@@ -25,6 +25,9 @@ import android.widget.Toast;
 
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
@@ -38,8 +41,8 @@ public class MainActivity extends AppCompatActivity {
     private Notifier notifier;   // notificaciones del teléfono
     private ValueCallback<Uri[]> filePicker;
     private static final int REQ_FILE = 77;
-    private static final int REQ_CAM = 78;
-    private android.webkit.PermissionRequest camRequest;   // petición de cámara de la página, esperando el permiso de Android
+    private static final int REQ_MEDIA = 79;   // (78 es Notifier.REQ_PERM: antes la cámara lo compartía)
+    private android.webkit.PermissionRequest mediaRequest;   // cámara / micrófono pedidos por la página, esperando el permiso de Android
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -71,22 +74,28 @@ public class MainActivity extends AppCompatActivity {
         });
         // <input type="file"> (subir imágenes / videos)
         web.setWebChromeClient(new WebChromeClient() {
-            // Cámara instantánea: la página pide la cámara (getUserMedia) -> se pide el permiso de Android y se concede
+            // Cámara / micrófono: la página los pide (getUserMedia) -> se piden los permisos de Android y se conceden
             @Override public void onPermissionRequest(final android.webkit.PermissionRequest req) {
                 runOnUiThread(() -> {
-                    boolean wantsCam = false;
-                    for (String r : req.getResources()) if (android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) wantsCam = true;
-                    if (!wantsCam || !"appassets.androidplatform.net".equals(req.getOrigin().getHost())) { req.deny(); return; }
-                    if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                        req.grant(new String[]{ android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE });
-                    } else {
-                        if (camRequest != null) camRequest.deny();
-                        camRequest = req;
-                        requestPermissions(new String[]{ Manifest.permission.CAMERA }, REQ_CAM);
+                    if (!"appassets.androidplatform.net".equals(req.getOrigin().getHost())) { req.deny(); return; }
+                    boolean cam = false, mic = false;
+                    for (String r : req.getResources()) {
+                        if (android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) cam = true;
+                        if (android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) mic = true;
                     }
+                    if (!cam && !mic) { req.deny(); return; }
+                    List<String> need = new ArrayList<>();
+                    if (cam && !has(Manifest.permission.CAMERA)) need.add(Manifest.permission.CAMERA);
+                    if (mic && !has(Manifest.permission.RECORD_AUDIO)) need.add(Manifest.permission.RECORD_AUDIO);
+                    // con el micrófono también se pide el permiso de notificaciones (Android 13+)
+                    if (mic && Build.VERSION.SDK_INT >= 33 && !has(Manifest.permission.POST_NOTIFICATIONS)) need.add(Manifest.permission.POST_NOTIFICATIONS);
+                    if (need.isEmpty()) { grantMedia(req); return; }
+                    if (mediaRequest != null) mediaRequest.deny();
+                    mediaRequest = req;
+                    requestPermissions(need.toArray(new String[0]), REQ_MEDIA);
                 });
             }
-            @Override public void onPermissionRequestCanceled(android.webkit.PermissionRequest req) { if (camRequest == req) camRequest = null; }
+            @Override public void onPermissionRequestCanceled(android.webkit.PermissionRequest req) { if (mediaRequest == req) mediaRequest = null; }
             @Override public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (filePicker != null) filePicker.onReceiveValue(null);
                 filePicker = cb;
@@ -98,6 +107,7 @@ public class MainActivity extends AppCompatActivity {
 
         web.addJavascriptInterface(new NativeBridge(), "Native");
         web.addJavascriptInterface(new PipBridge(this), "NativePip");   // picture-in-picture
+        web.addJavascriptInterface(new OverlayBridge(this), "OverlayBridge");   // burbuja flotante (antes no estaba registrado: la página no podía usarla)
 
         // Botón atrás: la página decide (window.appBack devuelve true si lo manejó)
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -118,6 +128,31 @@ public class MainActivity extends AppCompatActivity {
     private String pendingGo;   // sección a abrir cuando se toca una notificación ("embeds" / "activity")
 
     @Override protected void onDestroy() { PipService.listener = null; super.onDestroy(); }
+
+    /** App a la vista: la burbuja se esconde (y si estaba activada pero faltaba el permiso, arranca ahora). */
+    @Override protected void onStart() {
+        super.onStart();
+        OverlayService.setAway(false);
+        OverlayBridge.restoreIfEnabled(this);
+    }
+
+    /** Saliste de la app: la burbuja aparece fuera, encima de las demás apps. */
+    @Override protected void onStop() {
+        OverlayService.setAway(true);
+        super.onStop();
+    }
+
+    private boolean has(String p) { return checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
+
+    /** Concede a la página solo lo que Android ya permitió (cámara / micrófono). */
+    private void grantMedia(android.webkit.PermissionRequest req) {
+        List<String> ok = new ArrayList<>();
+        for (String r : req.getResources()) {
+            if (android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r) && has(Manifest.permission.CAMERA)) ok.add(r);
+            if (android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r) && has(Manifest.permission.RECORD_AUDIO)) ok.add(r);
+        }
+        if (ok.isEmpty()) req.deny(); else req.grant(ok.toArray(new String[0]));
+    }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); handleGo(i); }
 
@@ -140,12 +175,10 @@ public class MainActivity extends AppCompatActivity {
 
     @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
-        if (req == Notifier.REQ_PERM) web.evaluateJavascript("window.__ntfPerm&&window.__ntfPerm()", null);
-        if (req == REQ_CAM && camRequest != null) {
-            boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
-            if (ok) camRequest.grant(new String[]{ android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE }); else camRequest.deny();
-            camRequest = null;
-        }
+        boolean asked = req == Notifier.REQ_PERM;
+        for (String p : perms) if (Manifest.permission.POST_NOTIFICATIONS.equals(p)) asked = true;
+        if (asked && web != null) web.evaluateJavascript("window.__ntfPerm&&window.__ntfPerm()", null);
+        if (req == REQ_MEDIA && mediaRequest != null) { grantMedia(mediaRequest); mediaRequest = null; }
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {

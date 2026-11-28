@@ -2,6 +2,7 @@ package com.botcosas.embeds;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -22,8 +23,17 @@ public class OverlayBridge {
     }
     /** Modo flotante activado/desactivado. Se arranca con la app a la vista (así Android lo permite); la burbuja queda oculta hasta que salgas. */
     @JavascriptInterface public void enable(boolean on) {
-        if (on) { if (canDraw()) ContextCompat.startForegroundService(ctx, new Intent(ctx, OverlayService.class)); }
+        prefs(ctx).edit().putBoolean("on", on).apply();   // se recuerda: si el permiso se da después en Ajustes, la burbuja arranca al volver
+        if (on) { restoreIfEnabled(ctx); }
         else { OverlayService.setAway(false); ctx.stopService(new Intent(ctx, OverlayService.class)); }
+    }
+
+    private static SharedPreferences prefs(Context c) { return c.getSharedPreferences("overlay", Context.MODE_PRIVATE); }
+
+    /** Arranca la burbuja si está activada, hay permiso y todavía no corre. Llamar con la app a la vista (onStart). */
+    static void restoreIfEnabled(Context c) {
+        if (!prefs(c).getBoolean("on", false) || !Settings.canDrawOverlays(c) || OverlayService.isRunning()) return;
+        try { ContextCompat.startForegroundService(c, new Intent(c, OverlayService.class)); } catch (Exception ignored) {}
     }
     /** Mostrar (true) u ocultar (false) la burbuja de afuera. */
     @JavascriptInterface public void away(final boolean a) { ui.post(new Runnable() { public void run() { OverlayService.setAway(a); } }); }

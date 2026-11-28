@@ -27,6 +27,7 @@ public class OverlayService extends Service {
 
     /** La app pasó a segundo plano (true) o volvió (false). Llamar desde el hilo principal. */
     public static void setAway(boolean a) { away = a; if (inst != null) inst.apply(); }
+    static boolean isRunning() { return inst != null; }
     private void apply() { if (bubble != null) bubble.setVisibility(away ? View.VISIBLE : View.GONE); }
 
     @Override public IBinder onBind(Intent i) { return null; }

@@ -11,6 +11,10 @@
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- Notificaciones del teléfono (Android 13+: el usuario debe permitirlas) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Cámara instantánea: leer texto con la cámara -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <application
         android:label="app para hacer cosas"

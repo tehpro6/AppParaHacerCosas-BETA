@@ -8,6 +8,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.os.Environment;
 import android.view.View;
 import android.view.Window;
@@ -36,6 +38,8 @@ public class MainActivity extends AppCompatActivity {
     private Notifier notifier;   // notificaciones del teléfono
     private ValueCallback<Uri[]> filePicker;
     private static final int REQ_FILE = 77;
+    private static final int REQ_CAM = 78;
+    private android.webkit.PermissionRequest camRequest;   // petición de cámara de la página, esperando el permiso de Android
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -67,6 +71,22 @@ public class MainActivity extends AppCompatActivity {
         });
         // <input type="file"> (subir imágenes / videos)
         web.setWebChromeClient(new WebChromeClient() {
+            // Cámara instantánea: la página pide la cámara (getUserMedia) -> se pide el permiso de Android y se concede
+            @Override public void onPermissionRequest(final android.webkit.PermissionRequest req) {
+                runOnUiThread(() -> {
+                    boolean wantsCam = false;
+                    for (String r : req.getResources()) if (android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) wantsCam = true;
+                    if (!wantsCam || !"appassets.androidplatform.net".equals(req.getOrigin().getHost())) { req.deny(); return; }
+                    if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                        req.grant(new String[]{ android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE });
+                    } else {
+                        if (camRequest != null) camRequest.deny();
+                        camRequest = req;
+                        requestPermissions(new String[]{ Manifest.permission.CAMERA }, REQ_CAM);
+                    }
+                });
+            }
+            @Override public void onPermissionRequestCanceled(android.webkit.PermissionRequest req) { if (camRequest == req) camRequest = null; }
             @Override public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (filePicker != null) filePicker.onReceiveValue(null);
                 filePicker = cb;
@@ -121,6 +141,11 @@ public class MainActivity extends AppCompatActivity {
     @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
         if (req == Notifier.REQ_PERM) web.evaluateJavascript("window.__ntfPerm&&window.__ntfPerm()", null);
+        if (req == REQ_CAM && camRequest != null) {
+            boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+            if (ok) camRequest.grant(new String[]{ android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE }); else camRequest.deny();
+            camRequest = null;
+        }
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {

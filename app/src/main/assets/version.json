@@ -1,7 +1,7 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.029",
-  "notes": "Arreglos en el fondo navideño: ahora tiene el modo claro funcionando también.",
+  "version": "0.0.030",
+  "notes": "Arreglo de bugs.",
   "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk",
   "minShell": 2
 }

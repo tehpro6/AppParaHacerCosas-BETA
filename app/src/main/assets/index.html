@@ -1339,7 +1339,7 @@ html.light #detail .dsh{box-shadow:none}
     <div id="cmList"></div>
     <div id="cmBox">
       <div id="cmFrame"><video id="cmVid" playsinline muted autoplay></video><canvas id="cmCv" hidden></canvas></div>
-      <textarea id="cmTxt" rows="2" placeholder="El texto detectado aparece aquí" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+      <textarea id="cmTxt" rows="2" placeholder="b!" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
       <div id="cmMsg"></div>
       <div class="cmB g" id="cmAgain">Buscar otro texto</div><div class="cmB b" id="cmSend">Enviar</div>
     </div>
@@ -3937,18 +3937,27 @@ async function camScan() {
     var W = Math.min(1280, v.videoWidth || 1280), H = Math.round((v.videoHeight || 960) * W / (v.videoWidth || 1280));
     cv.width = W; cv.height = H; cv.getContext("2d").drawImage(v, 0, 0, W, H);
     var t = await camOcr(cv);
-    document.getElementById("cmTxt").value = t;
+    document.getElementById("cmTxt").value = camPre(t);
     camBusySet(false, t ? "" : "No encontré texto. Acerca la cámara y toca \"Buscar otro texto\".");
   } catch (e) { camBusySet(false, (e && e.message) || "No se pudo leer el texto"); }
 }
+/* El cuadro de texto siempre empieza por "b!" (no se puede borrar); lo demás es el texto de la cámara y se puede editar */
+function camPre(t) { return "b!" + camClean(t).replace(/^b[!.]\s*/i, ""); }
+function camFixTxt() {
+  var e = document.getElementById("cmTxt"), v = e.value;
+  if (v.indexOf("b!") === 0) return;
+  e.value = camPre(v.replace(/^b?!?/i, ""));
+  try { e.setSelectionRange(e.value.length, e.value.length); } catch (x) {}
+}
 async function camSend() {
-  var t = camClean(document.getElementById("cmTxt").value);
+  var content = camPre(document.getElementById("cmTxt").value).slice(0, 1900);
+  var body = content.slice(2).trim();
   if (!camVc) { toast("Elige un vc primero"); return; }
-  if (!t) { toast("No hay texto para enviar"); return; }
+  if (!body) { toast("No hay texto para enviar"); return; }
   if (camSending) return; camSending = true;
-  var content = ("b!" + t).slice(0, 1900);
   try {
-    var r = await fetch(withKey(CAM_API.command), { method: "POST", headers: camHeaders(true), body: JSON.stringify({ channel_id: camVc.id, channelId: camVc.id, content: content, text: content }) });
+    // el servidor (vc-webhook.js) lee "channel" y "text"; el comando sale por webhook con tu nombre y el bot lo ejecuta como tuyo
+    var r = await fetch(withKey(CAM_API.command), { method: "POST", headers: camHeaders(true), body: JSON.stringify({ channel: camVc.id, text: content }) });
     if (!r.ok) { var m = ""; try { m = (await r.json()).error; } catch (e) {} throw new Error(m || ("Error " + r.status)); }
     toast("Enviado: " + content.slice(0, 40));
   } catch (e) { toast("No se pudo enviar: " + ((e && e.message) || e)); }
@@ -3956,7 +3965,7 @@ async function camSend() {
 }
 function camPick(c) {
   camVc = c; document.getElementById("cmSelTx").textContent = c.name; camDrop(false);
-  document.getElementById("cmBox").classList.add("on"); document.getElementById("cmTxt").value = ""; camScan();
+  document.getElementById("cmBox").classList.add("on"); document.getElementById("cmTxt").value = "b!"; camScan();
 }
 async function camLoadVcs() {
   var list = document.getElementById("cmList"), arr = [];
@@ -3981,11 +3990,12 @@ async function camLoadVcs() {
 function camPrep() {
   camStop(); camVc = null; camBusy = false;
   document.getElementById("cmSelTx").textContent = "Seleccione un vc"; document.getElementById("cmBox").classList.remove("on");
-  document.getElementById("cmTxt").value = ""; camMsg(""); camDrop(false); camLoadVcs();
+  document.getElementById("cmTxt").value = "b!"; camMsg(""); camDrop(false); camLoadVcs();
 }
 document.getElementById("cmSel").onclick = function () { camDrop(!this.classList.contains("open")); };
 document.getElementById("cmAgain").onclick = function () { camScan(); };
 document.getElementById("cmSend").onclick = function () { camSend(); };
+document.getElementById("cmTxt").addEventListener("input", camFixTxt);
 
 function openCam() { if (!camAllowed()) return; camPrep(); show("camvc"); }
 document.getElementById("rwCam").onclick = openCam;

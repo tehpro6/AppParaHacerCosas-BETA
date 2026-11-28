@@ -714,7 +714,23 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 #account.other #acTitle,#account.other #acUser,#account.other .tabs,#list.ld #lsUser{display:none}#login.first .tico{display:none}
 #menu.k .tico{display:none!important}
 #menu.hold #mnSheet{transform:none}#menu.hold #mnScrim{opacity:1;pointer-events:auto}#menu.hold .tico{z-index:9}
-#settings .back,#uconfig .back,#usearch .back{left:calc(6*var(--u));top:calc(6*var(--u))}
+#settings .back,#uconfig .back,#usearch .back,#wpty .back{left:calc(6*var(--u));top:calc(6*var(--u))}
+/* Watch Party */
+#wpChoose{position:absolute;left:calc(24*var(--u));right:calc(24*var(--u));top:calc(140*var(--u))}
+#wpChoose .wpt{font-weight:500;font-size:calc(16*var(--u));line-height:calc(22*var(--u));opacity:.85;margin-bottom:calc(22*var(--u));letter-spacing:0}
+.wpb{height:calc(48*var(--u));border-radius:calc(14*var(--u));background:#d9d9d9;color:#000;font-weight:700;font-size:calc(18*var(--u));line-height:calc(48*var(--u));text-align:center;cursor:pointer;letter-spacing:0}
+.wpb.alt{background:rgba(217,217,217,.2);color:inherit}
+.wpb:active,.wpa:active{transform:scale(.97)}
+.wpor{margin:calc(24*var(--u)) 0 calc(10*var(--u));font-weight:500;font-size:calc(14*var(--u));line-height:calc(18*var(--u));opacity:.7;text-align:center;letter-spacing:0}
+#wpCode{display:block;width:100%;box-sizing:border-box;margin:0 0 calc(12*var(--u));height:calc(48*var(--u));padding:0 calc(14*var(--u));border-radius:calc(14*var(--u));border:calc(1.5*var(--u)) solid rgba(217,217,217,.45);background:rgba(217,217,217,.12);color:inherit;font:600 calc(18*var(--u))/calc(48*var(--u)) Inter,system-ui,sans-serif;letter-spacing:.08em;text-align:center;outline:none}
+#wpRoom{position:absolute;inset:0;display:none}
+#wpty.room #wpRoom{display:block}#wpty.room #wpChoose,#wpty.room .hd{display:none}
+.wpbar{position:absolute;left:calc(48*var(--u));right:calc(8*var(--u));top:calc(6*var(--u));height:calc(40*var(--u));display:flex;align-items:center;gap:calc(6*var(--u))}
+.wpc{flex:1;min-width:0}.wpc small{display:block;font:500 calc(11*var(--u))/calc(13*var(--u)) Inter,system-ui,sans-serif;opacity:.7}
+.wpc b{display:block;font:700 calc(19*var(--u))/calc(22*var(--u)) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wpa{padding:0 calc(11*var(--u));height:calc(32*var(--u));border-radius:calc(10*var(--u));background:#d9d9d9;color:#000;font:700 calc(13*var(--u))/calc(32*var(--u)) Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;letter-spacing:0}
+.wpa.alt{background:rgba(217,217,217,.2);color:inherit}
+#wpFrame{position:absolute;left:0;top:calc(52*var(--u));width:100%;height:calc(100% - 52*var(--u));border:0;background:#000}
 .hd{position:absolute;left:calc(44*var(--u));top:calc(74*var(--u));font-weight:700;font-size:calc(32*var(--u));line-height:calc(40*var(--u));white-space:nowrap;letter-spacing:0}
 .ajl{position:absolute;left:0;right:0;top:calc(122*var(--u))}
 .ajl .ln{height:calc(3*var(--u));background:rgba(217,217,217,.25)}
@@ -1315,6 +1331,8 @@ html.light #detail .dsh{box-shadow:none}
       <div class="ln"></div>
       <div class="rw lx" id="rwUpd" style="color:#74d5ff">Actualizar la app</div>
       <div class="ln"></div>
+      <div class="rw lx" id="rwWp">Watch Party</div>
+      <div class="ln"></div>
       <div class="rw lx" id="rwTg">Ocultar tags en el FYP</div>
       <div id="tgBox">
         <div class="svh">Los embeds con estos tags no te saldrán en el FYP. En el buscador se siguen viendo.</div>
@@ -1334,6 +1352,27 @@ html.light #detail .dsh{box-shadow:none}
       <div class="ln"></div>
       <div class="rw lx" id="rwXmas">Desactivar fondo navideño</div>
       <div class="ln"></div>
+    </div>
+  </section>
+
+  <!-- Watch Party: crear una sala nueva o entrar con un código; dentro de la sala se copia el código para mandarlo -->
+  <section id="wpty" class="screen bg-main">
+    <div class="back flat" data-back=""></div>
+    <div class="hd lx">Watch Party</div>
+    <div id="wpChoose">
+      <div class="wpt lx">Mira videos con tus amigos al mismo tiempo.</div>
+      <div class="wpb lx" id="wpNew">Crear sala nueva</div>
+      <div class="wpor lx">o entra a una sala con su código</div>
+      <input id="wpCode" type="text" placeholder="Código de la sala" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <div class="wpb alt lx" id="wpJoin">Entrar a la sala</div>
+    </div>
+    <div id="wpRoom">
+      <div class="wpbar lx">
+        <div class="wpc"><small>Código de la sala</small><b id="wpCur"></b></div>
+        <div class="wpa" id="wpCopy">Copiar código</div>
+        <div class="wpa alt" id="wpShare">Compartir</div>
+      </div>
+      <iframe id="wpFrame" allow="autoplay; clipboard-write; fullscreen; encrypted-media" title="Watch Party"></iframe>
     </div>
   </section>
 
@@ -1626,6 +1665,7 @@ function show(id, push = true) {
   if (push && current !== "splash") stack.push(current);
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
   if (pickMode && id !== "list" && id !== "detail" && id !== "player" && id !== "comments") exitPick();
+  if (id !== "wpty" && window.wpStop) window.wpStop();
   current = id; navMark();
   if (id !== "camvc") { if (!(window.flCamLive && window.flCamLive())) camStop(); } else if (window.flHostBack) window.flHostBack();   // la cámara solo vive en su pantalla (o en el panel flotante)
   if (id !== "comments") { try { kExit(); } catch (e) {} }
@@ -1650,6 +1690,7 @@ function goBack() {
     return true;
   }
   if (current === "update" || current === "noupdate") { show(stack.pop() || "menu", false); return true; }   // "Más tarde" / volver
+  if (current === "wpty") { if (window.wpStop && window.wpStop()) return true; show(stack.pop() || "settings", false); return true; }   // dentro de la sala: sale de la sala; si no, vuelve a Ajustes
   if (current === "camvc") { camStop(); show(stack.pop() || "settings", false); return true; }   // Cámara instantánea -> Ajustes
   if (current === "settings" || current === "usearch" || current === "uconfig") { show(stack.pop() || (current === "uconfig" ? "account" : "list"), false); return true; }
   if (current === "menu" && F.x) { fCollapse(); return true; }
@@ -3629,7 +3670,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.035";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "0.0.037";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {
@@ -3796,6 +3837,44 @@ let updRetried = false;
 /* al volver a la app (estaba en segundo plano) se vuelve a mirar, como mucho cada 10 min */
 document.addEventListener("visibilitychange", () => { if (!document.hidden && appStarted && Date.now() - updLast > 10 * 60 * 1000) updCheck(false); });
 $("rwUpd").onclick = () => updCheck(true);
+
+/* ---------- Watch Party (Ajustes): crear sala nueva o entrar con un código ----------
+   La sala es la página /watchparty del servidor en un iframe; su código va en el enlace (#room=CODE). */
+(function () {
+  let inRoom = false, code = "";
+  const base = () => ((window.APP_CONFIG && APP_CONFIG.API) || "").replace(/\/+$/, "");
+  const clean = t => { t = String(t || "").trim(); const m = t.match(/room=([\w-]+)/i); if (m) t = m[1]; return t.replace(/[^\w-]/g, "").toLowerCase().slice(0, 40); };
+  const newCode = () => { let c = ""; while (c.length < 6) c = Math.random().toString(36).slice(2, 8); return c; };
+  const link = () => base() + "/watchparty/#room=" + encodeURIComponent(code);
+  function ident() {   // la app le dice a la sala quién eres (tu cuenta de Discord del bot) para que no pida iniciar sesión otra vez
+    const u = window.Bot && Bot.auth && Bot.auth.user; if (!u || u.id == null) return;
+    const send = () => { try { $("wpFrame").contentWindow.postMessage({ wpApp: { user: { id: u.id, username: u.username, nickname: u.nickname, global_name: u.global_name, avatar: u.avatar } } }, "*"); } catch (e) {} };
+    send(); setTimeout(send, 700); setTimeout(send, 2000);
+  }
+  function enterRoom(c, host) {
+    if (!base()) { toast("No hay servidor configurado"); return; }
+    inRoom = true; code = c; $("wpCur").textContent = c; $("wpty").classList.add("room");
+    try { localStorage.setItem("wp_last", c); } catch (e) {}
+    const f = $("wpFrame"); f.onload = ident;
+    f.src = link() + (host ? "&host=1" : "");
+  }
+  /** Sale de la sala (el video deja de sonar). Devuelve true si estaba dentro. */
+  window.wpStop = function () {
+    if (!inRoom) return false;
+    inRoom = false; $("wpty").classList.remove("room");
+    const f = $("wpFrame"); f.onload = null; f.src = "about:blank";
+    return true;
+  };
+  $("rwWp").onclick = () => { let l = ""; try { l = localStorage.getItem("wp_last") || ""; } catch (e) {} $("wpCode").value = l; show("wpty"); };
+  $("wpNew").onclick = () => enterRoom(newCode(), true);
+  $("wpJoin").onclick = () => { const c = clean($("wpCode").value); if (c.length < 3) { toast("Escribe el código de la sala"); return; } enterRoom(c, false); };
+  $("wpCode").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("wpJoin").click(); } };
+  $("wpCopy").onclick = () => { copyText(code); toast("Código copiado: " + code); };
+  $("wpShare").onclick = () => {
+    const t = "🎬 Únete a mi Watch Party\nCódigo: " + code + "\nEn la app: Ajustes → Watch Party → escribe el código\nO desde el navegador: " + link();
+    if (native && typeof native.share === "function") native.share(t); else { copyText(t); toast("Copiado: pégalo donde quieras"); }
+  };
+})();
 $("upLater").onclick = () => { if (updInfo) updSkip = updInfo.version; goBack(); };
 $("nuOk").onclick = () => goBack();
 $("upGo").onclick = async () => {
@@ -4242,14 +4321,10 @@ camRowSync();
     "html.pn body>*:not(#fl):not(#toast){visibility:hidden!important;pointer-events:none!important}",
     "#fl.pn #flB{display:none!important}",
     "#flBk{position:absolute;inset:0;pointer-events:auto;display:none;background:rgba(0,0,0,.25)}#fl.pn.open #flBk{display:block}",
-    "#flP{position:absolute;width:min(332px,94vw);max-height:90vh;overflow:hidden;pointer-events:auto;display:none;flex-direction:column;border:2px solid #2f4bff;border-radius:18px;background:linear-gradient(160deg,#0b1030,#050412 70%);box-shadow:0 10px 36px rgba(0,0,0,.65)}",
+    "#flP{position:absolute;width:332px;max-height:90vh;touch-action:pan-x pan-y;overflow:hidden;pointer-events:auto;display:none;flex-direction:column;border:2px solid #2f4bff;border-radius:18px;background:linear-gradient(160deg,#0b1030,#050412 70%);box-shadow:0 10px 36px rgba(0,0,0,.65)}",
     "#fl.open #flP{display:flex}",
     ".flH{display:flex;align-items:center;gap:8px;padding:10px;flex:none;touch-action:none;cursor:grab;background:rgba(11,16,48,.95);border-bottom:1px solid rgba(47,75,255,.4)}",
     "#flBd{flex:1;min-height:0;overflow:auto;padding:10px;overscroll-behavior:contain}",
-    /* panel con tamaño propio (esquina): "Ver embeds" se estira con él (la proporción sale del panel) y los botones se escalan */
-    "#flP.sz #flBd{display:flex;flex-direction:column}#flP.sz #flBd>*{flex:none}",
-    "#flP.sz #flBd>#flEmb{flex:1 1 0;min-height:0;display:flex;flex-direction:column}",
-    "#flP.sz #flVw{aspect-ratio:auto;max-height:none;flex:1 1 0;min-height:0;height:auto}",
     "#flP.fold #flBd,#flP.fold #flRz{display:none}#flP.fold .flH{border-bottom:0}",
     "#flRz{position:absolute;right:0;bottom:0;width:32px;height:32px;touch-action:none;cursor:nwse-resize;z-index:5;border-radius:0 0 16px 0;background:linear-gradient(135deg,transparent 50%,#a0afff 50%,#a0afff 58%,transparent 58%,transparent 70%,#a0afff 70%,#a0afff 78%,transparent 78%)}",
     ".flLg{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none}",
@@ -4260,20 +4335,20 @@ camRowSync();
     ".flBig{height:46px;margin-bottom:9px;border-radius:10px;border:1.5px solid #2f4bff;background:#06067b;display:flex;align-items:center;justify-content:center;font:500 16px/1 Inter,system-ui,sans-serif;cursor:pointer}",
     ".flBig:last-child{margin-bottom:0}",
     /* Ver embeds = FYP */
-    "#flVw{--s:1;position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;border-radius:14px;overflow:hidden;background:#000;border:1.5px solid #3a9bd6;touch-action:none}",
+    "#flVw{position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;border-radius:14px;overflow:hidden;background:#000;border:1.5px solid #3a9bd6;touch-action:none}",
     "#flVw video,#flVw #flPos{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}",
     "#flVw video{opacity:0;transition:opacity .2s}#flVw video.on{opacity:1}",
-    "#flCap{position:absolute;left:0;right:calc(56px*var(--s));bottom:0;padding:calc(26px*var(--s)) 10px calc(9px*var(--s));background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}",
-    "#flTi{font:600 max(10px,calc(13px*var(--s)))/1.25 Inter,sans-serif;max-height:calc(34px*var(--s));overflow:hidden}#flTi img.emoji{height:1.1em;vertical-align:-.2em}",
+    "#flCap{position:absolute;left:0;right:56px;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}",
+    "#flTi{font:600 13px/1.25 Inter,sans-serif;max-height:34px;overflow:hidden}#flTi img.emoji{height:1.1em;vertical-align:-.2em}",
     "#flUs{font:500 11px/1.2 Inter,sans-serif;opacity:.75;margin-top:2px}",
-    "#flRail{position:absolute;right:calc(6px*var(--s));bottom:calc(10px*var(--s));display:flex;flex-direction:column;gap:calc(9px*var(--s));align-items:center}",
-    ".flR{width:calc(42px*var(--s));display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}",
-    ".flR i{width:calc(28px*var(--s));height:calc(28px*var(--s));background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}",
-    ".flR b{font:600 max(9px,calc(11px*var(--s)))/1 Inter,sans-serif;text-shadow:0 1px 2px #000;min-height:max(9px,calc(11px*var(--s)))}",
+    "#flRail{position:absolute;right:6px;bottom:10px;display:flex;flex-direction:column;gap:9px;align-items:center}",
+    ".flR{width:42px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}",
+    ".flR i{width:28px;height:28px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}",
+    ".flR b{font:600 11px/1 Inter,sans-serif;text-shadow:0 1px 2px #000;min-height:11px}",
     ".flR.on i{transform:scale(1.12)}",
     ".flR[data-k=h].on i{background:#ff4d6d}.flR[data-k=d].on i{background:#ff9f1c}.flR[data-k=f].on i{background:#ffd166}",
-    ".flR i.dots{-webkit-mask:none;mask:none;background:none;width:calc(6px*var(--s));height:calc(6px*var(--s));border-radius:50%;box-shadow:0 calc(-10px*var(--s)) 0 #fff,0 calc(10px*var(--s)) 0 #fff;background:#fff;margin:calc(10px*var(--s)) 0}",
-    "#flMore{position:absolute;right:calc(52px*var(--s));bottom:8px;display:none;width:176px;max-width:calc(100% - 58px*var(--s) - 6px);max-height:calc(100% - 16px);overflow:auto;z-index:3;border:1px solid #3a9bd6;border-radius:10px;background:rgba(5,4,18,.96);padding:4px 0}",
+    ".flR i.dots{-webkit-mask:none;mask:none;background:none;width:6px;height:6px;border-radius:50%;box-shadow:0 -10px 0 #fff,0 10px 0 #fff;background:#fff;margin:10px 0}",
+    "#flMore{position:absolute;right:52px;bottom:8px;display:none;width:176px;max-width:calc(100% - 58px);max-height:calc(100% - 16px);overflow:auto;z-index:3;border:1px solid #3a9bd6;border-radius:10px;background:rgba(5,4,18,.96);padding:4px 0}",
     "#flMore.on{display:block}",
     ".flMh{font:700 11px/1 Inter,sans-serif;padding:4px 10px 3px;opacity:.95}",
     ".flMo{padding:6px 10px;font:500 12px/1.1 Inter,sans-serif;cursor:pointer;white-space:nowrap}",
@@ -4353,24 +4428,18 @@ camRowSync();
   var pp = (function () { try { return JSON.parse(lsGet("fl_panel") || "null"); } catch (e) { return null; } })();   // posición y tamaño que le diste al panel
   st.fold = false;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var BW = 332, KMIN = 0.55, KMAX = 2.4;   // ancho base del panel; el tamaño es un factor (k) y la proporción nunca cambia
   function place() {
     var W = innerWidth, H = innerHeight, bw = 62;
     var y = clamp(bpos.y * H, 56, H - bw - 70);
     bub.style.top = y + "px"; bub.style.left = (bpos.side === "l" ? 6 : W - bw - 6) + "px";
-    var pw = pp && pp.w ? Math.min(pp.w, W - 12) : Math.min(332, W * .94);
-    pan.style.width = pw + "px"; pan.style.height = (pp && pp.h && !st.fold) ? Math.min(pp.h, H - 16) + "px" : "";
-    pan.classList.toggle("sz", !!(pp && pp.h && !st.fold)); scaleVw();
+    pan.style.width = BW + "px"; pan.style.height = ""; pan.style.transformOrigin = "0 0";
     var ph = pan.offsetHeight || 300;
-    var x = pp && pp.x != null ? pp.x : (bpos.side === "l" ? 8 : W - pw - 8), py = pp && pp.y != null ? pp.y : y;
-    pan.style.left = clamp(x, 6, W - pw - 6) + "px"; pan.style.top = clamp(py, 8, H - ph - 8) + "px";
+    var k = clamp(pp && pp.k ? pp.k : 1, KMIN, KMAX); k = Math.min(k, (W - 12) / BW, (H - 16) / ph);   // nunca más grande que la pantalla
+    pan.style.transform = "scale(" + k + ")";
+    var pw = BW * k, x = pp && pp.x != null ? pp.x : (bpos.side === "l" ? 8 : W - pw - 8), py = pp && pp.y != null ? pp.y : y;
+    pan.style.left = clamp(x, 6, Math.max(6, W - pw - 6)) + "px"; pan.style.top = clamp(py, 8, Math.max(8, H - ph * k - 8)) + "px";
   }
-  /* --s = qué tan grande es el video del panel frente al tamaño normal (332x~440): los botones y textos se achican / agrandan con él */
-  function scaleVw() {
-    var v = $("flVw"); if (!v || !v.clientWidth) return;
-    var s = clamp(Math.min(v.clientWidth / 300, v.clientHeight / 400), 0.5, 1.35);
-    s = Math.round(s * 100) / 100; if (v._s !== s) { v._s = s; v.style.setProperty("--s", s); }
-  }
-  if (window.ResizeObserver) new ResizeObserver(scaleVw).observe($("flVw"));
   addEventListener("resize", place);
   (function drag() {
     var sx, sy, ox, oy, moved, down = false;
@@ -4394,13 +4463,40 @@ camRowSync();
     var hd = pan.querySelector(".flH"), rz = $("flRz"), mode = null, sx, sy, r0;
     function down(m) { return function (e) { if (m === "m" && e.target.closest(".flX")) return; mode = m; sx = e.clientX; sy = e.clientY; r0 = pan.getBoundingClientRect(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }; }
     function move(e) {
-      if (!mode) return; pp = pp || {}; var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (mode === "m") { pp.x = r0.left + dx; pp.y = r0.top + dy; pp.w = pp.w || r0.width; }
-      else { pp.x = r0.left; pp.y = r0.top; pp.w = clamp(r0.width + dx, 240, Math.min(innerWidth - 12, 560)); pp.h = clamp(r0.height + dy, 150, innerHeight - 16); }
+      if (!mode || st.pinch) return; pp = pp || {}; var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (mode === "m") { pp.x = r0.left + dx; pp.y = r0.top + dy; pp.k = pp.k || r0.width / BW; }
+      else { var k0 = r0.width / BW; pp.x = r0.left; pp.y = r0.top; pp.k = clamp(k0 * (1 + (dx / r0.width + dy / r0.height) / 2), KMIN, KMAX); }   // misma proporción: ancho y alto crecen juntos
       place();
     }
     function up() { if (!mode) return; mode = null; lsSet("fl_panel", JSON.stringify(pp)); }
+
     [hd, rz].forEach(function (el, i) { el.addEventListener("pointerdown", down(i ? "r" : "m")); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); });
+    (function pinch() {   // dos dedos sobre el panel = agrandar / achicar (misma proporción); el punto entre los dedos se queda en su sitio
+      var p = null;
+      function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+      function inside(t, r) { return t.clientX >= r.left && t.clientX <= r.right && t.clientY >= r.top && t.clientY <= r.bottom; }
+      pan.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 2) return;
+        var r = pan.getBoundingClientRect(); if (!inside(e.touches[0], r) || !inside(e.touches[1], r)) return;
+        p = { d0: Math.max(20, dist(e.touches)), k0: r.width / BW, cx: (e.touches[0].clientX + e.touches[1].clientX) / 2, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2, L0: r.left, T0: r.top };
+        st.pinch = true; mode = null; $("flMore").classList.remove("on");
+        try { $("flVw").dispatchEvent(new PointerEvent("pointercancel")); } catch (x) {}   // cancela el deslizar / apretar-largo del video
+        e.preventDefault();
+      }, { passive: false, capture: true });
+      pan.addEventListener("touchmove", function (e) {
+        if (!p || e.touches.length !== 2) return; e.preventDefault();
+        var cx = (e.touches[0].clientX + e.touches[1].clientX) / 2, cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        var k = clamp(p.k0 * dist(e.touches) / p.d0, KMIN, KMAX); k = Math.min(k, (innerWidth - 12) / BW, (innerHeight - 16) / (pan.offsetHeight || 300));
+        var f = k / p.k0; pp = pp || {}; pp.k = k; pp.x = cx - (p.cx - p.L0) * f; pp.y = cy - (p.cy - p.T0) * f;
+        place();
+      }, { passive: false, capture: true });
+      function end(e) { if (!p || e.touches.length >= 2) return; p = null; st.pinch = false; st.pinchEnd = Date.now(); lsSet("fl_panel", JSON.stringify(pp)); }
+      pan.addEventListener("touchend", end, true); pan.addEventListener("touchcancel", end, true);
+      /* el dedo que queda al soltar el pellizco no debe contar como toque / deslizar */
+      ["pointerdown", "pointerup", "click"].forEach(function (n) {
+        pan.addEventListener(n, function (e) { if (st.pinch || Date.now() - (st.pinchEnd || 0) < 350) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+      });
+    })();
     rz.addEventListener("dblclick", function () { pp = null; lsSet("fl_panel", "null"); place(); });   // doble toque en la esquina = tamaño y lugar originales
     $("flFold").onclick = function () { st.fold = !st.fold; pan.classList.toggle("fold", st.fold); this.innerHTML = st.fold ? "&#9652;" : "&#9662;"; place(); };
   })();
@@ -6327,7 +6423,8 @@ html.light .ajl .ck{border-color:rgba(20,18,58,.5)}
 html.light .ntOpts .rd{border-color:#3a5fd9}html.light .ntOpts .no.on .rd{background:#3a5fd9}
 html.light .ajl .ck.on{background:var(--ink);border-color:var(--ink)}
 html.light #tgBox input{border-color:var(--line);background:var(--soft)}
-html.light #tgBox .sb{background:var(--ink);color:#fff}
+html.light #tgBox .sb,html.light .wpb,html.light .wpa{background:var(--ink);color:#fff}
+html.light .wpb.alt,html.light .wpa.alt{background:var(--soft);color:var(--ink)}html.light #wpCode{border-color:var(--line);background:var(--soft)}
 html.light #tgBox .tgc{background:var(--soft)}
 html.light #tgBox #tgAll .tgc.on{background:var(--ink);color:#fff}
 

@@ -78,9 +78,8 @@ public class OverlayService extends Service {
                         break;
                     case MotionEvent.ACTION_UP:
                         if (!moved) {
-                            Intent it = new Intent(OverlayService.this, MainActivity.class)
-                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-                                    .putExtra("fl_open", true);
+                            Intent it = new Intent(OverlayService.this, PanelActivity.class)   // el panel sale encima de la app en la que estés
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
                             startActivity(it);
                         } else {
                             lp.x = (lp.x + size / 2 < sw / 2) ? edge : sw - size - edge;   // se pega al borde

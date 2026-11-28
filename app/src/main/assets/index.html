@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#050412">
+<script>window.PANEL=/[?&]panel=1/.test(location.search);if(window.PANEL)document.documentElement.classList.add("pn");</script>
 <script>try{var __s=JSON.parse(localStorage.getItem("app_settings")||"{}");if(!__s.xmasOff)document.documentElement.classList.add("xmas");if(__s.mode==="light"){var __r=document.documentElement;__r.classList.add("light");__r.style.setProperty("--bg-main","#f1f0ff");__r.style.colorScheme="light";document.querySelector('meta[name="theme-color"]').setAttribute("content","#f1f0ff");document.querySelector('meta[name="color-scheme"]').setAttribute("content","light")}}catch(e){}</script>
 <title>app para hacer cosas</title>
 <!-- Lexend: se carga de Google Fonts y, si pones los .woff2 en assets/fonts (ver fonts/LEEME.txt), también funciona sin internet -->
@@ -3145,7 +3146,7 @@ function fStop() {
   const pg = $("fProg"); if (pg) { pg.style.display = "none"; pg.firstElementChild.style.width = "0"; } $("menu").classList.remove("pg"); ["fProg", "fTc", "fTd"].forEach(id => { $(id).style.opacity = ""; }); $("fTc").textContent = $("fTd").textContent = "0:00";
 }
 /* El video del menú solo suena/se mueve mientras se ve el menú (o los comentarios encima). Si cargas y sales antes de que termine, igual termina de cargar, pero queda en pausa. */
-const fCanPlay = () => !pipOn && !document.hidden && !(window.flHold && window.flHold()) && (current === "menu" || current === "zoom" || (current === "comments" && F.k));
+const fCanPlay = () => !window.PANEL && !pipOn && !document.hidden && !(window.flHold && window.flHold()) && (current === "menu" || current === "zoom" || (current === "comments" && F.k));
 function fPlay(sl, m) {
   if (!m || !m.url || m.isImage) return;
   const v = document.createElement("video"), it = sl._it;
@@ -3487,7 +3488,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => [...
 
 /* ================= Cuentas (Discord) ================= */
 let appStarted = false, loginRun = 0;
-function enterApp() { appStarted = true; setTimeout(nfRefresh, 2500); setTimeout(ntfAsk, 2000); show("menu", false); fReset(); loadMyDislikes(); pullSettings(); setTimeout(() => updCheck(false), 800); }
+function enterApp() { appStarted = true; if (!window.PANEL) { setTimeout(nfRefresh, 2500); setTimeout(ntfAsk, 2000); } show("menu", false); fReset(); loadMyDislikes(); pullSettings(); if (!window.PANEL) setTimeout(() => updCheck(false), 800); }
 function loadMyDislikes() { if (Bot.auth.token) Bot.myDislikes().then(r => (r.ids || []).forEach(id => F.dis.add(id))).catch(() => {}); }
 function lgWait(t, spin) { $("lgWait").textContent = t || ""; $("lgSpin").style.display = spin ? "block" : "none"; }
 function loginStop() { loginRun++; $("lgDiscord").classList.remove("busy"); lgWait(""); }
@@ -3628,7 +3629,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.035";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "0.0.036";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {
@@ -4236,6 +4237,11 @@ camRowSync();
     "#flB{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;touch-action:none;background:#050412;border:2px solid #2f4bff;box-shadow:0 4px 18px rgba(0,0,0,.55);overflow:hidden;cursor:grab}",
     "#flB img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}",
     "#fl.open #flB{display:none}",
+    /* modo panel: la página corre en una ventana transparente encima de otras apps; solo se ve el panel */
+    "html.pn,html.pn body{background:transparent!important}",
+    "html.pn body>*:not(#fl):not(#toast){visibility:hidden!important;pointer-events:none!important}",
+    "#fl.pn #flB{display:none!important}",
+    "#flBk{position:absolute;inset:0;pointer-events:auto;display:none;background:rgba(0,0,0,.25)}#fl.pn.open #flBk{display:block}",
     "#flP{position:absolute;width:min(332px,94vw);max-height:90vh;overflow:hidden;pointer-events:auto;display:none;flex-direction:column;border:2px solid #2f4bff;border-radius:18px;background:linear-gradient(160deg,#0b1030,#050412 70%);box-shadow:0 10px 36px rgba(0,0,0,.65)}",
     "#fl.open #flP{display:flex}",
     ".flH{display:flex;align-items:center;gap:8px;padding:10px;flex:none;touch-action:none;cursor:grab;background:rgba(11,16,48,.95);border-bottom:1px solid rgba(47,75,255,.4)}",
@@ -4299,6 +4305,7 @@ camRowSync();
   /* ---------- DOM ---------- */
   root = document.createElement("div"); root.id = "fl";
   root.innerHTML =
+    '<div id="flBk"></div>' +
     '<div id="flB"><img id="flBi" src="img/logo.png" alt=""></div>' +
     '<div id="flP">' +
       '<div class="flH"><img class="flLg" src="img/logo.png" alt=""><div class="flTt" id="flTt">Abrir coso</div>' +
@@ -4422,13 +4429,16 @@ camRowSync();
     place();
   }
   function openPanel() { st.openedAt = Date.now(); st.open = true; root.classList.add("open"); st.view = "menu"; applyUi(); place(); }
+  function panelClose() { try { Native.closePanel(); } catch (e) {} }   // modo panel: cierra la ventana y vuelve la burbuja
+  function toApp() { leave(); try { Native.openApp(); } catch (e) {} }   // modo panel: abre la app de verdad
   function minimize() {
+    if (window.PANEL) { leave(); panelClose(); return; }
     var was = st.view, t = leave(); st.open = false; st.view = "menu"; root.classList.remove("open"); applyUi();
     if (was === "emb") resumeApp(t);
     place();
   }
   root.querySelectorAll("#flMn [data-v]").forEach(function (b) { b.onclick = function () { setView(b.dataset.v); }; });
-  $("flApp").onclick = minimize;   // "Abrir app": se cierra el panel y queda la app (la burbuja sigue)
+  $("flApp").onclick = function () { if (window.PANEL) toApp(); else minimize(); };   // "Abrir app": se cierra el panel y queda la app (la burbuja sigue)
   $("flBack").onclick = function () { setView("menu"); };
   $("flMin").onclick = minimize;
   $("flOff").onclick = function () { (window.flSetOn || setOn)(false); };
@@ -4462,6 +4472,7 @@ camRowSync();
   window.flHold = function () { return st.on && st.open && st.view === "emb"; };   // mientras se ve aquí, el video de la app no suena
   function slNow() { return (F.sl && F.sl._it) ? F.sl : null; }
   function resumeApp(t) {   // el video de la app sigue donde lo dejó el flotante
+    if (window.PANEL) return;
     if (!F.vid) return;
     try { if (t) F.vid.currentTime = t; } catch (e) {}
     if (fCanPlay()) F.vid.play().catch(function () {});
@@ -4536,7 +4547,7 @@ camRowSync();
     r.onclick = function (e) {
       e.stopPropagation(); var sl = slNow(), k = r.dataset.k; if (!sl) return;
       if (k === "h") fHeart(sl); else if (k === "d") fDislike(sl); else if (k === "f") fFav(sl);
-      else if (k === "c") { minimize(); fComments(sl); }
+      else if (k === "c") { if (window.PANEL) { toApp(); return; } minimize(); fComments(sl); }
       else if (k === "m") { if ($("flMore").classList.contains("on")) $("flMore").classList.remove("on"); else moreOpen(); }
     };
   });
@@ -4561,8 +4572,8 @@ camRowSync();
       e.stopPropagation(); var sl = slNow(), k = r.dataset.k; if (!sl) return;
       if (k === "fav") { var p = fFav(sl); moreSync(); Promise.resolve(p).then(moreSync, moreSync); return; }   // el menú se queda abierto: cambia la etiqueta
       $("flMore").classList.remove("on");
-      if (k === "e") { if (fOwn(sl._it)) { minimize(); if (current !== "menu") show("menu"); setTimeout(function () { edOpen(sl._it); }, 80); } return; }
-      if (k === "rep") minimize();   // el reporte se abre sobre la app
+      if (k === "e") { if (window.PANEL) { toApp(); return; } if (fOwn(sl._it)) { minimize(); if (current !== "menu") show("menu"); setTimeout(function () { edOpen(sl._it); }, 80); } return; }
+      if (k === "rep") { if (window.PANEL) { toApp(); return; } minimize(); }   // el reporte se abre sobre la app
       opsAct(k, fCtx(sl), null);
     };
   });
@@ -4646,6 +4657,7 @@ camRowSync();
     camSending = false; camLastAt = camLastAt ? Date.now() : 0;
   };
 
+  $("flBk").addEventListener("pointerup", function () { if (Date.now() - (st.openedAt || 0) > 500) minimize(); });   // tocar fuera del panel (modo panel) = volver a la burbuja
   /* ---------- activar / desactivar ---------- */
   function setOn(v) {
     st.on = !!v; root.classList.toggle("on", st.on); lsSet("fl_on", st.on ? "1" : "0");
@@ -4666,6 +4678,7 @@ camRowSync();
   var NB = window.OverlayBridge || null;
   function nbSync() {   // el servicio nativo ya está corriendo (enable); aquí solo se muestra u oculta la burbuja de afuera
     if (!NB) return;
+    if (!window.PANEL && !document.hidden && (lsGet("fl_on") === "1") !== st.on) { st.on = !st.on; root.classList.toggle("on", st.on); if (!st.on) { st.open = false; root.classList.remove("open"); } }   // el panel de afuera pudo apagarlo
     try {
       if (!document.hidden && st.on && NB.canDraw() && NB.enable) NB.enable(true);   // p. ej. al volver de dar el permiso
       if (NB.away) NB.away(!!(st.on && document.hidden));
@@ -4685,7 +4698,10 @@ camRowSync();
   };
   window.flSetOn = setOn;
   applyUi();
-  if (lsGet("fl_on") === "1") setOn(true);
+  if (window.PANEL) {   // ventana-panel: encima de otras apps, mismo panel que dentro de la app
+    st.on = true; root.classList.add("on", "pn"); place(); openPanel();
+    window.appBack = function () { if (st.view !== "menu") { setView("menu"); return true; } panelClose(); return true; };
+  } else if (lsGet("fl_on") === "1") setOn(true);
 })();
 
 $("lsGear").onclick = $("usGear").onclick = $("mnGear").onclick = $("ntGear").onclick = $("atGear").onclick = $("tpGear").onclick = $("acGear").onclick = $("dtGear").onclick = $("lgGear").onclick = openSettings;
@@ -5983,9 +5999,9 @@ async function embNotify() {
   } catch (e) {}
 }
 /* Se revisa también con la app en segundo plano (cada 3 min) para poder avisar; con la app abierta funciona igual que antes. */
-setInterval(() => { nfRefresh(); embNotify(); }, 180000);
+if (!window.PANEL) setInterval(() => { nfRefresh(); embNotify(); }, 180000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(nfRefresh, 800); });
-setTimeout(nfRefresh, 4000);
+if (!window.PANEL) setTimeout(nfRefresh, 4000);
 try { if (window.Native && typeof Native.otaBootOk === "function") Native.otaBootOk(); } catch (e) {}   // llegó hasta el final sin errores: la versión actualizada queda confirmada
 </script>
 

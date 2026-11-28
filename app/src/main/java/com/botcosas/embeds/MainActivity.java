@@ -10,6 +10,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.Manifest;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.os.Environment;
 import android.view.View;
 import android.view.Window;
@@ -40,6 +41,9 @@ public class MainActivity extends AppCompatActivity {
     private OtaUpdater ota;   // actualización de la interfaz sin instalar APK
     private Notifier notifier;   // notificaciones del teléfono
     private ValueCallback<Uri[]> filePicker;
+    /** PanelActivity lo pone en true: misma página, pero en una ventana transparente que solo muestra el panel flotante. */
+    protected boolean panelMode() { return false; }
+    private boolean openingApp;   // el panel se cierra para abrir la app: la burbuja no debe aparecer
     private static final int REQ_FILE = 77;
     private static final int REQ_MEDIA = 79;   // (78 es Notifier.REQ_PERM: antes la cámara lo compartía)
     private android.webkit.PermissionRequest mediaRequest;   // cámara / micrófono pedidos por la página, esperando el permiso de Android
@@ -52,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
         notifier = new Notifier(this);
         ota.sanitizeOnStart();   // si la interfaz descargada no arrancó o hay APK nuevo, vuelve a los assets del APK
         web = new WebView(this);
+        if (panelMode()) web.setBackgroundColor(Color.TRANSPARENT);
         setContentView(web);
 
         WebSettings s = web.getSettings();
@@ -119,7 +124,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // botones de la ventana flotante (anterior / siguiente / terminó / volver / cerrar) -> la página
-        PipService.listener = (n, p) -> runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.__pipEvent&&window.__pipEvent('" + n + "'," + p + ")", null); });
+        if (!panelMode()) PipService.listener = (n, p) -> runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.__pipEvent&&window.__pipEvent('" + n + "'," + p + ")", null); });
+        if (panelMode()) { web.loadUrl(START_URL + "?panel=1"); return; }
         ota.markLoading();
         web.loadUrl(START_URL);
         handleGo(getIntent());
@@ -127,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
 
     private String pendingGo;   // sección a abrir cuando se toca una notificación ("embeds" / "activity")
 
-    @Override protected void onDestroy() { PipService.listener = null; super.onDestroy(); }
+    @Override protected void onDestroy() { if (!panelMode()) PipService.listener = null; super.onDestroy(); }
 
     /** App a la vista: la burbuja se esconde (y si estaba activada pero faltaba el permiso, arranca ahora). */
     @Override protected void onStart() {
@@ -138,8 +144,9 @@ public class MainActivity extends AppCompatActivity {
 
     /** Saliste de la app: la burbuja aparece fuera, encima de las demás apps. */
     @Override protected void onStop() {
-        OverlayService.setAway(true);
+        if (!openingApp) OverlayService.setAway(true);
         super.onStop();
+        if (panelMode() && !isFinishing()) finish();   // saliste del panel (inicio / otra app): se cierra y vuelve la burbuja
     }
 
     private boolean has(String p) { return checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
@@ -195,6 +202,19 @@ public class MainActivity extends AppCompatActivity {
 
     /** window.Native: lo que usa la página (open, copy, share, download). */
     private class NativeBridge {
+        /** Solo en la ventana-panel: la cierra y vuelve la burbuja. */
+        @JavascriptInterface public void closePanel() { if (panelMode()) runOnUiThread(() -> finish()); }
+
+        /** Solo en la ventana-panel: abre la app completa y cierra el panel. */
+        @JavascriptInterface public void openApp() {
+            if (!panelMode()) return;
+            runOnUiThread(() -> {
+                openingApp = true;
+                startActivity(new Intent(MainActivity.this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+                finish();
+            });
+        }
+
         @JavascriptInterface public void open(String u) { runOnUiThread(() -> openExternal(u)); }
 
         /** Versión instalada: la de la interfaz descargada (si hay) o, si no, la del APK (versionName). */

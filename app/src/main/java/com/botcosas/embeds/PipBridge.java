@@ -15,7 +15,7 @@ public class PipBridge {
 
     /** Devuelve "ok", "permission" (se abrió Ajustes para dar el permiso) o "error". */
     @JavascriptInterface
-    public String start(String url, int posMs, String title, float rate) {
+    public String start(String url, int posMs, String title, float rate, boolean auto, boolean nav) {
         try {
             Context c = act.getApplicationContext();
             if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(c)) {
@@ -24,11 +24,22 @@ public class PipBridge {
                 return "permission";
             }
             Intent s = new Intent(c, PipService.class)
-                    .putExtra("url", url).putExtra("pos", posMs).putExtra("title", title).putExtra("rate", rate);
+                    .putExtra("url", url).putExtra("pos", posMs).putExtra("title", title).putExtra("rate", rate).putExtra("auto", auto).putExtra("nav", nav);
             c.startService(s);
             return "ok";
         } catch (Exception e) { return "error"; }
     }
+
+    /** Cambia el video de la ventana (siguiente / anterior) sin cerrarla. */
+    @JavascriptInterface
+    public void update(String url, String title, boolean auto, boolean nav) { PipService.swap(url, title, auto, nav); }
+
+    /** Cierra la ventana y devuelve la posición (ms) en la que iba el video. */
+    @JavascriptInterface
+    public int stop() { return PipService.stopNow(); }
+
+    @JavascriptInterface
+    public boolean active() { return PipService.cur != null; }
 
     @JavascriptInterface
     public boolean hasPermission() {

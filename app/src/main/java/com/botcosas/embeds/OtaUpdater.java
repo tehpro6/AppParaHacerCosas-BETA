@@ -43,7 +43,7 @@ import java.util.zip.ZipInputStream;
  */
 public class OtaUpdater {
     /** Sube este número solo cuando cambies código NATIVO (Java/manifest) del que dependa la interfaz nueva. */
-    public static final int SHELL_VERSION = 1;
+    public static final int SHELL_VERSION = 2;
 
     public interface Listener {
         void onProgress(int pct);

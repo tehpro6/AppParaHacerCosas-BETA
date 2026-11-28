@@ -33,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     private WebView web;
     private ApkInstaller apkInstaller;   // actualiza todo el APK desde dentro
     private OtaUpdater ota;   // actualización de la interfaz sin instalar APK
+    private Notifier notifier;   // notificaciones del teléfono
     private ValueCallback<Uri[]> filePicker;
     private static final int REQ_FILE = 77;
 
@@ -41,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);   // edge-to-edge
         apkInstaller = new ApkInstaller(this);
         ota = new OtaUpdater(this);
+        notifier = new Notifier(this);
         ota.sanitizeOnStart();   // si la interfaz descargada no arrancó o hay APK nuevo, vuelve a los assets del APK
         web = new WebView(this);
         setContentView(web);
@@ -86,8 +88,39 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // botones de la ventana flotante (anterior / siguiente / terminó / volver / cerrar) -> la página
+        PipService.listener = (n, p) -> runOnUiThread(() -> { if (web != null) web.evaluateJavascript("window.__pipEvent&&window.__pipEvent('" + n + "'," + p + ")", null); });
         ota.markLoading();
         web.loadUrl(START_URL);
+        handleGo(getIntent());
+    }
+
+    private String pendingGo;   // sección a abrir cuando se toca una notificación ("embeds" / "activity")
+
+    @Override protected void onDestroy() { PipService.listener = null; super.onDestroy(); }
+
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); handleGo(i); }
+
+    private void handleGo(Intent i) {
+        String g = i == null ? null : i.getStringExtra(Notifier.EXTRA_GO);
+        if (g == null) return;
+        i.removeExtra(Notifier.EXTRA_GO);
+        pendingGo = g; goPending(0);
+    }
+
+    /** La página puede tardar en arrancar: se reintenta unas veces hasta que window.appGo exista. */
+    private void goPending(int n) {
+        if (pendingGo == null || web == null) return;
+        final String g = pendingGo;
+        web.evaluateJavascript("(function(){try{return !!(window.appGo&&window.appGo('" + g.replace("'", "") + "'))}catch(e){return false}})()", v -> {
+            if ("true".equals(v)) { if (g.equals(pendingGo)) pendingGo = null; }
+            else if (n < 20) web.postDelayed(() -> goPending(n + 1), 700);
+        });
+    }
+
+    @Override public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        if (req == Notifier.REQ_PERM) web.evaluateJavascript("window.__ntfPerm&&window.__ntfPerm()", null);
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
@@ -139,6 +172,12 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
         }
+
+        /** Notificaciones del teléfono. channel: "embeds" | "activity". */
+        @JavascriptInterface public boolean notifAllowed() { return notifier.allowed(); }
+        @JavascriptInterface public void requestNotifPermission() { runOnUiThread(() -> notifier.requestPermission()); }
+        @JavascriptInterface public void openNotifSettings() { runOnUiThread(() -> notifier.openSettings()); }
+        @JavascriptInterface public void showNotif(String channel, String title, String text, int id) { runOnUiThread(() -> notifier.show(channel, title, text, id)); }
 
         @JavascriptInterface public void copy(String t) {
             runOnUiThread(() -> ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE))

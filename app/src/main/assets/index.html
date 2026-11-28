@@ -682,6 +682,13 @@ html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rg
 #tgBox #tgAll .tgc.on{background:#d9d9d9;color:#000}
 #tgBox .tgc i{font-style:normal;opacity:.6;margin-left:calc(5*var(--u));font-size:calc(12*var(--u))}
 #tgBox .svh{margin-top:calc(8*var(--u));font:500 calc(13*var(--u))/calc(18*var(--u)) Inter,system-ui,sans-serif;opacity:.85;white-space:pre-line;word-break:break-all}
+/* Notificaciones del teléfono: título + 2 opciones (marcada = esa notificación está desactivada) */
+.ajl .rw.nt{cursor:default}.ajl .rw.nt:active{background:none;transform:none;filter:none}
+.ntOpts{display:flex;gap:calc(26*var(--u));padding:calc(4*var(--u)) 0 calc(14*var(--u)) calc(44*var(--u))}
+.ntOpts .no{position:relative;padding-left:calc(30*var(--u));height:calc(30*var(--u));font:600 calc(19*var(--u))/calc(30*var(--u)) Inter,system-ui,sans-serif;cursor:pointer}
+.ntOpts .rd{position:absolute;left:0;top:calc(3*var(--u));width:calc(20*var(--u));height:calc(20*var(--u));box-sizing:border-box;border-radius:50%;border:calc(2.5*var(--u)) solid #5b8cff;transition:background .2s}
+.ntOpts .no.on .rd{background:#5b8cff}
+.ntHint{display:none;padding:0 calc(24*var(--u)) calc(12*var(--u)) calc(44*var(--u));color:#ffb347;cursor:pointer}.ntHint.on{display:block}
 /* Tema: selector simple Oscuro / Claro en la misma fila */
 .ajl .rw .tp{position:absolute;right:calc(24*var(--u));top:calc(5*var(--u));display:flex;gap:calc(2*var(--u));padding:calc(3*var(--u));border-radius:calc(10*var(--u));background:rgba(217,217,217,.14)}
 .ajl .rw .tp b{display:block;padding:0 calc(14*var(--u));height:calc(30*var(--u));border-radius:calc(8*var(--u));font:600 calc(14*var(--u))/calc(30*var(--u)) Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
@@ -1267,6 +1274,13 @@ html.light #detail .dsh{box-shadow:none}
         <div class="svh" style="margin-top:calc(16*var(--u))">Tags disponibles (toca para ocultar / mostrar):</div>
         <div class="tgl" id="tgAll"><div class="svh">Cargando...</div></div>
       </div>
+      <div class="ln"></div>
+      <div class="rw lx nt" id="rwNtf">Desactivar notificaciones</div>
+      <div class="ntOpts">
+        <div class="no" id="ntEmb"><i class="rd"></i>Embeds</div>
+        <div class="no" id="ntAct"><i class="rd"></i>Actividad</div>
+      </div>
+      <div class="svh ntHint" id="ntHint">Las notificaciones están bloqueadas en Android. Toca aquí para permitirlas.</div>
       <div class="ln"></div>
       <div class="rw lx" id="rwXmas">Desactivar fondo navideño</div>
       <div class="ln"></div>
@@ -3066,7 +3080,7 @@ function fStop() {
   const pg = $("fProg"); if (pg) { pg.style.display = "none"; pg.firstElementChild.style.width = "0"; } $("menu").classList.remove("pg"); ["fProg", "fTc", "fTd"].forEach(id => { $(id).style.opacity = ""; }); $("fTc").textContent = $("fTd").textContent = "0:00";
 }
 /* El video del menú solo suena/se mueve mientras se ve el menú (o los comentarios encima). Si cargas y sales antes de que termine, igual termina de cargar, pero queda en pausa. */
-const fCanPlay = () => !document.hidden && (current === "menu" || current === "zoom" || (current === "comments" && F.k));
+const fCanPlay = () => !pipOn && !document.hidden && (current === "menu" || current === "zoom" || (current === "comments" && F.k));
 function fPlay(sl, m) {
   if (!m || !m.url || m.isImage) return;
   const v = document.createElement("video"), it = sl._it;
@@ -3407,7 +3421,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => [...
 
 /* ================= Cuentas (Discord) ================= */
 let appStarted = false, loginRun = 0;
-function enterApp() { appStarted = true; setTimeout(nfRefresh, 2500); show("menu", false); fReset(); loadMyDislikes(); pullSettings(); setTimeout(() => updCheck(false), 800); }
+function enterApp() { appStarted = true; setTimeout(nfRefresh, 2500); setTimeout(ntfAsk, 2000); show("menu", false); fReset(); loadMyDislikes(); pullSettings(); setTimeout(() => updCheck(false), 800); }
 function loadMyDislikes() { if (Bot.auth.token) Bot.myDislikes().then(r => (r.ids || []).forEach(id => F.dis.add(id))).catch(() => {}); }
 function lgWait(t, spin) { $("lgWait").textContent = t || ""; $("lgSpin").style.display = spin ? "block" : "none"; }
 function loginStop() { loginRun++; $("lgDiscord").classList.remove("busy"); lgWait(""); }
@@ -3793,6 +3807,8 @@ function applyTheme() {
 }
 applyTheme();
 function renderSettings() {
+  $("ntEmb").classList.toggle("on", !!S.ntfEmbOff); $("ntAct").classList.toggle("on", !!S.ntfActOff);
+  $("ntHint").classList.toggle("on", !ntfOk() && !(S.ntfEmbOff && S.ntfActOff));
   $("rwXmas").textContent = S.xmasOff ? "Activar fondo navideño" : "Desactivar fondo navideño";
   $("rwMedia").querySelector(".ck").classList.toggle("on", !!S.noMedia);
   $("rwIgn").querySelector(".ck").classList.toggle("on", !!S.showIgn);
@@ -3911,6 +3927,29 @@ $("tgIn").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); tgAdd(
 $("mdDark").onclick = () => { S.mode = "dark"; saveS(); applyTheme(); renderSettings(); };
 $("mdLight").onclick = () => { S.mode = "light"; saveS(); applyTheme(); renderSettings(); };
 $("rwXmas").onclick = () => { S.xmasOff = !S.xmasOff; saveS(); applyTheme(); renderSettings(); toast(S.xmasOff ? "Fondo navideño desactivado" : (S.mode === "light" ? "Fondo navideño activado (se ve con el tema oscuro)" : "Fondo navideño activado")); };
+/* ---------- Notificaciones del teléfono ----------
+   Dos tipos: "Embeds" (alguien publicó un embed nuevo) y "Actividad" (corazones, comentarios, copias, seguidores nuevos).
+   En Ajustes -> "Desactivar notificaciones" se marca el que NO quieres. Solo avisan con la app en segundo plano y si Android lo permite. */
+const ntfOk = () => { try { return !!(window.Native && Native.notifAllowed && Native.notifAllowed()); } catch (e) { return false; } };
+function ntfAsk() { try { if (window.Native && Native.requestNotifPermission && !ntfOk()) Native.requestNotifPermission(); } catch (e) {} }
+window.__ntfPerm = () => { try { renderSettings(); } catch (e) {} };   // Android avisa al contestar el permiso
+function ntfSend(kind, title, text, id) {   // kind: "embeds" | "activity"
+  try {
+    if (!document.hidden || !window.Native || !Native.showNotif) return;   // con la app abierta ya ves los contadores
+    if (kind === "embeds" ? S.ntfEmbOff : S.ntfActOff) return;
+    Native.showNotif(kind, title, text, id);
+  } catch (e) {}
+}
+$("ntEmb").onclick = () => { S.ntfEmbOff = !S.ntfEmbOff; saveS(); renderSettings(); if (!S.ntfEmbOff) ntfAsk(); toast(S.ntfEmbOff ? "Notificaciones de embeds desactivadas" : "Notificaciones de embeds activadas"); };
+$("ntAct").onclick = () => { S.ntfActOff = !S.ntfActOff; saveS(); renderSettings(); if (!S.ntfActOff) ntfAsk(); toast(S.ntfActOff ? "Notificaciones de actividad desactivadas" : "Notificaciones de actividad activadas"); };
+$("ntHint").onclick = () => { try { if (window.Native && Native.openNotifSettings) Native.openNotifSettings(); } catch (e) {} };
+/* al tocar una notificación, Android abre la app y llama a esto */
+window.appGo = k => {
+  if (!appStarted || !Bot.auth.token) return false;
+  stack.length = 0; show("menu", false); show("notifs");
+  if (k === "embeds") openTop(); else if (k === "activity") show("activity");
+  return true;
+};
 $("rwMedia").onclick = () => { S.noMedia = !S.noMedia; saveS(); renderSettings(); fRefresh(); };   // solo afecta al FYP
 function autoSync() { document.querySelectorAll(".spr.aut .sw").forEach(x => x.classList.toggle("on", !!S.autoscroll)); }
 function autoToggle() {   // Desplazamiento automático (igual que en PC): apagado por defecto
@@ -4496,6 +4535,7 @@ function opsSync() {   // textos que cambian: favorito / ignorar
 
 /* ===== Picture-in-picture: ventana flotante sobre otras apps (pide el permiso "Mostrar sobre otras apps") ===== */
 let pipRetry = null;
+var pipOn = false, pipSess = null, pipBusy = false;   // ventana flotante abierta / de dónde salió / cambiando de embed
 function pipAsk() {   // pide al shell abrir la pantalla del permiso (se prueban los nombres habituales del puente) o, si no, la de Android
   const np = window.NativePip;
   if (np) for (const k of ["requestPermission", "askPermission", "requestOverlayPermission", "openOverlaySettings", "openSettings", "grantPermission"]) {
@@ -4505,7 +4545,7 @@ function pipAsk() {   // pide al shell abrir la pantalla del permiso (se prueban
   return false;
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && pipRetry) { const f = pipRetry; pipRetry = null; setTimeout(f, 500); } });   // al volver de los ajustes de Android se reintenta una vez
-async function pipGo(ctx, getV, close) {
+async function pipGo(ctx, getV, close, fyp) {
   if (!ctx) return; if (close) close();
   const it = ctx.it, v = (() => { try { return getV(); } catch (e) { return null; } })();
   let d = null; try { d = await api("/api/embeds/" + it.id + "?fresh=1", 2); } catch (e) { try { d = await ctx.getD(); } catch (e2) {} }
@@ -4514,10 +4554,10 @@ async function pipGo(ctx, getV, close) {
   const np = window.NativePip;
   if (np && np.start) {
     const t = v && isFinite(v.currentTime) ? Math.round(v.currentTime * 1000) : 0;
-    let r = ""; try { r = String(np.start(m.url, t, String(it.title || ""), (v && v.playbackRate) || 1)); } catch (e) {}
-    if (r === "ok") { try { if (v) v.pause(); } catch (e) {} toast("Picture-in-picture activado"); }
+    let r = ""; try { r = String(np.start(m.url, t, String(it.title || ""), (v && v.playbackRate) || 1, !!(fyp && S.autoscroll), !!fyp)); } catch (e) {}
+    if (r === "ok") { pipOn = true; pipSess = { fyp: !!fyp, url: m.url }; try { if (v) v.pause(); } catch (e) {} toast("Picture-in-picture activado"); }
     else if (r === "permission") {   // falta «Mostrar sobre otras apps»: se abre su pantalla y, al volver con el permiso, el PiP arranca solo
-      if (pipAsk()) { pipRetry = () => pipGo(ctx, getV, null); toast("Activa «Mostrar sobre otras apps» para esta app y vuelve"); }
+      if (pipAsk()) { pipRetry = () => pipGo(ctx, getV, null, fyp); toast("Activa «Mostrar sobre otras apps» para esta app y vuelve"); }
       else toast("Activa «Mostrar sobre otras apps» para esta app y vuelve a tocar la opción");
     }
     else toast("No se pudo abrir el picture-in-picture");
@@ -4528,10 +4568,48 @@ async function pipGo(ctx, getV, close) {
 }
 (function () {
   const fc = () => F.sl ? fCtx(F.sl) : null, cd = () => $("detail").classList.remove("op"), cp = () => $("player").classList.remove("op");
-  $("mnPip").onclick = () => pipGo(fc(), () => F.vid, holdOff); $("ownPip").onclick = () => pipGo(fc(), () => F.vid, holdOff);
+  $("mnPip").onclick = () => pipGo(fc(), () => F.vid, holdOff, true); $("ownPip").onclick = () => pipGo(fc(), () => F.vid, holdOff, true);
   $("dtPip").onclick = () => pipGo(dCtx(), () => dvV, cd); $("opPip").onclick = () => pipGo(dCtx(), () => vid, cp);
 })();
 
+/* ===== Ventana flotante sincronizada con el FYP: anterior / siguiente / terminó (desplazamiento automático) cambian el embed del FYP =====
+   La ventana (Android) avisa con window.__pipEvent(nombre, posMs); aquí se mueve el FYP al embed vecino (sin animación: en segundo plano no corre)
+   y se le pasa el video nuevo a la ventana con NativePip.update. */
+function pipBack(pos) {   // la ventana se cerró o se volvió a la app: el video del FYP sigue donde iba la ventana
+  const fy = pipSess && pipSess.fyp; pipOn = false; pipSess = null;
+  try { if (fy && F.vid && pos > 0 && isFinite(F.vid.duration)) F.vid.currentTime = Math.min(pos / 1000, Math.max(0, F.vid.duration - 0.2)); if (F.vid && fCanPlay()) F.vid.play().catch(() => {}); } catch (e) {}
+}
+async function pipStep(dir) {
+  const np = window.NativePip; if (!pipOn || !pipSess || !pipSess.fyp || pipBusy || !np) return; pipBusy = true;
+  try {
+    let i = F.idx;
+    for (let tries = 0; tries < 10; tries++) {
+      i += dir;
+      if (i >= fS.children.length - 1 && dir > 0) { try { await fMore(); } catch (e) {} }
+      if (i < 0 || i >= fS.children.length) { i -= dir; break; }
+      const sl = fS.children[i]; if (!sl || !sl._it) { i -= dir; break; }
+      let d = null; try { d = await api("/api/embeds/" + sl._it.id + "?fresh=1", 2); } catch (e) {}
+      const m = d && d.media; if (!m || !m.url || m.isImage) continue;   // las imágenes no se reproducen: se salta a la siguiente
+      if (!pipOn) return;
+      fS.scrollTop = i * (fS.clientHeight || 1); fActivate(i);   // el FYP queda en ese embed (en pausa mientras la ventana reproduce)
+      sl._d = d; pipSess.url = m.url;
+      np.update(m.url, String(sl._it.title || ""), !!S.autoscroll, true);
+      return;
+    }
+    // no hay más en esa dirección: se vuelve a empezar el actual
+    if (pipSess && pipSess.url) np.update(pipSess.url, String((cur && cur.title) || ""), !!S.autoscroll, true);
+  } finally { pipBusy = false; }
+}
+window.__pipEvent = (name, pos) => {
+  if (!pipOn) return;
+  if (name === "next" || name === "ended") pipStep(1);
+  else if (name === "prev") pipStep(-1);
+  else if (name === "expand") pipBack(pos);
+  else if (name === "close") { pipOn = false; pipSess = null; }
+};
+document.addEventListener("visibilitychange", () => {   // al volver a la app la ventana se cierra y el video sigue aquí (evita dos audios)
+  if (!document.hidden && pipOn && window.NativePip && NativePip.stop) { let p = 0; try { p = NativePip.stop(); } catch (e) {} pipBack(p); }
+});
 /* ===== Opciones deslizables: arrastra la hoja hacia abajo para cerrarla (si no llegas lo suficiente, vuelve a su sitio) ===== */
 (function () {
   const close = { mnSheet: () => holdOff(), ownSheet: () => holdOff(), omSheet: () => holdOff(), opSheet: () => $("player").classList.remove("op"), dtSheet: () => $("detail").classList.remove("op") };
@@ -4923,6 +5001,11 @@ async function nfRefresh() {
       NF.fol = ids;
     } catch (er) {}
     const have = new Set(NF.items.map(i => i.k));
+    try {   // aviso en el teléfono de lo realmente nuevo (la primera revisión solo guarda la base, no genera avisos)
+      const nw = fresh.filter(i => !have.has(i.k));
+      if (nw.length === 1) { const t = document.createElement("div"); t.innerHTML = nfText(nw[0]); ntfSend("activity", "Actividad", t.textContent, 1001); }
+      else if (nw.length > 1) ntfSend("activity", "Actividad", "Tienes " + nw.length + " notificaciones nuevas", 1001);
+    } catch (er) {}
     NF.items = nfCollapse(fresh.filter(i => !have.has(i.k)).concat(NF.items).sort((a, b) => b.ts - a.ts)).slice(0, 80);
     nfSave();
   } catch (e) {}
@@ -5010,7 +5093,25 @@ function nfOpen() {
   nfRefresh();
 }
 $("nfMark").onclick = () => { NF.mark = Date.now(); NF.seen = NF.mark; nfSave(); nfBadge(); nfRender(); };
-setInterval(() => { if (!document.hidden) nfRefresh(); }, 180000);
+/* Embeds nuevos de otras personas -> notificación (solo en segundo plano). Guarda hasta qué id ya se avisó. */
+const EMB_NTF_KEY = "app_emb_ntfid";
+async function embNotify() {
+  try {
+    if (!Bot.auth.token || !appStarted || !document.hidden || S.ntfEmbOff) return;
+    const f = await embNewest(50), vis = hideIgn(f.list).filter(i => !isMineEmb(i));
+    const ids = vis.map(i => Number(i.id) || 0), top = Math.max(0, ...ids);
+    let last = null; try { const v = localStorage.getItem(EMB_NTF_KEY); last = v == null ? null : Number(v); } catch (e) {}
+    if (last == null) { try { localStorage.setItem(EMB_NTF_KEY, String(top)); } catch (e) {} return; }   // primera vez: solo se guarda la base
+    const nw = vis.filter(i => Number(i.id) > last);
+    if (!nw.length) return;
+    try { localStorage.setItem(EMB_NTF_KEY, String(top)); } catch (e) {}
+    const first = nw.slice().sort((a, b) => Number(b.id) - Number(a.id))[0], ap = apGet(uidOf(first));
+    const who = (ap && ap.nick) || first.username || "Alguien";
+    ntfSend("embeds", "Embeds", nw.length === 1 ? who + " acaba de publicar un nuevo embed" : nw.length + " embeds nuevos, el último de " + who, 1002);
+  } catch (e) {}
+}
+/* Se revisa también con la app en segundo plano (cada 3 min) para poder avisar; con la app abierta funciona igual que antes. */
+setInterval(() => { nfRefresh(); embNotify(); }, 180000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(nfRefresh, 800); });
 setTimeout(nfRefresh, 4000);
 try { if (window.Native && typeof Native.otaBootOk === "function") Native.otaBootOk(); } catch (e) {}   // llegó hasta el final sin errores: la versión actualizada queda confirmada
@@ -5323,6 +5424,7 @@ html.light .ajl .rw:active{background:var(--soft)}
 html.light .ajl .rw .tp{background:var(--soft)}
 html.light .ajl .rw .tp b.on{background:var(--ink);color:#fff}
 html.light .ajl .ck{border-color:rgba(20,18,58,.5)}
+html.light .ntOpts .rd{border-color:#3a5fd9}html.light .ntOpts .no.on .rd{background:#3a5fd9}
 html.light .ajl .ck.on{background:var(--ink);border-color:var(--ink)}
 html.light #tgBox input{border-color:var(--line);background:var(--soft)}
 html.light #tgBox .sb{background:var(--ink);color:#fff}

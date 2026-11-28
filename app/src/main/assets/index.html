@@ -3888,6 +3888,15 @@ function openSettings() { renderSettings(); camRowSync(); if (current !== "setti
 var CAM_UID = "701593673137127494";
 var CAM_API = { channels: "/api/vc/channels", command: "/api/vc/command" };
 var camStream = null, camVc = null, camWorker = null, camTessP = null, camBusy = false, camSending = false;
+var camLastAt = 0, camLastTxt = "", CAM_COOLDOWN = 1500;   // cooldown compartido (cámara + audio): evita que un mismo envío salga 2 veces
+function camGuard(content) {   // true = se puede enviar; false = es un duplicado / está en cooldown
+  var now = Date.now();
+  if (camSending) return false;
+  if (now - camLastAt < CAM_COOLDOWN) return false;
+  if (content === camLastTxt && now - camLastAt < 10000) return false;
+  camSending = true; camLastAt = now; camLastTxt = content;
+  return true;
+}
 function camMe() { try { return (Bot && Bot.auth && Bot.auth.user) || null; } catch (e) { return null; } }
 function camAllowed() { var u = camMe(); return !!(u && String(u.id) === CAM_UID); }
 function camHeaders(json) { var tk = null, h = {}; try { tk = Bot.auth && Bot.auth.token; } catch (e) {} if (json) h["Content-Type"] = "application/json"; if (tk) { h.Authorization = "Bearer " + tk; h["x-session"] = tk; } return h; }
@@ -4149,14 +4158,14 @@ async function camSend() {
   var body = content.slice(2).trim();
   if (!camVc) { toast("Elige un vc primero"); return; }
   if (!body) { toast("No hay texto para enviar"); return; }
-  if (camSending) return; camSending = true;
+  if (!camGuard(content)) return;
   try {
     // el servidor (vc-webhook.js) lee "channel" y "text"; el comando sale por webhook con tu nombre y el bot lo ejecuta como tuyo
     var r = await fetch(withKey(CAM_API.command), { method: "POST", headers: camHeaders(true), body: JSON.stringify({ channel: camVc.id, text: content }) });
     if (!r.ok) { var m = ""; try { m = (await r.json()).error; } catch (e) {} throw new Error(m || ("Error " + r.status)); }
     toast("Enviado: " + content.slice(0, 40));
-  } catch (e) { toast("No se pudo enviar: " + ((e && e.message) || e)); }
-  camSending = false;
+  } catch (e) { toast("No se pudo enviar: " + ((e && e.message) || e)); camLastAt = 0; camLastTxt = ""; }   // si falló, se puede reintentar al instante
+  camSending = false; camLastAt = camLastAt ? Date.now() : 0;
 }
 function camPick(c) {
   camVc = c; document.getElementById("cmSelTx").textContent = c.name; camDrop(false);
@@ -4223,21 +4232,25 @@ camRowSync();
     "#fl [hidden]{display:none!important}",
     "#fl{position:fixed;inset:0;z-index:9000;pointer-events:none;display:none;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}",
     "#fl.on{display:block}",
+    "#fl,#fl *{-webkit-tap-highlight-color:transparent}#fl .flX,#fl .flBig,#fl .flMo,#fl .flR,#fl .flBt,#fl .flMc b,#flMicBtn{touch-action:manipulation}",
     "#flB{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;touch-action:none;background:#050412;border:2px solid #2f4bff;box-shadow:0 4px 18px rgba(0,0,0,.55);overflow:hidden;cursor:grab}",
     "#flB img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}",
     "#fl.open #flB{display:none}",
-    "#flP{position:absolute;width:min(332px,94vw);max-height:90vh;overflow:auto;pointer-events:auto;display:none;border:2px solid #2f4bff;border-radius:18px;padding:10px;background:linear-gradient(160deg,#0b1030,#050412 70%);box-shadow:0 10px 36px rgba(0,0,0,.65)}",
-    "#fl.open #flP{display:block}",
-    ".flH{display:flex;align-items:center;gap:8px;margin-bottom:10px}",
+    "#flP{position:absolute;width:min(332px,94vw);max-height:90vh;overflow:hidden;pointer-events:auto;display:none;flex-direction:column;border:2px solid #2f4bff;border-radius:18px;background:linear-gradient(160deg,#0b1030,#050412 70%);box-shadow:0 10px 36px rgba(0,0,0,.65)}",
+    "#fl.open #flP{display:flex}",
+    ".flH{display:flex;align-items:center;gap:8px;padding:10px;flex:none;touch-action:none;cursor:grab;background:rgba(11,16,48,.95);border-bottom:1px solid rgba(47,75,255,.4)}",
+    "#flBd{flex:1;min-height:0;overflow:auto;padding:10px;overscroll-behavior:contain}",
+    "#flP.fold #flBd,#flP.fold #flRz{display:none}#flP.fold .flH{border-bottom:0}",
+    "#flRz{position:absolute;right:0;bottom:0;width:32px;height:32px;touch-action:none;cursor:nwse-resize;z-index:5;border-radius:0 0 16px 0;background:linear-gradient(135deg,transparent 50%,#a0afff 50%,#a0afff 58%,transparent 58%,transparent 70%,#a0afff 70%,#a0afff 78%,transparent 78%)}",
     ".flLg{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none}",
     ".flTt{flex:1;font:600 17px/1.1 \"Lexend Local\",Lexend,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-    ".flX{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:700 18px/1 Inter,sans-serif;cursor:pointer;flex:none}",
+    ".flX{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:700 18px/1 Inter,sans-serif;cursor:pointer;flex:none}",
     ".flX:active,.flBig:active,.flBt:active,.flR:active,.flMo:active{opacity:.6}",
     /* menú "Abrir coso" */
     ".flBig{height:46px;margin-bottom:9px;border-radius:10px;border:1.5px solid #2f4bff;background:#06067b;display:flex;align-items:center;justify-content:center;font:500 16px/1 Inter,system-ui,sans-serif;cursor:pointer}",
     ".flBig:last-child{margin-bottom:0}",
     /* Ver embeds = FYP */
-    "#flVw{position:relative;width:100%;height:min(54vh,440px);border-radius:14px;overflow:hidden;background:#000;border:1.5px solid #3a9bd6;touch-action:none}",
+    "#flVw{position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;border-radius:14px;overflow:hidden;background:#000;border:1.5px solid #3a9bd6;touch-action:none}",
     "#flVw video,#flVw #flPos{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}",
     "#flVw video{opacity:0;transition:opacity .2s}#flVw video.on{opacity:1}",
     "#flCap{position:absolute;left:0;right:56px;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}",
@@ -4245,14 +4258,17 @@ camRowSync();
     "#flUs{font:500 11px/1.2 Inter,sans-serif;opacity:.75;margin-top:2px}",
     "#flRail{position:absolute;right:6px;bottom:10px;display:flex;flex-direction:column;gap:9px;align-items:center}",
     ".flR{width:42px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}",
-    ".flR i{width:28px;height:28px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));transition:background .15s,transform .15s}",
+    ".flR i{width:28px;height:28px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}",
     ".flR b{font:600 11px/1 Inter,sans-serif;text-shadow:0 1px 2px #000;min-height:11px}",
     ".flR.on i{transform:scale(1.12)}",
     ".flR[data-k=h].on i{background:#ff4d6d}.flR[data-k=d].on i{background:#ff9f1c}.flR[data-k=f].on i{background:#ffd166}",
     ".flR i.dots{-webkit-mask:none;mask:none;background:none;width:6px;height:6px;border-radius:50%;box-shadow:0 -10px 0 #fff,0 10px 0 #fff;background:#fff;margin:10px 0}",
-    "#flMore{position:absolute;right:54px;bottom:10px;display:none;border:1.5px solid #3a9bd6;border-radius:12px;background:rgba(5,4,18,.94);padding:4px 0;min-width:132px}",
+    "#flMore{position:absolute;right:52px;bottom:8px;display:none;width:176px;max-width:calc(100% - 58px);max-height:calc(100% - 16px);overflow:auto;z-index:3;border:1px solid #3a9bd6;border-radius:10px;background:rgba(5,4,18,.96);padding:4px 0}",
     "#flMore.on{display:block}",
-    ".flMo{padding:10px 14px;font:600 14px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap}",
+    ".flMh{font:700 11px/1 Inter,sans-serif;padding:4px 10px 3px;opacity:.95}",
+    ".flMo{padding:6px 10px;font:500 12px/1.1 Inter,sans-serif;cursor:pointer;white-space:nowrap}",
+    ".flMs{padding:4px 10px 6px}.flMs>span{display:block;font:500 12px/1.1 Inter,sans-serif;margin-bottom:4px}",
+    ".flMc{display:flex;gap:2px}.flMc b{flex:1;text-align:center;font:600 9.5px/1 Inter,sans-serif;padding:5px 0;border-radius:4px;background:rgba(255,255,255,.12);cursor:pointer}.flMc b.on{background:#2f4bff}",
     "#flNo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:500 13px/1.35 Inter,sans-serif;opacity:.85;pointer-events:none}",
     ".flBt{height:38px;border-radius:8px;border:1.5px solid #2f4bff;background:#06067b;color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px/1 \"Lexend Local\",Lexend,system-ui,sans-serif;cursor:pointer;padding:0 14px}",
     ".flBt.g{background:#6a6a6a;border-color:#b5b5b5}.flBt.dis{opacity:.45;pointer-events:none}",
@@ -4264,14 +4280,14 @@ camRowSync();
     "#fl .cmo{font-size:14px;padding:8px 14px}",
     "#fl #cmBox{position:relative;inset:auto;pointer-events:auto;z-index:auto}",
     "#fl #cmBox:after{content:'';display:block;clear:both}",
-    "#fl #cmFrame{position:relative;left:auto;top:auto;width:100%;height:190px}",
+    "#fl #cmFrame{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/3}",
     "#fl #cmTxt{position:relative;left:auto;bottom:auto;width:100%;height:58px;margin-top:8px;font-size:14px;-webkit-user-select:text;user-select:text}",
     "#fl #cmMsg{position:relative;left:auto;bottom:auto;width:100%;margin:6px 0;font-size:12px}",
     "#fl #cmAgain,#fl #cmSend{position:relative;left:auto;bottom:auto;height:38px;width:48.5%;font-size:14px}",
     "#fl #cmAgain{float:left}#fl #cmSend{float:right}",
     /* Audio */
     "#flMicBtn{width:84px;height:84px;margin:6px auto 10px;border-radius:50%;border:2px solid #2f4bff;background:#06067b;display:flex;align-items:center;justify-content:center;cursor:pointer}",
-    "#flMicBtn i{width:34px;height:42px;background:#fff;-webkit-mask:url(img/fl-mic.png) center/contain no-repeat;mask:url(img/fl-mic.png) center/contain no-repeat}",
+    "#flMicBtn svg{pointer-events:none;display:block}#flMicBtn i{width:34px;height:42px;background:#fff;-webkit-mask:url(img/fl-mic.png) center/contain no-repeat;mask:url(img/fl-mic.png) center/contain no-repeat}",
     "#flMicBtn.rec{background:#b00020;border-color:#ff6b81;animation:flPulse 1.1s ease-in-out infinite}",
     "@keyframes flPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}50%{box-shadow:0 0 0 14px rgba(255,77,109,0)}}",
     "#flMt{display:block;resize:none;width:100%;height:70px;border:1.5px solid #3a9bd6;border-radius:10px;background:transparent;color:#fff;padding:8px 12px;font:500 14px/20px Inter,system-ui,sans-serif;outline:none;-webkit-user-select:text;user-select:text}",
@@ -4286,8 +4302,8 @@ camRowSync();
     '<div id="flB"><img id="flBi" src="img/logo.png" alt=""></div>' +
     '<div id="flP">' +
       '<div class="flH"><img class="flLg" src="img/logo.png" alt=""><div class="flTt" id="flTt">Abrir coso</div>' +
-        '<div class="flX" id="flBack" hidden title="Volver">&#8249;</div><div class="flX" id="flMin" title="Minimizar">&#8211;</div><div class="flX" id="flOff" title="Quitar">&#10005;</div></div>' +
-      '<div id="flMn">' +
+        '<div class="flX" id="flBack" hidden title="Volver">&#8249;</div><div class="flX" id="flFold" title="Bajar / subir">&#9662;</div><div class="flX" id="flMin" title="Minimizar a la burbuja">&#8211;</div><div class="flX" id="flOff" title="Quitar">&#10005;</div></div>' +
+      '<div id="flBd"><div id="flMn">' +
         '<div class="flBig" data-v="cam" data-own="1">Cámara instantánea</div>' +
         '<div class="flBig" data-v="mic" data-own="1">Audio instantáneo</div>' +
         '<div class="flBig" data-v="emb">Ver embeds</div>' +
@@ -4304,30 +4320,37 @@ camRowSync();
           '<div class="flR" data-k="c"><i style="--m:url(img/comment.png)"></i><b></b></div>' +
           '<div class="flR" data-k="m"><i class="dots"></i><b></b></div>' +
         '</div>' +
-        '<div id="flMore"><div class="flMo" data-k="p">Anterior</div><div class="flMo" data-k="n">Siguiente</div><div class="flMo" data-k="e" hidden>Editar embed</div></div>' +
+        '<div id="flMore"><div class="flMh">Opciones</div>' +
+          '<div class="flMo" data-k="copy">Copiar enlace</div><div class="flMo" data-k="dl">Descargar video</div><div class="flMo" data-k="open">Ir al mensaje original</div>' +
+          '<div class="flMs"><span>Velocidad</span><div class="flMc" id="flSpd"></div></div>' +
+          '<div class="flMo" data-k="ign">Ignorar embed</div><div class="flMo" data-k="fav">Añadir a favorito</div><div class="flMo" data-k="rep">Reportar embed</div><div class="flMo" data-k="e" hidden>Editar embed</div></div>' +
       '</div></div>' +
       '<div id="flCamH" hidden></div>' +
       '<div id="flMic" hidden>' +
-        '<div id="flMicBtn"><i></i></div>' +
+        '<div id="flMicBtn"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>' +
         '<textarea id="flMt" rows="2" placeholder="b!" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>' +
         '<div id="flMm"></div>' +
         '<div class="flRow"><div class="flBt g" id="flMAgain">Volver a grabar</div><div class="flBt" id="flMSend">Enviar</div></div>' +
       '</div>' +
-    '</div>';
+    '</div><div id="flRz"></div></div>';
   document.body.appendChild(root);
   bub = $("flB"); bubImg = $("flBi"); pan = $("flP");
   var vid = $("flVid"), pos = $("flPos");
 
   /* ---------- posición y arrastre de la burbuja ---------- */
   var bpos = (function () { try { return JSON.parse(lsGet("fl_pos") || "null"); } catch (e) { return null; } })() || { side: "r", y: 0.55 };
+  var pp = (function () { try { return JSON.parse(lsGet("fl_panel") || "null"); } catch (e) { return null; } })();   // posición y tamaño que le diste al panel
+  st.fold = false;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   function place() {
     var W = innerWidth, H = innerHeight, bw = 62;
-    var y = Math.min(Math.max(bpos.y * H, 56), H - bw - 70);
+    var y = clamp(bpos.y * H, 56, H - bw - 70);
     bub.style.top = y + "px"; bub.style.left = (bpos.side === "l" ? 6 : W - bw - 6) + "px";
-    var pw = pan.offsetWidth || Math.min(332, W * .94);
-    pan.style.left = Math.max(6, Math.min(W - pw - 6, bpos.side === "l" ? 8 : W - pw - 8)) + "px";
+    var pw = pp && pp.w ? Math.min(pp.w, W - 12) : Math.min(332, W * .94);
+    pan.style.width = pw + "px"; pan.style.height = (pp && pp.h && !st.fold) ? Math.min(pp.h, H - 16) + "px" : "";
     var ph = pan.offsetHeight || 300;
-    pan.style.top = Math.max(8, Math.min(y, H - ph - 8)) + "px";
+    var x = pp && pp.x != null ? pp.x : (bpos.side === "l" ? 8 : W - pw - 8), py = pp && pp.y != null ? pp.y : y;
+    pan.style.left = clamp(x, 6, W - pw - 6) + "px"; pan.style.top = clamp(py, 8, H - ph - 8) + "px";
   }
   addEventListener("resize", place);
   (function drag() {
@@ -4345,6 +4368,22 @@ camRowSync();
       bub.style.transition = "left .18s"; place(); setTimeout(function () { bub.style.transition = ""; }, 220);
     }
     bub.addEventListener("pointerup", up); bub.addEventListener("pointercancel", up);
+  })();
+
+  /* ---------- mover el panel (arrastra la barra de arriba), cambiar su tamaño (esquina) y bajarlo ---------- */
+  (function panelCtl() {
+    var hd = pan.querySelector(".flH"), rz = $("flRz"), mode = null, sx, sy, r0;
+    function down(m) { return function (e) { if (m === "m" && e.target.closest(".flX")) return; mode = m; sx = e.clientX; sy = e.clientY; r0 = pan.getBoundingClientRect(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); }; }
+    function move(e) {
+      if (!mode) return; pp = pp || {}; var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (mode === "m") { pp.x = r0.left + dx; pp.y = r0.top + dy; pp.w = pp.w || r0.width; }
+      else { pp.x = r0.left; pp.y = r0.top; pp.w = clamp(r0.width + dx, 240, Math.min(innerWidth - 12, 560)); pp.h = clamp(r0.height + dy, 150, innerHeight - 16); }
+      place();
+    }
+    function up() { if (!mode) return; mode = null; lsSet("fl_panel", JSON.stringify(pp)); }
+    [hd, rz].forEach(function (el, i) { el.addEventListener("pointerdown", down(i ? "r" : "m")); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); });
+    rz.addEventListener("dblclick", function () { pp = null; lsSet("fl_panel", "null"); place(); });   // doble toque en la esquina = tamaño y lugar originales
+    $("flFold").onclick = function () { st.fold = !st.fold; pan.classList.toggle("fold", st.fold); this.innerHTML = st.fold ? "&#9652;" : "&#9662;"; place(); };
   })();
 
   /* ---------- vistas: menú / embeds / cámara / audio ---------- */
@@ -4382,7 +4421,7 @@ camRowSync();
     if (v === "emb") enterEmb();
     place();
   }
-  function openPanel() { st.open = true; root.classList.add("open"); st.view = "menu"; applyUi(); place(); }
+  function openPanel() { st.openedAt = Date.now(); st.open = true; root.classList.add("open"); st.view = "menu"; applyUi(); place(); }
   function minimize() {
     var was = st.view, t = leave(); st.open = false; st.view = "menu"; root.classList.remove("open"); applyUi();
     if (was === "emb") resumeApp(t);
@@ -4393,6 +4432,23 @@ camRowSync();
   $("flBack").onclick = function () { setView("menu"); };
   $("flMin").onclick = minimize;
   $("flOff").onclick = function () { (window.flSetOn || setOn)(false); };
+
+  /* ---- 1) al abrir la burbuja, el toque que la abrió NO puede caer en la X (ni en nada del panel) ---- */
+  ["pointerdown", "pointerup", "click"].forEach(function (n) {
+    pan.addEventListener(n, function (e) { if (Date.now() - (st.openedAt || 0) < 500) { e.stopPropagation(); e.preventDefault(); } }, true);
+  });
+  /* ---- 2) botones instantáneos: se activan al levantar el dedo, sin esperar al click del navegador ---- */
+  (function fast() {
+    var SEL = ".flX,.flBig,.flMo,.flR,.flBt,.flMc b,#flMicBtn", dEl = null, dx = 0, dy = 0, swallow = 0;
+    pan.addEventListener("pointerdown", function (e) { dEl = e.target.closest && e.target.closest(SEL); dx = e.clientX; dy = e.clientY; }, true);
+    pan.addEventListener("pointerup", function (e) {
+      var el = e.target.closest && e.target.closest(SEL), d = dEl; dEl = null;
+      if (!el || el !== d || e.button > 0 || Math.hypot(e.clientX - dx, e.clientY - dy) > 10) return;
+      if (Date.now() - (st.openedAt || 0) < 500) return;
+      swallow = Date.now() + 600; el.click();
+    }, true);
+    pan.addEventListener("click", function (e) { if (e.isTrusted && Date.now() < swallow) { e.stopPropagation(); e.preventDefault(); } }, true);   // el click nativo que llega después ya se atendió
+  })();
 
   /* con la vista Audio el vc solo se elige: la cámara no se abre */
   var basePick = camPick;
@@ -4436,11 +4492,11 @@ camRowSync();
   }
   function mediaSet(sl, m) {   // el mismo video que el FYP (la app lo pide y nos avisa)
     if (sl !== shown || !st.open || st.view !== "emb" || !m || !m.url || m.isImage) return;
-    vid.loop = !S.autoscroll; vid.classList.remove("on"); vid.src = m.url;
+    vid.loop = !S.autoscroll; vid.classList.remove("on"); vid.src = m.url; try { vid.defaultPlaybackRate = vid.playbackRate = spdGet(sl._it.id); } catch (x) {}
     if (pendingT) { var t = pendingT; pendingT = 0; vid.addEventListener("loadedmetadata", function f() { vid.removeEventListener("loadedmetadata", f); try { vid.currentTime = t; } catch (e) {} }); }
     vid.play().catch(function () { vid.muted = true; vid.play().catch(function () {}); });
   }
-  vid.onplaying = function () { vid.classList.add("on"); };
+  vid.onplaying = function () { vid.classList.add("on"); var sl = slNow(); if (sl) { try { vid.playbackRate = spdGet(sl._it.id); } catch (x) {} } };
   vid.onended = function () { if (S.autoscroll) flGo(1); };   // desplazamiento automático, como en el FYP
   function paint() {
     var sl = slNow(); if (!sl) return; var it = sl._it, s = sl._s || {};
@@ -4460,9 +4516,17 @@ camRowSync();
   window.flAlignFyp = function () { requestAnimationFrame(alignFyp); };   // al volver al FYP queda en el embed del flotante
   /* deslizar el video = pasar de embed; tocarlo = pausa / reproduce */
   (function swipe() {
-    var vw = $("flVw"), y0 = 0, x0 = 0, ok = false;
-    vw.addEventListener("pointerdown", function (e) { ok = !e.target.closest("#flRail,#flMore"); y0 = e.clientY; x0 = e.clientX; $("flMore").classList.remove("on"); });
+    var vw = $("flVw"), y0 = 0, x0 = 0, ok = false, lt = 0, lp = false;
+    function lpClr() { clearTimeout(lt); lt = 0; }
+    vw.addEventListener("pointerdown", function (e) {
+      ok = !e.target.closest("#flRail,#flMore"); y0 = e.clientY; x0 = e.clientX; lp = false; lpClr(); $("flMore").classList.remove("on");
+      if (ok && vid.getAttribute("src")) lt = setTimeout(function () { lt = 0; lp = true; moreOpen(); try { navigator.vibrate && navigator.vibrate(15); } catch (x) {} }, 450);   // dejar apretado = Opciones
+    });
+    vw.addEventListener("pointermove", function (e) { if (lt && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) lpClr(); });
+    vw.addEventListener("pointercancel", lpClr);
+    vw.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     vw.addEventListener("pointerup", function (e) {
+      lpClr(); if (lp) { lp = false; ok = false; return; }
       if (!ok) return; ok = false; var dy = y0 - e.clientY, dx = Math.abs(x0 - e.clientX);
       if (Math.abs(dy) > 45 && Math.abs(dy) > dx) flGo(dy > 0 ? 1 : -1);
       else if (Math.abs(dy) < 8 && dx < 8 && vid.getAttribute("src")) { if (vid.paused) vid.play().catch(function () {}); else vid.pause(); }
@@ -4473,14 +4537,33 @@ camRowSync();
       e.stopPropagation(); var sl = slNow(), k = r.dataset.k; if (!sl) return;
       if (k === "h") fHeart(sl); else if (k === "d") fDislike(sl); else if (k === "f") fFav(sl);
       else if (k === "c") { minimize(); fComments(sl); }
-      else if (k === "m") $("flMore").classList.toggle("on");
+      else if (k === "m") { if ($("flMore").classList.contains("on")) $("flMore").classList.remove("on"); else moreOpen(); }
     };
+  });
+  /* Opciones en miniatura (⋯ o dejar apretado el embed): mismas acciones que las Opciones de la app, sin iconos */
+  var SPDS = [0.5, 0.75, 1, 1.25, 1.5, 2], SPDT = ["0.5", "0.75", "1", "1.25", "1.5", "2"];
+  $("flSpd").innerHTML = SPDS.map(function (r, i) { return '<b data-r="' + r + '">' + SPDT[i] + '×</b>'; }).join("");
+  function moreSync() {
+    var sl = slNow(); if (!sl) return;
+    var fv = !!(sl._s && sl._s.favorited), ig = ignSet().has(String(sl._it.id)), r = spdGet(sl._it.id);
+    root.querySelector('.flMo[data-k=fav]').textContent = fv ? "Quitar de favoritos" : "Añadir a favorito";
+    root.querySelector('.flMo[data-k=ign]').textContent = ig ? "Dejar de ignorar" : "Ignorar embed";
+    root.querySelector('.flMo[data-k=e]').hidden = !fOwn(sl._it);
+    root.querySelectorAll("#flSpd b").forEach(function (b) { b.classList.toggle("on", +b.dataset.r === r); });
+  }
+  function moreOpen() { if (!slNow()) return; moreSync(); $("flMore").classList.add("on"); }
+  $("flSpd").addEventListener("click", function (e) {
+    e.stopPropagation(); var b = e.target.closest && e.target.closest("b[data-r]"), sl = slNow(); if (!b || !sl) return;
+    spdSet(sl._it.id, +b.dataset.r); vid.playbackRate = vid.defaultPlaybackRate = +b.dataset.r; moreSync();
   });
   root.querySelectorAll(".flMo").forEach(function (r) {
     r.onclick = function (e) {
-      e.stopPropagation(); var sl = slNow(), k = r.dataset.k; $("flMore").classList.remove("on");
-      if (k === "p") flGo(-1); else if (k === "n") flGo(1);
-      else if (k === "e" && sl && fOwn(sl._it)) { minimize(); if (current !== "menu") show("menu"); setTimeout(function () { edOpen(sl._it); }, 80); }
+      e.stopPropagation(); var sl = slNow(), k = r.dataset.k; if (!sl) return;
+      if (k === "fav") { var p = fFav(sl); moreSync(); Promise.resolve(p).then(moreSync, moreSync); return; }   // el menú se queda abierto: cambia la etiqueta
+      $("flMore").classList.remove("on");
+      if (k === "e") { if (fOwn(sl._it)) { minimize(); if (current !== "menu") show("menu"); setTimeout(function () { edOpen(sl._it); }, 80); } return; }
+      if (k === "rep") minimize();   // el reporte se abre sobre la app
+      opsAct(k, fCtx(sl), null);
     };
   });
   /* ---- sincronía: todo lo que pasa en el FYP de la app se refleja aquí ---- */
@@ -4493,29 +4576,74 @@ camRowSync();
   function micMsg(t) { $("flMm").textContent = t || ""; }
   function micUi(on) { micRun = on; $("flMicBtn").classList.toggle("rec", on); $("flMSend").classList.toggle("dis", on); }
   function micSet(t) { mt.value = camPre(t); mt.scrollTop = mt.scrollHeight; }
-  function micStop() { if (rec) { try { rec.onend = null; rec.onerror = null; rec.stop(); } catch (e) {} rec = null; } micUi(false); }
-  function micStart() {
+  function micStop() { micWant = false; if (rec) { try { rec.onend = null; rec.onerror = null; rec.stop(); } catch (e) {} rec = null; } micUi(false); }
+  /* ---- permiso del micrófono: se pide ANTES de dictar (así sale el aviso de Android / del navegador) ---- */
+  var micWant = false, micBase = "", micBusy = false, micPermOk = false, micIdle = 0;
+  function micAskNative() {   // si el APK tiene un puente para pedir el permiso, se prueban los nombres habituales
+    var o = [window.NativePip, window.OverlayBridge, window.native, window.Android, window.AndroidBridge];
+    for (var i = 0; i < o.length; i++) if (o[i]) for (var j = 0, n = ["requestMicPermission", "requestMicrophonePermission", "requestAudioPermission", "askMicPermission", "requestRecordAudio"]; j < n.length; j++)
+      if (typeof o[i][n[j]] === "function") { try { o[i][n[j]](); return true; } catch (e) {} }
+    return false;
+  }
+  async function micPerm() {   // true = hay permiso; si no, texto con el motivo
+    if (micPermOk) return true;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return true;   // sin API: se deja a SpeechRecognition
+    try { var s = await navigator.mediaDevices.getUserMedia({ audio: true }); s.getTracks().forEach(function (t) { t.stop(); }); micPermOk = true; return true; }
+    catch (e) {
+      var n = e && e.name;
+      if (n === "NotFoundError" || n === "DevicesNotFoundError") return "No se encontró ningún micrófono";
+      if (n === "NotReadableError") return "El micrófono está en uso por otra app";
+      micAskNative();
+      return "Permiso de micrófono denegado. Actívalo en Ajustes del teléfono > Apps > esta app > Permisos";
+    }
+  }
+  function micDone(msg) { micWant = false; rec = null; micUi(false); micMsg(msg || (camClean(mt.value.slice(2)) ? "Listo: vuelve a grabar o envía" : "No se oyó nada, prueba otra vez")); }
+  function micListen() {
+    var r = rec = new SR(); r.lang = "es-ES"; r.interimResults = true; r.continuous = false; try { r.maxAlternatives = 1; } catch (x) {}
+    var got = false;
+    r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; if (camClean(t)) got = true; micSet(micBase + " " + t); };
+    r.onerror = function (e) {
+      if (rec !== r) return;
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") { micPermOk = false; micDone("Permiso de micrófono denegado. Actívalo en Ajustes del teléfono > Apps > esta app > Permisos"); }
+      else if (e.error === "network") micDone("Sin internet: el dictado necesita conexión");
+      else if (e.error === "audio-capture") micDone("No se pudo captar audio del micrófono");
+      else if (e.error === "language-not-supported") micDone("Idioma no disponible para dictar");
+      /* no-speech / aborted: lo resuelve onend */
+    };
+    r.onend = function () {
+      if (rec !== r) return; rec = null;
+      if (!micWant) { micDone(); return; }   // el usuario tocó para terminar
+      micIdle = got ? 0 : micIdle + 1;
+      if (micIdle >= 2) { micDone(); return; }   // dos rondas seguidas sin voz: se para
+      micBase = camClean(mt.value.slice(2));
+      setTimeout(function () { if (micWant && !rec) { try { micListen(); } catch (e) { micDone("No se pudo seguir escuchando"); } } }, 120);   // sigue escuchando hasta que toques el micrófono
+    };
+    r.start();
+  }
+  async function micStart() {
+    if (micBusy) return;
     if (!SR) { micMsg("Este dispositivo no permite dictado por voz dentro de la app"); return; }
     if (!camVc) { micMsg("Elige un vc primero"); camDrop(true); return; }
-    micStop(); micSet(""); var r = rec = new SR(); r.lang = "es-ES"; r.interimResults = true; r.continuous = true;
-    r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; micSet(t); };
-    r.onerror = function (e) { micUi(false); micMsg(e.error === "not-allowed" || e.error === "service-not-allowed" ? "Permiso de micrófono denegado" : e.error === "no-speech" ? "No te escuché, prueba otra vez" : "No se pudo grabar (" + e.error + ")"); };
-    r.onend = function () { if (rec !== r) return; rec = null; micUi(false); micMsg(camClean(mt.value.slice(2)) ? "Listo: vuelve a grabar o envía" : "No se oyó nada, prueba otra vez"); };
-    try { r.start(); micUi(true); micMsg("Escuchando... toca otra vez para terminar"); } catch (e) { micUi(false); micMsg("No se pudo abrir el micrófono"); }
+    micStop(); micBusy = true; micMsg("Pidiendo permiso del micrófono...");
+    var p = await micPerm(); micBusy = false;
+    if (p !== true) { micMsg(p); return; }
+    if (st.view !== "mic") return;
+    micSet(""); micBase = ""; micIdle = 0; micWant = true; micUi(true); micMsg("Escuchando... toca otra vez para terminar");
+    try { micListen(); } catch (e) { micDone("No se pudo abrir el micrófono"); }
   }
-  $("flMicBtn").onclick = function () { if (micRun) { var r = rec; if (r) r.stop(); } else micStart(); };
+  $("flMicBtn").onclick = function () { if (micBusy) return; if (micRun) { micWant = false; var r = rec; if (r) { try { r.stop(); } catch (e) { micDone(); } } else micDone(); } else micStart(); };
   $("flMAgain").onclick = function () { micStart(); };
   mt.addEventListener("input", function () { if (mt.value.indexOf("b!") !== 0) { mt.value = camPre(mt.value.replace(/^b?!?/i, "")); } });
   $("flMSend").onclick = async function () {
     var content = camPre(mt.value).slice(0, 1900), body = content.slice(2).trim();
     if (!camVc) { toast("Elige un vc primero"); return; } if (!body) { toast("No hay texto para enviar"); return; }
-    if (camSending) return; camSending = true;
+    if (!camGuard(content)) return;
     try {
       var r = await fetch(withKey(CAM_API.command), { method: "POST", headers: camHeaders(true), body: JSON.stringify({ channel: camVc.id, text: content }) });
       if (!r.ok) { var m = ""; try { m = (await r.json()).error; } catch (e) {} throw new Error(m || ("Error " + r.status)); }
       toast("Enviado: " + content.slice(0, 40)); micMsg("Enviado. Puedes grabar otro mensaje"); mt.value = "b!";
-    } catch (e) { toast("No se pudo enviar: " + ((e && e.message) || e)); }
-    camSending = false;
+    } catch (e) { toast("No se pudo enviar: " + ((e && e.message) || e)); camLastAt = 0; camLastTxt = ""; }
+    camSending = false; camLastAt = camLastAt ? Date.now() : 0;
   };
 
   /* ---------- activar / desactivar ---------- */

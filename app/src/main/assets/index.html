@@ -4536,16 +4536,23 @@ camRowSync();
      Con la app abierta se ve la burbuja de aquí; al irte a otra app, el servicio nativo muestra la burbuja con el icono de la app por encima de todo.
      Al tocarla vuelve la app con el menú "Abrir coso". */
   var NB = window.OverlayBridge || null;
-  function nbSync() {
+  function nbSync() {   // el servicio nativo ya está corriendo (enable); aquí solo se muestra u oculta la burbuja de afuera
     if (!NB) return;
-    try { if (st.on && document.hidden && NB.canDraw()) NB.show(); else NB.hide(); } catch (e) {}
+    try {
+      if (!document.hidden && st.on && NB.canDraw() && NB.enable) NB.enable(true);   // p. ej. al volver de dar el permiso
+      if (NB.away) NB.away(!!(st.on && document.hidden));
+    } catch (e) {}
   }
-  document.addEventListener("visibilitychange", nbSync);
-  window.flNativeOpen = function () { if (!st.on) setOnBase(true); if (NB) { try { NB.hide(); } catch (e) {} } openPanel(); };
+  document.addEventListener("visibilitychange", nbSync); addEventListener("pagehide", nbSync);
+  window.flNativeOpen = function () { if (!st.on) setOnBase(true); if (NB && NB.away) { try { NB.away(false); } catch (e) {} } openPanel(); };
   var setOnBase = setOn;
   setOn = function (v) {
     setOnBase(v);
-    if (NB && st.on) { try { if (!NB.canDraw()) { NB.requestPermission(); toast("Activa \"Mostrar sobre otras apps\" y vuelve"); } } catch (e) {} }
+    if (!NB) { if (st.on) toast("Este APK no tiene el puente nativo: la burbuja solo se ve dentro de la app"); return; }
+    try {
+      if (st.on && !NB.canDraw()) { NB.requestPermission(); toast("Activa \"Mostrar sobre otras apps\" y vuelve"); }
+      else if (NB.enable) NB.enable(st.on);
+    } catch (e) {}
     nbSync();
   };
   window.flSetOn = setOn;

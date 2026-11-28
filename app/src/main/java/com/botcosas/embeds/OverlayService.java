@@ -22,6 +22,12 @@ import android.widget.ImageView;
 public class OverlayService extends Service {
     private WindowManager wm;
     private ImageView bubble;
+    private static OverlayService inst;
+    private static boolean away = false;   // true = la app no está a la vista: se muestra la burbuja
+
+    /** La app pasó a segundo plano (true) o volvió (false). Llamar desde el hilo principal. */
+    public static void setAway(boolean a) { away = a; if (inst != null) inst.apply(); }
+    private void apply() { if (bubble != null) bubble.setVisibility(away ? View.VISIBLE : View.GONE); }
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -32,6 +38,7 @@ public class OverlayService extends Service {
         Notification n = (Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, ch) : new Notification.Builder(this))
                 .setSmallIcon(getApplicationInfo().icon).setContentTitle("Burbuja activa").build();
         startForeground(1, n);
+        inst = this;
         if (bubble == null) addBubble();
         return START_STICKY;
     }
@@ -86,11 +93,12 @@ public class OverlayService extends Service {
         });
         wm.addView(v, lp);
         bubble = v;
+        apply();
     }
 
     @Override public void onDestroy() {
         if (bubble != null && wm != null) { try { wm.removeView(bubble); } catch (Exception ignored) {} }
-        bubble = null;
+        bubble = null; inst = null;
         super.onDestroy();
     }
 }

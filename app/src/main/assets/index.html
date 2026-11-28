@@ -79,7 +79,7 @@ html.xmas.light #xmasBg .x3{opacity:.45}
 #cmBox.on{display:block}
 #cmFrame{border-radius:calc(22*var(--u));overflow:hidden;border:calc(1.5*var(--u)) solid #3a9bd6;background:#111}
 #cmFrame video{display:block;width:100%;height:100%;object-fit:cover}
-#cmFrame{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:crosshair;-webkit-user-select:none;user-select:none}
+#cmFrame{-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:crosshair;-webkit-user-select:none;user-select:none}
 #cmFrame canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:none}
 #cmHit{position:absolute;display:none;pointer-events:none;z-index:3;box-sizing:border-box;border:2px solid #4dd0ff;background:rgba(58,155,214,.28);border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 #cmHit.on{display:block}
@@ -3977,10 +3977,10 @@ function camDot(px, py) {
   e.style.left = px + "px"; e.style.top = py + "px"; e.classList.remove("on"); void e.offsetWidth; e.classList.add("on");
 }
 /* franja horizontal alrededor del toque, recortada a lo que se ve en el recuadro (coordenadas de la imagen original) */
-function camCrop(g, px, py) {
+function camCrop(g, px, py, whole) {
   var x0 = Math.max(0, -g.ox / g.s), y0 = Math.max(0, -g.oy / g.s), x1 = Math.min(g.sw, (g.fw - g.ox) / g.s), y1 = Math.min(g.sh, (g.fh - g.oy) / g.s);
   var vh = y1 - y0, ty = Math.min(y1, Math.max(y0, (py - g.oy) / g.s));
-  var h = Math.min(vh, Math.max(vh * 0.4, 160)), w = x1 - x0;
+  var h = whole ? vh : Math.min(vh, Math.max(vh * 0.4, 160)), w = x1 - x0;
   return { x: x0, y: Math.min(y1 - h, Math.max(y0, ty - h / 2)), w: w, h: h, k: Math.min(2, 1600 / w) };
 }
 /* mode: gray = grises con contraste estirado | inv = lo mismo invertido (letras claras sobre fondo oscuro) | bin = umbral adaptativo (luz despareja) */
@@ -4057,25 +4057,38 @@ async function camDetect(cv, tx, ty) {   // TextDetector del navegador (rápido,
     return best;
   } catch (e) { camTD = null; return null; }
 }
-async function camTessLine(cv, tx, ty) {
+function camNear(a, b) {   // ¿la línea a es vecina de b dentro del mismo párrafo? (altura parecida, poco espacio entre ellas, se solapan en horizontal)
+  var ha = a.y1 - a.y0, hb = b.y1 - b.y0, r = ha / hb, gap = a.y0 >= b.y1 ? a.y0 - b.y1 : (b.y0 >= a.y1 ? b.y0 - a.y1 : 0);
+  return r > 0.6 && r < 1.7 && gap < Math.max(ha, hb) * 1.1 && Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0;
+}
+async function camTessLine(cv, tx, ty, whole) {
   var w = await camTess(), r = await w.recognize(cv), ls = camLines(camWords(r && r.data)), best = null;
   ls.forEach(function (l) {
     var b = { x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1 }, ds = camDist(b, tx, ty);
-    if (ds <= Math.max((l.y1 - l.y0) * 2.5, cv.height * 0.15) && (!best || ds < best.ds)) best = { l: l, b: b, ds: ds };
+    if (ds <= Math.max((l.y1 - l.y0) * 2.5, cv.height * 0.15) && (!best || ds < best.ds)) best = { l: l, ds: ds };
   });
   if (!best) return null;
-  var tx2 = [], sw = 0, sl = 0;
-  best.l.ws.forEach(function (w) { tx2.push(w.t); sw += w.cf * w.t.length; sl += w.t.length; });
+  var grp = [best.l];
+  if (whole) {   // dejar apretado: se suman las líneas de arriba y de abajo que son del mismo texto
+    var so = ls.slice().sort(function (p, q) { return p.y0 - q.y0; }), ix = so.indexOf(best.l), top = best.l, bot = best.l, i;
+    for (i = ix - 1; i >= 0; i--) { if (camNear(so[i], top)) { grp.unshift(so[i]); top = so[i]; } else break; }
+    for (i = ix + 1; i < so.length; i++) { if (camNear(so[i], bot)) { grp.push(so[i]); bot = so[i]; } else break; }
+  }
+  var tx2 = [], sw = 0, sl = 0, b = { x0: 1e9, y0: 1e9, x1: -1, y1: -1 };
+  grp.forEach(function (l) {
+    l.ws.forEach(function (w) { tx2.push(w.t); sw += w.cf * w.t.length; sl += w.t.length; });
+    b.x0 = Math.min(b.x0, l.x0); b.y0 = Math.min(b.y0, l.y0); b.x1 = Math.max(b.x1, l.x1); b.y1 = Math.max(b.y1, l.y1);
+  });
   var text = camTidy(tx2.join(" ")), score = sl ? sw / sl : 0;
   if ((text.match(/[\p{L}\p{N}]/gu) || []).length < 2 && score < 85) return null;
-  return { text: text, score: score, b: best.b };
+  return { text: text, score: score, b: b };
 }
-async function camFind(src, c, g, px, py, my) {
+async function camFind(src, c, g, px, py, my, whole) {
   var tx = ((px - g.ox) / g.s - c.x) * c.k, ty = ((py - g.oy) / g.s - c.y) * c.k, best = null, modes = ["gray", "inv", "bin"];
   for (var i = 0; i < modes.length; i++) {
     var cv = camPrepImg(src, c, modes[i]), cand = null;
-    if (i === 0 && "TextDetector" in window) cand = await camDetect(cv, tx, ty);
-    if (!cand) cand = await camTessLine(cv, tx, ty);
+    if (i === 0 && !whole && "TextDetector" in window) cand = await camDetect(cv, tx, ty);
+    if (!cand) cand = await camTessLine(cv, tx, ty, whole);
     if (my !== camRun) return null;
     if (cand && cand.text && (!best || cand.score > best.score)) best = cand;
     if (best && best.score >= 62) break;   // ya se leyó bien: no hace falta probar los otros filtros
@@ -4085,33 +4098,44 @@ async function camFind(src, c, g, px, py, my) {
   best.box = { l: (c.x + b.x0 / c.k) * g.s + g.ox, t: (c.y + b.y0 / c.k) * g.s + g.oy, r: (c.x + b.x1 / c.k) * g.s + g.ox, b: (c.y + b.y1 / c.k) * g.s + g.oy };
   return best;
 }
-async function camRead(px, py) {
+async function camRead(px, py, whole) {
   var my = ++camRun, fail = "";
   camBusySet(true, camWorker || "TextDetector" in window ? "Leyendo..." : "Cargando el lector de texto (solo la primera vez)...");
   camHit(null);
   try {
     if (!camFrozen && !camFreeze()) throw new Error("La cámara aún no está lista");
     var g = camGeom(); if (!g) throw new Error("La cámara aún no está lista");
-    var found = await camFind(document.getElementById("cmCv"), camCrop(g, px, py), g, px, py, my);
+    var found = await camFind(document.getElementById("cmCv"), camCrop(g, px, py, whole), g, px, py, my, whole);
     if (my !== camRun) return;
     if (found) {
       document.getElementById("cmTxt").value = camPre(found.text); camHit(found.box);
-      camBusySet(false, "Toca otro texto si quieres cambiarlo");
+      camBusySet(false, "Toca otra línea, o deja apretado para tomar todo el texto");
     } else { camThaw(); camBusySet(false, "No encontré texto ahí. Acércate o toca más cerca de las letras."); }
   } catch (e) { if (my === camRun) { camThaw(); camBusySet(false, (e && e.message) || "No se pudo leer el texto"); } }
-  if (my === camRun && camNext) { var n = camNext; camNext = null; camRead(n.px, n.py); }   // si tocaste mientras leía, lee el último toque
+  if (my === camRun && camNext) { var n = camNext; camNext = null; camRead(n.px, n.py, n.whole); }   // si tocaste mientras leía, lee el último toque
 }
-function camTap(e) {
+var camLpT = 0, camLpSkip = false, camLpX = 0, camLpY = 0;
+function camPt(e) { var f = document.getElementById("cmFrame"), r = f.getBoundingClientRect(); return { px: e.clientX - r.left - f.clientLeft, py: e.clientY - r.top - f.clientTop }; }
+function camGo(px, py, whole) {
   if (!camStream && !camFrozen) return;
-  var f = document.getElementById("cmFrame"), r = f.getBoundingClientRect();
-  var px = e.clientX - r.left - f.clientLeft, py = e.clientY - r.top - f.clientTop;
   camDot(px, py);
-  if (camBusy) { camNext = { px: px, py: py }; return; }
-  camRead(px, py);
+  if (camBusy) { camNext = { px: px, py: py, whole: whole }; return; }
+  camRead(px, py, whole);
 }
+function camTap(e) { if (camLpSkip) { camLpSkip = false; return; } var q = camPt(e); camGo(q.px, q.py, false); }
+(function () {   // dejar apretado (~0.45 s) = selecciona el texto entero (todas las líneas juntas); un toque corto = solo esa línea
+  var f = document.getElementById("cmFrame");
+  f.addEventListener("pointerdown", function (e) {
+    clearTimeout(camLpT); camLpSkip = false; var q = camPt(e); camLpX = e.clientX; camLpY = e.clientY;
+    camLpT = setTimeout(function () { camLpSkip = true; try { navigator.vibrate && navigator.vibrate(25); } catch (x) {} camGo(q.px, q.py, true); }, 450);
+  });
+  f.addEventListener("pointermove", function (e) { if (camLpT && Math.hypot(e.clientX - camLpX, e.clientY - camLpY) > 12) { clearTimeout(camLpT); camLpT = 0; } });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (n) { f.addEventListener(n, function () { clearTimeout(camLpT); camLpT = 0; }); });
+  f.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+})();
 function camAgain() {   // volver a la cámara en vivo para apuntar a otro texto
   camRun++; camNext = null; camThaw(); camBusy = false;
-  document.getElementById("cmTxt").value = "b!"; camBusySet(false, "Toca el texto que quieres leer");
+  document.getElementById("cmTxt").value = "b!"; camBusySet(false, "Toca una línea, o deja apretado para tomar todo el texto");
 }
 /* El cuadro de texto siempre empieza por "b!" (no se puede borrar); lo demás es el texto de la cámara y se puede editar */
 function camPre(t) { return "b!" + camClean(t).replace(/^b[!.]\s*/i, ""); }
@@ -4139,7 +4163,7 @@ function camPick(c) {
   camVc = c; document.getElementById("cmSelTx").textContent = c.name; camDrop(false);
   document.getElementById("cmBox").classList.add("on"); document.getElementById("cmTxt").value = "b!";
   camRun++; camNext = null; camThaw(); camBusySet(false, "Abriendo la cámara...");
-  (camStream ? Promise.resolve() : camStart()).then(function () { camMsg("Toca el texto que quieres leer"); }).catch(function (e) { camMsg((e && e.message) || "No se pudo abrir la cámara"); });
+  (camStream ? Promise.resolve() : camStart()).then(function () { camMsg("Toca una línea, o deja apretado para tomar todo el texto"); }).catch(function (e) { camMsg((e && e.message) || "No se pudo abrir la cámara"); });
   camTess().catch(function () {});   // precarga el lector para que el primer toque ya sea rápido
 }
 async function camLoadVcs() {

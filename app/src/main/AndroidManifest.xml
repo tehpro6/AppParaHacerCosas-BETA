@@ -13,6 +13,12 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Cámara instantánea: leer texto con la cámara -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Burbuja de voz: dictar con el micrófono y mandarlo al vc (Android pide el permiso al usarlo) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- Burbuja con el icono de la app sobre otras apps (servicio en primer plano) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
@@ -39,6 +45,11 @@
 
         <!-- Ventana flotante del picture-in-picture -->
         <service android:name=".PipService" android:exported="false" />
+
+        <!-- Burbuja flotante con el icono de la app -->
+        <service android:name=".OverlayService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="floating_bubble" />
+        </service>
 
         <!-- Resultado de la instalación del APK -->
         <receiver android:name=".InstallReceiver" android:exported="false" />

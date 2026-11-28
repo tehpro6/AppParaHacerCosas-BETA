@@ -3145,7 +3145,7 @@ function fStop() {
   const pg = $("fProg"); if (pg) { pg.style.display = "none"; pg.firstElementChild.style.width = "0"; } $("menu").classList.remove("pg"); ["fProg", "fTc", "fTd"].forEach(id => { $(id).style.opacity = ""; }); $("fTc").textContent = $("fTd").textContent = "0:00";
 }
 /* El video del menú solo suena/se mueve mientras se ve el menú (o los comentarios encima). Si cargas y sales antes de que termine, igual termina de cargar, pero queda en pausa. */
-const fCanPlay = () => !pipOn && !document.hidden && (current === "menu" || current === "zoom" || (current === "comments" && F.k));
+const fCanPlay = () => !pipOn && !document.hidden && !(window.flHold && window.flHold()) && (current === "menu" || current === "zoom" || (current === "comments" && F.k));
 function fPlay(sl, m) {
   if (!m || !m.url || m.isImage) return;
   const v = document.createElement("video"), it = sl._it;
@@ -3469,6 +3469,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function fOnShow(id) {
+  if (id === "menu" && window.flAlignFyp) window.flAlignFyp();   // el FYP queda en el mismo embed que se vio en el flotante
   if (id === "detail") dvStart(cur); else dvStop();
   if (id === "comments") kvStart(cur); else kvStop();
   if (id !== "menu") { $("menu").classList.remove("hold", "ownop", "om"); }
@@ -3627,7 +3628,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.032";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "0.0.030";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {
@@ -4198,58 +4199,65 @@ document.getElementById("cmTxt").addEventListener("input", camFixTxt);
 camRowSync();
 
 /* ================= Modo flotante (.fig "coso") =================
-   Icono nuevo junto a la lupa -> activa una burbuja arrastrable que queda ENCIMA de todas las pantallas de la app.
-   Al tocarla se abre el panel con 3 pestañas:
-     Embeds  : miniatura del embed + botón "Opciones" (like, no me gusta, favoritos, comentarios y, si es tuyo, editar)
-     Cámara  : la misma Cámara instantánea (elegir vc -> leer texto -> b!texto por webhook)
-     Voz     : micrófono -> dictado -> mismo cuadro "b!" -> "Grabar de nuevo" o "Enviar" al vc
-   Cámara y Voz solo para el ID autorizado (camAllowed), igual que la Cámara instantánea de Ajustes. */
+   Icono junto a la lupa -> burbuja con el icono de la app, arrastrable, encima de todas las pantallas.
+   Al tocarla sale el menú "Abrir coso":  Cámara instantánea · Audio instantáneo · Ver embeds · Abrir app
+     Ver embeds : es EL FYP de la app (mismo embed, mismo video, mismos contadores). Desliza arriba/abajo para cambiar de embed,
+                  y la app cambia con él (y al revés). Corazón, corazón roto, favorito, comentarios y "⋯" (anterior, siguiente, editar si es tuyo).
+     Cámara     : elegir vc -> leer texto con la cámara -> b!texto por webhook (Enviar / Buscar otro texto)
+     Audio      : micrófono -> dictado -> mismo cuadro b! (Enviar / Volver a grabar)
+   Cámara y Audio solo para el ID autorizado (camAllowed). */
 (function () {
-  var st = { on: false, open: false, tab: "emb", list: [], idx: 0, soc: {}, menu: false, vcReady: false, hosted: false };
+  var st = { on: false, open: false, view: "menu", hosted: false, vcReady: false };
   var root, bub, bubImg, pan, camvc = document.getElementById("camvc");
   var nodes = { sel: $("cmSel"), list: $("cmList"), box: $("cmBox") };
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, micRun = false;
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var FALLBACK = "img/float.png";
+  var TITLES = { menu: "Abrir coso", emb: "Ver embeds", cam: "Cámara instantánea", mic: "Audio instantáneo" };
 
   /* ---------- estilos ---------- */
   var css = document.createElement("style");
   css.textContent = [
     "#toast{z-index:9100!important}",
     "#list.ld #lsFl,#account.other #acFl{display:none}",
+    "#fl [hidden]{display:none!important}",
     "#fl{position:fixed;inset:0;z-index:9000;pointer-events:none;display:none;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}",
     "#fl.on{display:block}",
-    "#flB{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle at 35% 30%,#1b3a8a,#050412 75%);border:2px solid #2f4bff;box-shadow:0 4px 18px rgba(0,0,0,.55);overflow:hidden;cursor:grab}",
-    "#flB img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}#flB img[src$='float.png']{object-fit:contain;padding:15px}",
+    "#flB{position:absolute;width:62px;height:62px;border-radius:50%;pointer-events:auto;touch-action:none;background:#050412;border:2px solid #2f4bff;box-shadow:0 4px 18px rgba(0,0,0,.55);overflow:hidden;cursor:grab}",
+    "#flB img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}",
     "#fl.open #flB{display:none}",
-    "#flP{position:absolute;width:min(332px,94vw);max-height:88vh;overflow:auto;pointer-events:auto;display:none;border:2px solid #2f4bff;border-radius:18px;padding:10px;background:linear-gradient(160deg,#0b1030,#050412 70%);box-shadow:0 10px 36px rgba(0,0,0,.65)}",
+    "#flP{position:absolute;width:min(332px,94vw);max-height:90vh;overflow:auto;pointer-events:auto;display:none;border:2px solid #2f4bff;border-radius:18px;padding:10px;background:linear-gradient(160deg,#0b1030,#050412 70%);box-shadow:0 10px 36px rgba(0,0,0,.65)}",
     "#fl.open #flP{display:block}",
-    ".flH{display:flex;align-items:center;gap:6px;margin-bottom:10px}",
-    ".flTabs{flex:1;display:flex;gap:6px}",
-    ".flT{flex:1;height:34px;border-radius:9px;border:1.5px solid #2f4bff;background:rgba(6,6,123,.35);display:flex;align-items:center;justify-content:center;gap:5px;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}",
-    ".flT.on{background:#06067b;box-shadow:0 0 0 1px #a0afff inset}",
-    ".flT i{width:15px;height:15px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}",
-    ".flX{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:700 16px/1 Inter,sans-serif;cursor:pointer}",
-    ".flX:active,.flT:active,.flO:active,.flBt:active{opacity:.6}",
-    "#flTh{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#111;display:block;border:1.5px solid #3a9bd6}",
-    "#flTi{margin-top:7px;font:600 14px/1.25 Inter,sans-serif;max-height:36px;overflow:hidden}",
-    "#flTi img.emoji{height:1.1em;vertical-align:-.2em}",
-    "#flUs{font:500 12px/1.2 Inter,sans-serif;opacity:.7;margin-top:2px}",
-    ".flRow{display:flex;gap:8px;margin-top:9px}",
+    ".flH{display:flex;align-items:center;gap:8px;margin-bottom:10px}",
+    ".flLg{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none}",
+    ".flTt{flex:1;font:600 17px/1.1 \"Lexend Local\",Lexend,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".flX{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:700 18px/1 Inter,sans-serif;cursor:pointer;flex:none}",
+    ".flX:active,.flBig:active,.flBt:active,.flR:active,.flMo:active{opacity:.6}",
+    /* menú "Abrir coso" */
+    ".flBig{height:46px;margin-bottom:9px;border-radius:10px;border:1.5px solid #2f4bff;background:#06067b;display:flex;align-items:center;justify-content:center;font:500 16px/1 Inter,system-ui,sans-serif;cursor:pointer}",
+    ".flBig:last-child{margin-bottom:0}",
+    /* Ver embeds = FYP */
+    "#flVw{position:relative;width:100%;height:min(54vh,440px);border-radius:14px;overflow:hidden;background:#000;border:1.5px solid #3a9bd6;touch-action:none}",
+    "#flVw video,#flVw #flPos{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}",
+    "#flVw video{opacity:0;transition:opacity .2s}#flVw video.on{opacity:1}",
+    "#flCap{position:absolute;left:0;right:56px;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}",
+    "#flTi{font:600 13px/1.25 Inter,sans-serif;max-height:34px;overflow:hidden}#flTi img.emoji{height:1.1em;vertical-align:-.2em}",
+    "#flUs{font:500 11px/1.2 Inter,sans-serif;opacity:.75;margin-top:2px}",
+    "#flRail{position:absolute;right:6px;bottom:10px;display:flex;flex-direction:column;gap:9px;align-items:center}",
+    ".flR{width:42px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}",
+    ".flR i{width:28px;height:28px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));transition:background .15s,transform .15s}",
+    ".flR b{font:600 11px/1 Inter,sans-serif;text-shadow:0 1px 2px #000;min-height:11px}",
+    ".flR.on i{transform:scale(1.12)}",
+    ".flR[data-k=h].on i{background:#ff4d6d}.flR[data-k=d].on i{background:#ff9f1c}.flR[data-k=f].on i{background:#ffd166}",
+    ".flR i.dots{-webkit-mask:none;mask:none;background:none;width:6px;height:6px;border-radius:50%;box-shadow:0 -10px 0 #fff,0 10px 0 #fff;background:#fff;margin:10px 0}",
+    "#flMore{position:absolute;right:54px;bottom:10px;display:none;border:1.5px solid #3a9bd6;border-radius:12px;background:rgba(5,4,18,.94);padding:4px 0;min-width:132px}",
+    "#flMore.on{display:block}",
+    ".flMo{padding:10px 14px;font:600 14px/1 Inter,sans-serif;cursor:pointer;white-space:nowrap}",
+    "#flNo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font:500 13px/1.35 Inter,sans-serif;opacity:.85;pointer-events:none}",
     ".flBt{height:38px;border-radius:8px;border:1.5px solid #2f4bff;background:#06067b;color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px/1 \"Lexend Local\",Lexend,system-ui,sans-serif;cursor:pointer;padding:0 14px}",
     ".flBt.g{background:#6a6a6a;border-color:#b5b5b5}.flBt.dis{opacity:.45;pointer-events:none}",
-    "#flOpt{flex:1}",
-    "#flMenu{display:none;margin-top:9px;border:1.5px solid #3a9bd6;border-radius:12px;padding:4px 0;background:rgba(5,4,18,.7)}",
-    "#flMenu.on{display:block}",
-    ".flO{display:flex;align-items:center;gap:12px;padding:9px 14px;font:600 15px/1 Inter,sans-serif;cursor:pointer}",
-    ".flO span{flex:1}.flO b{font-weight:600;opacity:.75;font-size:13px}",
-    ".flI{width:22px;height:22px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background .15s,transform .15s}",
-    ".flO.on .flI{transform:scale(1.15)}",
-    ".flO[data-k=h].on .flI{background:#ff4d6d}.flO[data-k=d].on .flI{background:#ff9f1c}.flO[data-k=f].on .flI{background:#ffd166}",
-    ".flO[hidden]{display:none}",
-    ".flNo{font:500 13px/1.3 Inter,sans-serif;text-align:center;opacity:.8;padding:18px 6px}",
-    /* Cámara instantánea dentro del panel: las piezas de la pantalla "camvc" se mudan aquí mientras está abierta */
+    ".flRow{display:flex;gap:8px;margin-top:9px}.flRow .flBt{flex:1}",
+    /* Cámara instantánea dentro del panel: las piezas de "camvc" se mudan aquí mientras está abierta */
     "#fl #cmSel{position:relative;left:auto;right:auto;top:auto;height:38px;margin-bottom:8px;font-size:15px;line-height:35px;padding:0 36px 0 12px}",
     "#fl #cmSel .cmAr{border-left-width:6px;border-right-width:6px;border-top-width:10px}",
     "#fl #cmList{position:relative;left:auto;right:auto;top:auto;max-height:150px;background:#0a0a2a;margin-bottom:8px}",
@@ -4261,14 +4269,13 @@ camRowSync();
     "#fl #cmMsg{position:relative;left:auto;bottom:auto;width:100%;margin:6px 0;font-size:12px}",
     "#fl #cmAgain,#fl #cmSend{position:relative;left:auto;bottom:auto;height:38px;width:48.5%;font-size:14px}",
     "#fl #cmAgain{float:left}#fl #cmSend{float:right}",
-    /* Voz */
-    "#flMicBtn{width:84px;height:84px;margin:6px auto 10px;border-radius:50%;border:2px solid #2f4bff;background:#06067b;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}",
+    /* Audio */
+    "#flMicBtn{width:84px;height:84px;margin:6px auto 10px;border-radius:50%;border:2px solid #2f4bff;background:#06067b;display:flex;align-items:center;justify-content:center;cursor:pointer}",
     "#flMicBtn i{width:34px;height:42px;background:#fff;-webkit-mask:url(img/fl-mic.png) center/contain no-repeat;mask:url(img/fl-mic.png) center/contain no-repeat}",
     "#flMicBtn.rec{background:#b00020;border-color:#ff6b81;animation:flPulse 1.1s ease-in-out infinite}",
     "@keyframes flPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}50%{box-shadow:0 0 0 14px rgba(255,77,109,0)}}",
     "#flMt{display:block;resize:none;width:100%;height:70px;border:1.5px solid #3a9bd6;border-radius:10px;background:transparent;color:#fff;padding:8px 12px;font:500 14px/20px Inter,system-ui,sans-serif;outline:none;-webkit-user-select:text;user-select:text}",
     "#flMm{font:500 12px/1.3 Inter,sans-serif;opacity:.85;text-align:center;min-height:16px;margin:6px 0}",
-    ".flRow .flBt{flex:1}",
     "@media (prefers-reduced-motion:reduce){#flMicBtn.rec{animation:none}}"
   ].join("\n");
   document.head.appendChild(css);
@@ -4276,46 +4283,50 @@ camRowSync();
   /* ---------- DOM ---------- */
   root = document.createElement("div"); root.id = "fl";
   root.innerHTML =
-    '<div id="flB"><img id="flBi" src="' + FALLBACK + '" alt=""></div>' +
+    '<div id="flB"><img id="flBi" src="img/logo.png" alt=""></div>' +
     '<div id="flP">' +
-      '<div class="flH"><div class="flTabs">' +
-        '<div class="flT on" data-t="emb">Embeds</div>' +
-        '<div class="flT" data-t="cam" data-own="1">Cámara</div>' +
-        '<div class="flT" data-t="mic" data-own="1"><i style="--m:url(img/fl-mic.png)"></i>Voz</div>' +
-      '</div><div class="flX" id="flMin" title="Minimizar">&#8211;</div><div class="flX" id="flOff" title="Quitar">&#10005;</div></div>' +
-      '<div id="flVc" hidden></div>' +
-      '<div id="flEmb">' +
-        '<img id="flTh" alt=""><div id="flTi"></div><div id="flUs"></div>' +
-        '<div class="flRow"><div class="flBt g" id="flPrev">&#9664;</div><div class="flBt" id="flOpt">Opciones</div><div class="flBt g" id="flNext">&#9654;</div></div>' +
-        '<div id="flMenu">' +
-          '<div class="flO" data-k="h"><i class="flI" style="--m:url(img/fl-heart.png)"></i><span>Like</span><b></b></div>' +
-          '<div class="flO" data-k="d"><i class="flI" style="--m:url(img/fl-dislike.png)"></i><span>No me gusta</span><b></b></div>' +
-          '<div class="flO" data-k="f"><i class="flI" style="--m:url(img/fl-star.png)"></i><span>Favoritos</span><b></b></div>' +
-          '<div class="flO" data-k="c"><i class="flI" style="--m:url(img/comment.png)"></i><span>Comentarios</span><b></b></div>' +
-          '<div class="flO" data-k="e" hidden><i class="flI" style="--m:url(img/float.png)"></i><span>Editar embed</span><b></b></div>' +
-        '</div>' +
+      '<div class="flH"><img class="flLg" src="img/logo.png" alt=""><div class="flTt" id="flTt">Abrir coso</div>' +
+        '<div class="flX" id="flBack" hidden title="Volver">&#8249;</div><div class="flX" id="flMin" title="Minimizar">&#8211;</div><div class="flX" id="flOff" title="Quitar">&#10005;</div></div>' +
+      '<div id="flMn">' +
+        '<div class="flBig" data-v="cam" data-own="1">Cámara instantánea</div>' +
+        '<div class="flBig" data-v="mic" data-own="1">Audio instantáneo</div>' +
+        '<div class="flBig" data-v="emb">Ver embeds</div>' +
+        '<div class="flBig" id="flApp">Abrir app</div>' +
       '</div>' +
+      '<div id="flVc" hidden></div>' +
+      '<div id="flEmb" hidden><div id="flVw">' +
+        '<img id="flPos" alt=""><video id="flVid" playsinline></video><div id="flNo"></div>' +
+        '<div id="flCap"><div id="flTi"></div><div id="flUs"></div></div>' +
+        '<div id="flRail">' +
+          '<div class="flR" data-k="h"><i style="--m:url(img/fl-heart.png)"></i><b></b></div>' +
+          '<div class="flR" data-k="d"><i style="--m:url(img/fl-dislike.png)"></i><b></b></div>' +
+          '<div class="flR" data-k="f"><i style="--m:url(img/fl-star.png)"></i><b></b></div>' +
+          '<div class="flR" data-k="c"><i style="--m:url(img/comment.png)"></i><b></b></div>' +
+          '<div class="flR" data-k="m"><i class="dots"></i><b></b></div>' +
+        '</div>' +
+        '<div id="flMore"><div class="flMo" data-k="p">Anterior</div><div class="flMo" data-k="n">Siguiente</div><div class="flMo" data-k="e" hidden>Editar embed</div></div>' +
+      '</div></div>' +
       '<div id="flCamH" hidden></div>' +
       '<div id="flMic" hidden>' +
         '<div id="flMicBtn"><i></i></div>' +
         '<textarea id="flMt" rows="2" placeholder="b!" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>' +
         '<div id="flMm"></div>' +
-        '<div class="flRow"><div class="flBt g" id="flMAgain">Grabar de nuevo</div><div class="flBt" id="flMSend">Enviar</div></div>' +
+        '<div class="flRow"><div class="flBt g" id="flMAgain">Volver a grabar</div><div class="flBt" id="flMSend">Enviar</div></div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
   bub = $("flB"); bubImg = $("flBi"); pan = $("flP");
-  var q$ = function (s, p) { return (p || root).querySelector(s); };
+  var vid = $("flVid"), pos = $("flPos");
 
-  /* ---------- posición, arrastre y panel ---------- */
-  var pos = (function () { try { return JSON.parse(lsGet("fl_pos") || "null"); } catch (e) { return null; } })() || { side: "r", y: 0.55 };
+  /* ---------- posición y arrastre de la burbuja ---------- */
+  var bpos = (function () { try { return JSON.parse(lsGet("fl_pos") || "null"); } catch (e) { return null; } })() || { side: "r", y: 0.55 };
   function place() {
     var W = innerWidth, H = innerHeight, bw = 62;
-    var y = Math.min(Math.max(pos.y * H, 56), H - bw - 70);
-    bub.style.top = y + "px"; bub.style.left = (pos.side === "l" ? 6 : W - bw - 6) + "px";
+    var y = Math.min(Math.max(bpos.y * H, 56), H - bw - 70);
+    bub.style.top = y + "px"; bub.style.left = (bpos.side === "l" ? 6 : W - bw - 6) + "px";
     var pw = pan.offsetWidth || Math.min(332, W * .94);
-    pan.style.left = Math.max(6, Math.min(W - pw - 6, pos.side === "l" ? 8 : W - pw - 8)) + "px";
-    var ph = pan.offsetHeight || 360;
+    pan.style.left = Math.max(6, Math.min(W - pw - 6, bpos.side === "l" ? 8 : W - pw - 8)) + "px";
+    var ph = pan.offsetHeight || 300;
     pan.style.top = Math.max(8, Math.min(y, H - ph - 8)) + "px";
   }
   addEventListener("resize", place);
@@ -4330,110 +4341,154 @@ camRowSync();
     function up() {
       if (!down) return; down = false;
       if (!moved) { openPanel(); return; }
-      var r = bub.getBoundingClientRect(); pos = { side: r.left + 31 < innerWidth / 2 ? "l" : "r", y: r.top / innerHeight }; lsSet("fl_pos", JSON.stringify(pos));
+      var r = bub.getBoundingClientRect(); bpos = { side: r.left + 31 < innerWidth / 2 ? "l" : "r", y: r.top / innerHeight }; lsSet("fl_pos", JSON.stringify(bpos));
       bub.style.transition = "left .18s"; place(); setTimeout(function () { bub.style.transition = ""; }, 220);
     }
     bub.addEventListener("pointerup", up); bub.addEventListener("pointercancel", up);
   })();
 
-  function openPanel() { st.open = true; root.classList.add("open"); syncTabs(); setTab(st.tab === "cam" || st.tab === "mic" ? (camAllowed() ? st.tab : "emb") : st.tab, true); place(); }
-  function minimize() { leaveTab(); st.open = false; root.classList.remove("open"); place(); }
-  function syncTabs() { var ok = camAllowed(); root.querySelectorAll(".flT[data-own]").forEach(function (t) { t.style.display = ok ? "" : "none"; }); }
-
-  /* ---------- pestañas ---------- */
-  function hostMove(on) {   // lleva el selector de vc / cámara al panel o los devuelve a la pantalla "camvc"
+  /* ---------- vistas: menú / embeds / cámara / audio ---------- */
+  function hostMove(on) {   // lleva el selector de vc y la cámara al panel, o los devuelve a la pantalla "camvc"
     if (on === st.hosted) return; st.hosted = on;
     if (on) { $("flVc").appendChild(nodes.sel); $("flVc").appendChild(nodes.list); $("flCamH").appendChild(nodes.box); }
     else { camvc.appendChild(nodes.sel); camvc.appendChild(nodes.list); camvc.appendChild(nodes.box); }
   }
-  function leaveTab() { if (st.tab === "cam") { camStop(); nodes.box.classList.remove("on"); } if (st.tab === "mic") micStop(); camDrop(false); }
-  function setTab(t, force) {
-    if (!force && t === st.tab) return;
-    if ((t === "cam" || t === "mic") && !camAllowed()) t = "emb";
-    if (!force) leaveTab(); st.tab = t;
-    root.querySelectorAll(".flT").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); });
-    $("flEmb").hidden = t !== "emb"; $("flMic").hidden = t !== "mic"; $("flVc").hidden = t === "emb"; $("flCamH").hidden = t !== "cam";
-    if (t === "emb") { hostMove(false); embShow(); }
-    else {
+  function applyUi() {
+    var v = st.view;
+    $("flTt").textContent = TITLES[v]; $("flBack").hidden = v === "menu";
+    $("flMn").hidden = v !== "menu"; $("flEmb").hidden = v !== "emb"; $("flVc").hidden = !(v === "cam" || v === "mic");
+    $("flCamH").hidden = v !== "cam"; $("flMic").hidden = v !== "mic";
+    var ok = camAllowed(); root.querySelectorAll("#flMn [data-own]").forEach(function (b) { b.hidden = !ok; });
+  }
+  function leave() {   // cierra lo que tenga abierta la vista actual; devuelve el segundo del video por si hay que seguirlo en la app
+    var t = 0;
+    if (st.view === "emb") { t = vid.currentTime || 0; vid.pause(); shown = null; $("flMore").classList.remove("on"); }
+    if (st.view === "cam") { camStop(); nodes.box.classList.remove("on"); }
+    if (st.view === "mic") micStop();
+    camDrop(false);
+    return t;
+  }
+  function setView(v) {
+    var was = st.view, t = leave();
+    if ((v === "cam" || v === "mic") && !camAllowed()) v = "menu";
+    st.view = v; applyUi();
+    if (v === "cam" || v === "mic") {
       hostMove(true);
-      if (!st.vcReady) { camPrep(); st.vcReady = true; }   // carga los vc (igual que la pantalla de Cámara instantánea)
-      if (t === "cam" && camVc) camPick(camVc);
-      if (t === "mic") { nodes.box.classList.remove("on"); micMsg(camVc ? "Toca el micrófono y habla" : "Elige un vc y toca el micrófono"); }
-    }
+      if (!st.vcReady) { camPrep(); st.vcReady = true; }   // carga los vc (igual que la Cámara instantánea de antes)
+      if (v === "cam" && camVc) camPick(camVc);
+      if (v === "mic") { nodes.box.classList.remove("on"); micMsg(camVc ? "Toca el micrófono y habla" : "Elige un vc y toca el micrófono"); }
+    } else hostMove(false);
+    if (was === "emb" && v !== "emb") resumeApp(t);
+    if (v === "emb") enterEmb();
     place();
   }
-  root.querySelectorAll(".flT").forEach(function (b) { b.onclick = function () { setTab(b.dataset.t); }; });
+  function openPanel() { st.open = true; root.classList.add("open"); st.view = "menu"; applyUi(); place(); }
+  function minimize() {
+    var was = st.view, t = leave(); st.open = false; st.view = "menu"; root.classList.remove("open"); applyUi();
+    if (was === "emb") resumeApp(t);
+    place();
+  }
+  root.querySelectorAll("#flMn [data-v]").forEach(function (b) { b.onclick = function () { setView(b.dataset.v); }; });
+  $("flApp").onclick = minimize;   // "Abrir app": se cierra el panel y queda la app (la burbuja sigue)
+  $("flBack").onclick = function () { setView("menu"); };
   $("flMin").onclick = minimize;
-  $("flOff").onclick = function () { setOn(false); };
+  $("flOff").onclick = function () { (window.flSetOn || setOn)(false); };
 
-  /* con la pestaña Voz el vc solo se elige: la cámara no se abre */
+  /* con la vista Audio el vc solo se elige: la cámara no se abre */
   var basePick = camPick;
   camPick = function (c) {
-    if (st.open && st.tab === "mic") { camVc = c; $("cmSelTx").textContent = c.name; camDrop(false); micMsg("Listo: toca el micrófono y habla"); return; }
+    if (st.open && st.view === "mic") { camVc = c; $("cmSelTx").textContent = c.name; camDrop(false); micMsg("Listo: toca el micrófono y habla"); return; }
     basePick(c);
   };
 
-  /* ---------- Embeds en miniatura + Opciones ---------- */
-  var th = $("flTh");
-  th.addEventListener("nomedia", function () { th.removeAttribute("src"); });
-  function curIt() { return st.list[st.idx] || null; }
-  async function embLoad() {
-    var a = [];
-    try { if (typeof items !== "undefined" && items && items.length) a = items.slice(0, 60); else a = ((await api("/api/embeds?limit=20&page=1", 2)).items) || []; } catch (e) {}
-    st.list = a; st.idx = 0;
-    try { if (typeof cur !== "undefined" && cur && current === "detail") { var k = a.findIndex(function (x) { return String(x.id) === String(cur.id); }); if (k >= 0) st.idx = k; else { st.list.unshift(cur); } } } catch (e) {}
+  /* ---------- Ver embeds = el FYP de la app ---------- */
+  var shown = null, pendingT = 0;
+  window.flHold = function () { return st.on && st.open && st.view === "emb"; };   // mientras se ve aquí, el video de la app no suena
+  function slNow() { return (F.sl && F.sl._it) ? F.sl : null; }
+  function resumeApp(t) {   // el video de la app sigue donde lo dejó el flotante
+    if (!F.vid) return;
+    try { if (t) F.vid.currentTime = t; } catch (e) {}
+    if (fCanPlay()) F.vid.play().catch(function () {});
   }
-  async function embShow(keep) {
-    if (!st.list.length) await embLoad();
-    var it = curIt(), ti = $("flTi"), us = $("flUs");
-    if (!it) { th.style.display = "none"; ti.innerHTML = '<div class="flNo">No hay embeds para mostrar todavía</div>'; us.textContent = ""; $("flOpt").classList.add("dis"); return; }
-    th.style.display = ""; $("flOpt").classList.remove("dis");
-    setThumb(th, it, true); setThumb(bubImg, it, true);
-    ti.innerHTML = Bot.renderText(it.title || "SIN NOMBRE"); us.textContent = (it.username || it.user || "") + (it.id != null ? "  ·  #" + it.id : "");
-    var ed = q$('.flO[data-k=e]'); ed.hidden = !fOwn(it);
-    menuPaint();
-    if (!st.soc[it.id]) { var id = it.id; Bot.embedSocial(id).then(function (s) { st.soc[id] = s || {}; var c = curIt(); if (c && c.id === id) menuPaint(); }).catch(function () {}); }
+  function noMsg(t) { $("flNo").textContent = t || ""; }
+  function enterEmb() {
+    shown = null; pendingT = 0;
+    if (F.vid) { pendingT = F.vid.currentTime || 0; try { F.vid.pause(); } catch (e) {} }
+    onFyp(true);
   }
-  function menuPaint() {
-    var it = curIt(); if (!it) return; var s = st.soc[it.id] || {};
+  function onFyp(force) {   // la app cambió de embed (o se abrió la vista): el flotante la sigue
+    if (!(st.open && st.view === "emb")) return;
+    var sl = slNow();
+    if (!sl) {
+      noMsg("Cargando el FYP...");
+      if (fS.children.length) fActivate(Math.max(0, F.idx));
+      else if (!F.busy) fMore().then(function () { if (fS.children.length && !slNow() && st.open && st.view === "emb") fActivate(0); else if (!fS.children.length) noMsg("No hay embeds en el FYP todavía"); });
+      return;
+    }
+    noMsg("");
+    if (sl !== shown || force) {
+      if (shown !== null) pendingT = 0;
+      shown = sl; vid.pause(); vid.classList.remove("on"); vid.removeAttribute("src"); try { vid.load(); } catch (e) {}
+      setThumb(pos, sl._it, true);
+      var m = sl._d && sl._d.media; if (m) mediaSet(sl, m);
+    }
+    paint();
+  }
+  function mediaSet(sl, m) {   // el mismo video que el FYP (la app lo pide y nos avisa)
+    if (sl !== shown || !st.open || st.view !== "emb" || !m || !m.url || m.isImage) return;
+    vid.loop = !S.autoscroll; vid.classList.remove("on"); vid.src = m.url;
+    if (pendingT) { var t = pendingT; pendingT = 0; vid.addEventListener("loadedmetadata", function f() { vid.removeEventListener("loadedmetadata", f); try { vid.currentTime = t; } catch (e) {} }); }
+    vid.play().catch(function () { vid.muted = true; vid.play().catch(function () {}); });
+  }
+  vid.onplaying = function () { vid.classList.add("on"); };
+  vid.onended = function () { if (S.autoscroll) flGo(1); };   // desplazamiento automático, como en el FYP
+  function paint() {
+    var sl = slNow(); if (!sl) return; var it = sl._it, s = sl._s || {};
     var dis = s.disliked != null ? !!s.disliked : F.dis.has(it.id);
-    function set(k, on, n) { var r = q$('.flO[data-k=' + k + ']'); r.classList.toggle("on", !!on); r.querySelector("b").textContent = n != null ? n : ""; }
+    function set(k, on, n) { var r = root.querySelector('.flR[data-k=' + k + ']'); r.classList.toggle("on", !!on); r.querySelector("b").textContent = n != null ? cnt(n) : ""; }
     set("h", s.hearted, s.hearts != null ? s.hearts : it.hearts); set("d", dis, s.dislikes != null ? s.dislikes : it.dislikes);
-    set("f", s.favorited, s.favorites); set("c", false, s.comments != null ? s.comments : (it.comments != null ? it.comments : ""));
+    set("f", s.favorited, s.favorites != null ? s.favorites : it.favorites); set("c", false, s.comments != null ? s.comments : it.comments);
+    $("flTi").innerHTML = Bot.renderText(it.title || "SIN NOMBRE"); $("flUs").textContent = it.username || it.user || "";
+    root.querySelector('.flMo[data-k=e]').hidden = !fOwn(it);
   }
-  function step(d) { if (!st.list.length) return; st.idx = (st.idx + d + st.list.length) % st.list.length; $("flMenu").classList.remove("on"); st.menu = false; embShow(true); }
-  $("flPrev").onclick = function () { step(-1); }; $("flNext").onclick = function () { step(1); };
-  $("flOpt").onclick = function () { st.menu = !st.menu; $("flMenu").classList.toggle("on", st.menu); place(); };
-  root.querySelectorAll(".flO").forEach(function (r) { r.onclick = function () { act(r.dataset.k); }; });
-
-  async function act(k) {
-    var it = curIt(); if (!it) return;
-    if (k === "c") { minimize(); openDetail(it); openComments(); return; }
-    if (k === "e") { if (!fOwn(it)) return; minimize(); openDetail(it); edOpen(it); return; }
-    var s = Object.assign({}, st.soc[it.id] || {}), id = it.id;
-    var was = s.disliked != null ? !!s.disliked : F.dis.has(id);
-    var put = function (o) { st.soc[id] = Object.assign({}, st.soc[id] || {}, o); var c = curIt(); if (c && c.id === id) menuPaint(); };
-    try {
-      if (k === "h") {
-        var on = !s.hearted, hn = s.hearts != null ? s.hearts : (it.hearts || 0), o = { hearted: on, hearts: Math.max(0, hn + (on ? 1 : -1)) };
-        if (on && was) { o.disliked = false; o.dislikes = Math.max(0, (s.dislikes != null ? s.dislikes : (it.dislikes || 0)) - 1); F.dis.delete(id); }
-        put(o); var r = await Bot.heart(id, on);
-        var n = { hearted: r.hearted, hearts: r.hearts }; if (r.disliked != null) { n.disliked = !!r.disliked; if (r.dislikes != null) n.dislikes = r.dislikes; if (n.disliked) F.dis.add(id); else F.dis.delete(id); } put(n);
-      } else if (k === "d") {
-        var on2 = !was, dn = s.dislikes != null ? s.dislikes : (it.dislikes || 0), o2 = { disliked: on2, dislikes: Math.max(0, dn + (on2 ? 1 : -1)) };
-        if (on2 && s.hearted) { o2.hearted = false; o2.hearts = Math.max(0, (s.hearts != null ? s.hearts : (it.hearts || 0)) - 1); }
-        if (on2) F.dis.add(id); else F.dis.delete(id); put(o2);
-        var r2 = await Bot.dislike(id, on2); var n2 = { disliked: r2 && r2.disliked != null ? !!r2.disliked : on2 }; if (r2 && r2.dislikes != null) n2.dislikes = r2.dislikes;
-        if (r2 && r2.hearted != null) { n2.hearted = !!r2.hearted; if (r2.hearts != null) n2.hearts = r2.hearts; } if (n2.disliked) F.dis.add(id); else F.dis.delete(id); put(n2);
-      } else if (k === "f") {
-        var on3 = !s.favorited; put({ favorited: on3, favorites: Math.max(0, (s.favorites || 0) + (on3 ? 1 : -1)) });
-        var r3 = await Bot.favorite(id, on3); var n3 = { favorited: r3 && r3.favorited != null ? !!r3.favorited : on3 }; if (r3 && r3.favorites != null) n3.favorites = r3.favorites; put(n3);
-        toast(n3.favorited ? "Guardado en favoritos" : "Quitado de favoritos"); try { favCache = null; } catch (e) {}
-      }
-    } catch (e) { st.soc[id] = s; F.dis[was ? "add" : "delete"](id); var c = curIt(); if (c && c.id === id) menuPaint(); if (!e.needLogin) toast(errMsg(e)); }
+  function flGo(d) {   // cambia de embed EN el FYP de la app; el flotante lo sigue solo
+    var i = F.idx + d; if (F.idx < 0 || i < 0 || i >= fS.children.length) return;
+    if (i >= fS.children.length - 3) fMore();
+    fActivate(i); alignFyp();
   }
+  function alignFyp() { if (current === "menu" && fS.clientHeight && !F.k && !F.x) fS.scrollTop = F.idx * fS.clientHeight; }
+  window.flAlignFyp = function () { requestAnimationFrame(alignFyp); };   // al volver al FYP queda en el embed del flotante
+  /* deslizar el video = pasar de embed; tocarlo = pausa / reproduce */
+  (function swipe() {
+    var vw = $("flVw"), y0 = 0, x0 = 0, ok = false;
+    vw.addEventListener("pointerdown", function (e) { ok = !e.target.closest("#flRail,#flMore"); y0 = e.clientY; x0 = e.clientX; $("flMore").classList.remove("on"); });
+    vw.addEventListener("pointerup", function (e) {
+      if (!ok) return; ok = false; var dy = y0 - e.clientY, dx = Math.abs(x0 - e.clientX);
+      if (Math.abs(dy) > 45 && Math.abs(dy) > dx) flGo(dy > 0 ? 1 : -1);
+      else if (Math.abs(dy) < 8 && dx < 8 && vid.getAttribute("src")) { if (vid.paused) vid.play().catch(function () {}); else vid.pause(); }
+    });
+  })();
+  root.querySelectorAll(".flR").forEach(function (r) {
+    r.onclick = function (e) {
+      e.stopPropagation(); var sl = slNow(), k = r.dataset.k; if (!sl) return;
+      if (k === "h") fHeart(sl); else if (k === "d") fDislike(sl); else if (k === "f") fFav(sl);
+      else if (k === "c") { minimize(); fComments(sl); }
+      else if (k === "m") $("flMore").classList.toggle("on");
+    };
+  });
+  root.querySelectorAll(".flMo").forEach(function (r) {
+    r.onclick = function (e) {
+      e.stopPropagation(); var sl = slNow(), k = r.dataset.k; $("flMore").classList.remove("on");
+      if (k === "p") flGo(-1); else if (k === "n") flGo(1);
+      else if (k === "e" && sl && fOwn(sl._it)) { minimize(); if (current !== "menu") show("menu"); setTimeout(function () { edOpen(sl._it); }, 80); }
+    };
+  });
+  /* ---- sincronía: todo lo que pasa en el FYP de la app se refleja aquí ---- */
+  var _fa = fActivate; fActivate = function (i) { _fa(i); onFyp(); };
+  var _fp = fPlay; fPlay = function (sl, m) { _fp(sl, m); if (sl === F.sl) mediaSet(sl, m); };
+  var _fc = fCounts; fCounts = function (sl, s) { _fc(sl, s); if (sl === F.sl && st.open && st.view === "emb") paint(); };
 
-  /* ---------- Voz: mismo cuadro "b!" y mismo envío por webhook que la Cámara instantánea ---------- */
+  /* ---------- Audio: mismo cuadro "b!" y mismo envío por webhook que la Cámara instantánea ---------- */
   var mt = $("flMt"); mt.value = "b!";
   function micMsg(t) { $("flMm").textContent = t || ""; }
   function micUi(on) { micRun = on; $("flMicBtn").classList.toggle("rec", on); $("flMSend").classList.toggle("dis", on); }
@@ -4445,7 +4500,7 @@ camRowSync();
     micStop(); micSet(""); var r = rec = new SR(); r.lang = "es-ES"; r.interimResults = true; r.continuous = true;
     r.onresult = function (e) { var t = ""; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; micSet(t); };
     r.onerror = function (e) { micUi(false); micMsg(e.error === "not-allowed" || e.error === "service-not-allowed" ? "Permiso de micrófono denegado" : e.error === "no-speech" ? "No te escuché, prueba otra vez" : "No se pudo grabar (" + e.error + ")"); };
-    r.onend = function () { if (rec !== r) return; rec = null; micUi(false); micMsg(camClean(mt.value.slice(2)) ? "Listo: graba de nuevo o envía" : "No se oyó nada, prueba otra vez"); };
+    r.onend = function () { if (rec !== r) return; rec = null; micUi(false); micMsg(camClean(mt.value.slice(2)) ? "Listo: vuelve a grabar o envía" : "No se oyó nada, prueba otra vez"); };
     try { r.start(); micUi(true); micMsg("Escuchando... toca otra vez para terminar"); } catch (e) { micUi(false); micMsg("No se pudo abrir el micrófono"); }
   }
   $("flMicBtn").onclick = function () { if (micRun) { var r = rec; if (r) r.stop(); } else micStart(); };
@@ -4466,19 +4521,35 @@ camRowSync();
   /* ---------- activar / desactivar ---------- */
   function setOn(v) {
     st.on = !!v; root.classList.toggle("on", st.on); lsSet("fl_on", st.on ? "1" : "0");
-    if (st.on) { place(); embLoad().then(function () { var it = curIt(); if (it) setThumb(bubImg, it, true); }); }
-    else { minimize(); }
+    if (st.on) place(); else minimize();
   }
-  window.flCamLive = function () { return st.on && st.open && st.tab === "cam"; };
-  window.flHostBack = function () { if (!st.hosted) return; if (st.tab === "cam" || st.tab === "mic") { leaveTab(); st.tab = "emb"; root.querySelectorAll(".flT").forEach(function (b) { b.classList.toggle("on", b.dataset.t === "emb"); }); $("flEmb").hidden = false; $("flMic").hidden = true; $("flVc").hidden = true; $("flCamH").hidden = true; } hostMove(false); st.vcReady = false; };
-  bubImg.addEventListener("nomedia", function () { bubImg.src = FALLBACK; });
+  window.flCamLive = function () { return st.on && st.open && st.view === "cam"; };
+  window.flHostBack = function () { if (!st.hosted) return; leave(); st.view = "menu"; hostMove(false); st.vcReady = false; applyUi(); };
 
   /* icono nuevo junto a la lupa de cada pantalla */
   document.querySelectorAll(".tico[id$='User']").forEach(function (u) {
     var c = u.cloneNode(true); c.id = u.id.replace(/User$/, "Fl"); c.src = "img/float.png"; c.title = "Poner la app encima"; c.style.left = "calc(248*var(--u))";
-    c.onclick = function (e) { e.stopPropagation(); setOn(!st.on); toast(st.on ? "Modo flotante activado" : "Modo flotante desactivado"); };
+    c.onclick = function (e) { e.stopPropagation(); (window.flSetOn || setOn)(!st.on); toast(st.on ? "Modo flotante activado" : "Modo flotante desactivado"); };
     u.parentNode.insertBefore(c, u);
   });
+  /* ---- salir de la app: puente nativo de Android (OverlayBridge, ver android/LEEME.md) ----
+     Con la app abierta se ve la burbuja de aquí; al irte a otra app, el servicio nativo muestra la burbuja con el icono de la app por encima de todo.
+     Al tocarla vuelve la app con el menú "Abrir coso". */
+  var NB = window.OverlayBridge || null;
+  function nbSync() {
+    if (!NB) return;
+    try { if (st.on && document.hidden && NB.canDraw()) NB.show(); else NB.hide(); } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", nbSync);
+  window.flNativeOpen = function () { if (!st.on) setOnBase(true); if (NB) { try { NB.hide(); } catch (e) {} } openPanel(); };
+  var setOnBase = setOn;
+  setOn = function (v) {
+    setOnBase(v);
+    if (NB && st.on) { try { if (!NB.canDraw()) { NB.requestPermission(); toast("Activa \"Mostrar sobre otras apps\" y vuelve"); } } catch (e) {} }
+    nbSync();
+  };
+  window.flSetOn = setOn;
+  applyUi();
   if (lsGet("fl_on") === "1") setOn(true);
 })();
 

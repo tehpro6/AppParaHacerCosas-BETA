@@ -3629,7 +3629,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.036";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "0.0.035";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {
@@ -4246,6 +4246,10 @@ camRowSync();
     "#fl.open #flP{display:flex}",
     ".flH{display:flex;align-items:center;gap:8px;padding:10px;flex:none;touch-action:none;cursor:grab;background:rgba(11,16,48,.95);border-bottom:1px solid rgba(47,75,255,.4)}",
     "#flBd{flex:1;min-height:0;overflow:auto;padding:10px;overscroll-behavior:contain}",
+    /* panel con tamaño propio (esquina): "Ver embeds" se estira con él (la proporción sale del panel) y los botones se escalan */
+    "#flP.sz #flBd{display:flex;flex-direction:column}#flP.sz #flBd>*{flex:none}",
+    "#flP.sz #flBd>#flEmb{flex:1 1 0;min-height:0;display:flex;flex-direction:column}",
+    "#flP.sz #flVw{aspect-ratio:auto;max-height:none;flex:1 1 0;min-height:0;height:auto}",
     "#flP.fold #flBd,#flP.fold #flRz{display:none}#flP.fold .flH{border-bottom:0}",
     "#flRz{position:absolute;right:0;bottom:0;width:32px;height:32px;touch-action:none;cursor:nwse-resize;z-index:5;border-radius:0 0 16px 0;background:linear-gradient(135deg,transparent 50%,#a0afff 50%,#a0afff 58%,transparent 58%,transparent 70%,#a0afff 70%,#a0afff 78%,transparent 78%)}",
     ".flLg{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none}",
@@ -4256,20 +4260,20 @@ camRowSync();
     ".flBig{height:46px;margin-bottom:9px;border-radius:10px;border:1.5px solid #2f4bff;background:#06067b;display:flex;align-items:center;justify-content:center;font:500 16px/1 Inter,system-ui,sans-serif;cursor:pointer}",
     ".flBig:last-child{margin-bottom:0}",
     /* Ver embeds = FYP */
-    "#flVw{position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;border-radius:14px;overflow:hidden;background:#000;border:1.5px solid #3a9bd6;touch-action:none}",
+    "#flVw{--s:1;position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;border-radius:14px;overflow:hidden;background:#000;border:1.5px solid #3a9bd6;touch-action:none}",
     "#flVw video,#flVw #flPos{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}",
     "#flVw video{opacity:0;transition:opacity .2s}#flVw video.on{opacity:1}",
-    "#flCap{position:absolute;left:0;right:56px;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}",
-    "#flTi{font:600 13px/1.25 Inter,sans-serif;max-height:34px;overflow:hidden}#flTi img.emoji{height:1.1em;vertical-align:-.2em}",
+    "#flCap{position:absolute;left:0;right:calc(56px*var(--s));bottom:0;padding:calc(26px*var(--s)) 10px calc(9px*var(--s));background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}",
+    "#flTi{font:600 max(10px,calc(13px*var(--s)))/1.25 Inter,sans-serif;max-height:calc(34px*var(--s));overflow:hidden}#flTi img.emoji{height:1.1em;vertical-align:-.2em}",
     "#flUs{font:500 11px/1.2 Inter,sans-serif;opacity:.75;margin-top:2px}",
-    "#flRail{position:absolute;right:6px;bottom:10px;display:flex;flex-direction:column;gap:9px;align-items:center}",
-    ".flR{width:42px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}",
-    ".flR i{width:28px;height:28px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}",
-    ".flR b{font:600 11px/1 Inter,sans-serif;text-shadow:0 1px 2px #000;min-height:11px}",
+    "#flRail{position:absolute;right:calc(6px*var(--s));bottom:calc(10px*var(--s));display:flex;flex-direction:column;gap:calc(9px*var(--s));align-items:center}",
+    ".flR{width:calc(42px*var(--s));display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}",
+    ".flR i{width:calc(28px*var(--s));height:calc(28px*var(--s));background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));}",
+    ".flR b{font:600 max(9px,calc(11px*var(--s)))/1 Inter,sans-serif;text-shadow:0 1px 2px #000;min-height:max(9px,calc(11px*var(--s)))}",
     ".flR.on i{transform:scale(1.12)}",
     ".flR[data-k=h].on i{background:#ff4d6d}.flR[data-k=d].on i{background:#ff9f1c}.flR[data-k=f].on i{background:#ffd166}",
-    ".flR i.dots{-webkit-mask:none;mask:none;background:none;width:6px;height:6px;border-radius:50%;box-shadow:0 -10px 0 #fff,0 10px 0 #fff;background:#fff;margin:10px 0}",
-    "#flMore{position:absolute;right:52px;bottom:8px;display:none;width:176px;max-width:calc(100% - 58px);max-height:calc(100% - 16px);overflow:auto;z-index:3;border:1px solid #3a9bd6;border-radius:10px;background:rgba(5,4,18,.96);padding:4px 0}",
+    ".flR i.dots{-webkit-mask:none;mask:none;background:none;width:calc(6px*var(--s));height:calc(6px*var(--s));border-radius:50%;box-shadow:0 calc(-10px*var(--s)) 0 #fff,0 calc(10px*var(--s)) 0 #fff;background:#fff;margin:calc(10px*var(--s)) 0}",
+    "#flMore{position:absolute;right:calc(52px*var(--s));bottom:8px;display:none;width:176px;max-width:calc(100% - 58px*var(--s) - 6px);max-height:calc(100% - 16px);overflow:auto;z-index:3;border:1px solid #3a9bd6;border-radius:10px;background:rgba(5,4,18,.96);padding:4px 0}",
     "#flMore.on{display:block}",
     ".flMh{font:700 11px/1 Inter,sans-serif;padding:4px 10px 3px;opacity:.95}",
     ".flMo{padding:6px 10px;font:500 12px/1.1 Inter,sans-serif;cursor:pointer;white-space:nowrap}",
@@ -4355,10 +4359,18 @@ camRowSync();
     bub.style.top = y + "px"; bub.style.left = (bpos.side === "l" ? 6 : W - bw - 6) + "px";
     var pw = pp && pp.w ? Math.min(pp.w, W - 12) : Math.min(332, W * .94);
     pan.style.width = pw + "px"; pan.style.height = (pp && pp.h && !st.fold) ? Math.min(pp.h, H - 16) + "px" : "";
+    pan.classList.toggle("sz", !!(pp && pp.h && !st.fold)); scaleVw();
     var ph = pan.offsetHeight || 300;
     var x = pp && pp.x != null ? pp.x : (bpos.side === "l" ? 8 : W - pw - 8), py = pp && pp.y != null ? pp.y : y;
     pan.style.left = clamp(x, 6, W - pw - 6) + "px"; pan.style.top = clamp(py, 8, H - ph - 8) + "px";
   }
+  /* --s = qué tan grande es el video del panel frente al tamaño normal (332x~440): los botones y textos se achican / agrandan con él */
+  function scaleVw() {
+    var v = $("flVw"); if (!v || !v.clientWidth) return;
+    var s = clamp(Math.min(v.clientWidth / 300, v.clientHeight / 400), 0.5, 1.35);
+    s = Math.round(s * 100) / 100; if (v._s !== s) { v._s = s; v.style.setProperty("--s", s); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(scaleVw).observe($("flVw"));
   addEventListener("resize", place);
   (function drag() {
     var sx, sy, ox, oy, moved, down = false;

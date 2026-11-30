@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 env:
-  RELEASES_REPO: tehpro6/App-Para-Hacer-Cosas   # repo donde se publican los releases (distinto del que compila)
+  RELEASES_REPO: tehpro6/AppParaHacerCosas-BETA   # repo donde se publican los releases (y desde donde la app busca actualizaciones)
 
 permissions:
   contents: read
@@ -53,7 +53,7 @@ jobs:
         run: >
           gradle assembleRelease
           -PappVersionName=${{ steps.ver.outputs.version }}
-          -PappVersionCode=$((1000 + GITHUB_RUN_NUMBER))
+          -PappVersionCode=$((100000 + GITHUB_RUN_NUMBER))
 
       - name: Comprobar que es un APK de verdad
         run: |

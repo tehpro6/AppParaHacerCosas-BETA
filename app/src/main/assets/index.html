@@ -709,6 +709,7 @@ html.light .ci .ked .kbt b.ok{background:var(--btn)}
 html.light #comments .sheet{box-shadow:0 calc(-10*var(--u)) calc(40*var(--u)) rgba(0,0,0,.15)}
 .tico{position:absolute;top:calc(28*var(--u));width:calc(43*var(--u));height:calc(43*var(--u));cursor:pointer;z-index:7;transition:opacity .15s,transform .15s}
 .tico:active{opacity:.6;transform:scale(.92)}
+html.noFl .tico[id$='Fl']{display:none!important}   /* modo flotante: solo el ID de Discord autorizado (CAM_UID) */
 /* Lupa (buscar usuario) y engranaje: solo donde los marca el .fig */
 #menu.x .tico{display:none}#menu.hold .tico{display:block}
 #account.other #acTitle,#account.other #acUser,#account.other .tabs,#list.ld #lsUser{display:none}#login.first .tico{display:none}
@@ -1055,6 +1056,35 @@ html.light #detail .dsh{box-shadow:none}
 #comments .emb img{object-fit:contain}
 #kMedia video{width:100%;height:100%;object-fit:contain;background:transparent;display:block}
 </style>
+<style>
+/* ===== Eventos (móvil, .fig "Eventos") ===== */
+#events #evRoot{position:absolute;inset:0}
+#evRoot.ev-m .evh{position:absolute;left:0;right:0;top:calc(54*var(--u));text-align:center;font:800 calc(32*var(--u))/calc(39*var(--u)) Inter,system-ui,sans-serif}
+#evRoot.ev-m .evl{position:absolute;left:0;right:0;top:calc(100*var(--u));bottom:calc(112*var(--u));overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:0 calc(8*var(--u)) calc(20*var(--u))}
+#evRoot.ev-m .evl::-webkit-scrollbar{display:none}
+.evt{margin:calc(10*var(--u)) 0 calc(8*var(--u));text-align:center;font:600 calc(20*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif}
+.evg{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--u))}.evg.one{grid-template-columns:1fr}
+.evc{position:relative;height:calc(115*var(--u));border-radius:calc(26*var(--u));overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#1b3fae,#5ea2ff);transition:transform .15s,filter .15s}
+.evc:active{transform:scale(.97)}
+.evc .evi{position:absolute;inset:0;background:center/cover no-repeat}
+.evc .evn{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));top:50%;transform:translateY(-50%);font:900 calc(21*var(--u))/1.05 Inter,system-ui,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.55);overflow-wrap:anywhere}
+.evc.big{height:calc(114*var(--u))}.evc.big .evn{font-size:calc(30*var(--u));text-align:right;left:auto;right:calc(18*var(--u));max-width:70%}
+.evc.off{filter:brightness(.42) saturate(.6)}.evc.lk{filter:saturate(.7)}
+.evb{position:absolute;right:calc(8*var(--u));bottom:calc(7*var(--u));padding:calc(2*var(--u)) calc(9*var(--u));border-radius:calc(8*var(--u));font:600 calc(11*var(--u))/calc(16*var(--u)) Inter,system-ui,sans-serif;font-style:normal;color:#fff}
+.evb.a{background:#12a7a7}.evb.d{background:#3a4fc8}
+.evs{position:absolute;left:calc(10*var(--u));bottom:calc(7*var(--u));font:700 calc(12*var(--u))/calc(16*var(--u)) Inter,system-ui,sans-serif;font-style:normal;text-shadow:0 1px 4px #000}
+.evm{padding:calc(80*var(--u)) calc(30*var(--u));text-align:center;font:700 calc(20*var(--u))/1.3 Inter,system-ui,sans-serif;white-space:pre-line;opacity:.85}
+#evRoot.ev-m .evp{display:none;position:absolute;inset:0;z-index:5;background:var(--bg-main)}.evp.on{display:block}
+#evRoot.ev-m .evpt{position:absolute;left:0;right:0;top:0;height:calc(64*var(--u))}
+#evRoot.ev-m .evback{position:absolute;left:calc(6*var(--u));top:calc(6*var(--u))}
+#evRoot.ev-m .evpt b{position:absolute;left:calc(56*var(--u));right:calc(100*var(--u));top:calc(16*var(--u));font:800 calc(20*var(--u))/calc(26*var(--u)) Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#evRoot.ev-m .evpt span{position:absolute;right:calc(10*var(--u));top:calc(19*var(--u));font:700 calc(12*var(--u))/calc(20*var(--u)) Inter,system-ui,sans-serif;opacity:.9}
+#evRoot.ev-m .evpb{position:absolute;left:0;right:0;top:calc(64*var(--u));bottom:0;overflow:auto}
+.evf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.evdoc{padding:calc(14*var(--u))}
+#events.evopen .bar{display:none}
+html.light #events{color:#14123a}
+</style>
 </head>
 <body>
 <div id="xmasBg" aria-hidden="true"><i class="x1"></i><i class="x2"></i><i class="x3"></i></div>
@@ -1137,9 +1167,10 @@ html.light #detail .dsh{box-shadow:none}
     </div></div>
   </section>
 
-  <!-- Eventos -->
+  <!-- Eventos: lista por categorías + eventos/juegos (los lee el bot de los Events.json de Discord) -->
   <section id="events" class="screen bg-main" data-bar="">
-    <div id="evT">Aún no hay eventos disponibles...</div>
+    <div id="evRoot" class="ev-m"></div>
+    <img class="tico" id="evUser" src="img/search.png" alt="" style="left:calc(301*var(--u))"><img class="tico" id="evGear" src="img/gear.png" alt="" style="left:calc(354*var(--u))">
   </section>
 
   <!-- Notificaciones (menú: Embeds / Actividad) / NotificacionesSIN CUENTA -->
@@ -1694,6 +1725,7 @@ function goBack() {
   if (current === "camvc") { camStop(); show(stack.pop() || "settings", false); return true; }   // Cámara instantánea -> Ajustes
   if (current === "settings" || current === "usearch" || current === "uconfig") { show(stack.pop() || (current === "uconfig" ? "account" : "list"), false); return true; }
   if (current === "menu" && F.x) { fCollapse(); return true; }
+  if (current === "events" && window.EV && EV.close()) return true;   // cierra el evento abierto y vuelve a la lista
   if (current === "events" || current === "notifs") { show(stack.pop() || "menu", false); return true; }
   if (current === "activity" || current === "top") { show(stack.pop() || "notifs", false); return true; }
   if (current === "login" || current === "account") { loginStop(); if (!appStarted) enterApp(); else show(stack.pop() || "menu", false); return true; }
@@ -3519,6 +3551,7 @@ function fOnShow(id) {
   if (id === "menu" && F.k) { F.k = false; $("menu").classList.remove("k"); $("comments").classList.remove("over"); fSyncH(); fS.scrollTop = F.idx * fS.clientHeight; }
   if (id === "comments" && F.k) return;   // comentarios sobre el video: no se pausa
   if (id === "login") $("login").classList.toggle("first", !appStarted);
+  if (id === "events" && window.EV) EV.onShow();
   if (id === "notifs") nfHubOpen();
   if (id === "activity") nfOpen();
   if (id !== "player" && vid) vid.pause();
@@ -3670,7 +3703,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "0.0.037";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "1.0.0";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {
@@ -3684,7 +3717,7 @@ function instVersion() {
   try { const h = localStorage.getItem("upd_installed"); if (h && verCmp(h, v) > 0) v = h; } catch (e) {}
   return v;
 }
-const GH_REPO = "tehpro6/App-Para-Hacer-Cosas";   // repo donde se PUBLICAN los releases (.apk)
+const GH_REPO = "tehpro6/AppParaHacerCosas-BETA";   // repo donde se PUBLICAN los releases (.apk)
 const AUTO_UPDATE = false;   // false: al abrir la app, si hay versión nueva solo se muestra el aviso; la actualización empieza únicamente al tocar "Actualizar"
 const APK_NAME = "appparahacercosas.apk";
 const APK_URL = "https://github.com/" + GH_REPO + "/releases/latest/download/" + APK_NAME;   // enlace fijo al .apk del último release
@@ -3980,7 +4013,7 @@ function camGuard(content) {   // true = se puede enviar; false = es un duplicad
 function camMe() { try { return (Bot && Bot.auth && Bot.auth.user) || null; } catch (e) { return null; } }
 function camAllowed() { var u = camMe(); return !!(u && String(u.id) === CAM_UID); }
 function camHeaders(json) { var tk = null, h = {}; try { tk = Bot.auth && Bot.auth.token; } catch (e) {} if (json) h["Content-Type"] = "application/json"; if (tk) { h.Authorization = "Bearer " + tk; h["x-session"] = tk; } return h; }
-function camRowSync() { var ok = camAllowed(); ["sr-cam"].forEach(function (i) { var e = document.getElementById(i); if (e) e.style.display = ok ? "" : "none"; }); }
+function camRowSync() { var ok = camAllowed(); document.documentElement.classList.toggle("noFl", !ok); ["sr-cam"].forEach(function (i) { var e = document.getElementById(i); if (e) e.style.display = ok ? "" : "none"; }); }
 function camClean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
 function camMsg(t) { var m = document.getElementById("cmMsg"); if (m) m.textContent = t || ""; }
 function camBusySet(b, t) { camBusy = b; ["cmAgain", "cmSend"].forEach(function (i) { var e = document.getElementById(i); if (e) e.classList.toggle("dis", b); }); camMsg(t); }
@@ -4285,7 +4318,7 @@ document.getElementById("cmFrame").addEventListener("click", camTap);
 document.getElementById("cmSend").onclick = function () { camSend(); };
 document.getElementById("cmTxt").addEventListener("input", camFixTxt);
 
-camRowSync();
+camRowSync(); setInterval(camRowSync, 1000);   // al iniciar/cerrar sesión se muestra u oculta lo restringido
 
 /* ================= Modo flotante (.fig "coso") =================
    Icono junto a la lupa -> burbuja con el icono de la app, arrastrable, encima de todas las pantallas.
@@ -4768,7 +4801,9 @@ camRowSync();
   $("flBk").addEventListener("pointerup", function () { if (Date.now() - (st.openedAt || 0) > 500) minimize(); });   // tocar fuera del panel (modo panel) = volver a la burbuja
   /* ---------- activar / desactivar ---------- */
   function setOn(v) {
-    st.on = !!v; root.classList.toggle("on", st.on); lsSet("fl_on", st.on ? "1" : "0");
+    var okFl = camAllowed();   // modo flotante: solo el ID de Discord autorizado
+    if (v && !okFl) v = false;
+    st.on = !!v; root.classList.toggle("on", st.on); if (okFl || st.on) lsSet("fl_on", st.on ? "1" : "0");
     if (st.on) place(); else minimize();
   }
   window.flCamLive = function () { return st.on && st.open && st.view === "cam"; };
@@ -6491,4 +6526,123 @@ html.light #edm .edbt div.g{background:var(--soft);color:var(--ink)}
 /* ---- aviso flotante ---- */
 html.light #toast{background:var(--ink);color:#fff}
 </style>
+<script>
+/* ===== Eventos: lista (desde los Events.json de Discord, vía el bot) + eventos/juegos con puntos guardados en la cuenta ===== */
+(function () {
+  "use strict";
+  var root = document.getElementById("evRoot"); if (!root) return;
+  var PC = root.classList.contains("ev-pc"), E = { items: [], pts: {}, cur: null, frame: null, loaded: false, at: 0, warned: false, q: [], busy: false };
+  var $t = function (m) { try { toast(m); } catch (e) {} };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var inApp = function () { return !!window.Native; };
+  var inDisc = function () { try { return sessionStorage.getItem("wp_discord") === "1" || /[?&](frame_id|instance_id)/.test(location.search) || /discordsays\.com$/.test(location.hostname); } catch (e) { return false; } };
+  var okImg = function (u) { return /^(https?:\/\/|data:image\/)/i.test(u || ""); };
+  var logged = function () { return !!(window.Bot && Bot.auth && Bot.auth.token); };
+  function lock(ev) { return ev.OnlyApp && !inApp() ? "app" : ev.OnlyDiscord && !inDisc() ? "discord" : ""; }
+
+  root.innerHTML = '<div class="evh">Eventos</div><div class="evl" id="evList"></div>' +
+    '<div class="evp" id="evPane"><div class="evpt"><div class="evback" id="evBack">' + (PC ? "‹ Volver" : "") + '</div><b id="evPn"></b><span id="evPp"></span></div><div class="evpb" id="evBody"></div></div>';
+  var L = root.querySelector("#evList"), P = root.querySelector("#evPane"), B = root.querySelector("#evBody");
+  if (!PC) { var bk = root.querySelector("#evBack"); bk.classList.add("back", "flat"); try { bk.innerHTML = BACK_SVG; } catch (e) {} }
+  root.querySelector("#evBack").onclick = function () { close(); };
+
+  function card(ev, big) {
+    var d = document.createElement("div"), l = lock(ev), pt = E.pts[ev.code];
+    d.className = "evc" + (big ? " big" : "") + (ev.available ? "" : " off") + (l ? " lk" : "");
+    d.innerHTML = '<div class="evi"></div><b class="evn"></b>' + (ev.OnlyApp ? '<i class="evb a">Solo App</i>' : ev.OnlyDiscord ? '<i class="evb d">Solo Discord</i>' : "") + (ev.game && pt && pt.best ? '<i class="evs">★ ' + pt.best + "</i>" : "");
+    d.querySelector(".evn").textContent = ev.name || ev.code;
+    if (okImg(ev.image)) d.querySelector(".evi").style.backgroundImage = 'url("' + ev.image.replace(/"/g, "%22") + '")';
+    d.onclick = function () { open(ev); };
+    return d;
+  }
+  function sec(title, list, big) {
+    if (!list.length) return;
+    var h = document.createElement("div"); h.className = "evt"; h.textContent = title; L.appendChild(h);
+    var g = document.createElement("div"); g.className = "evg" + (big ? " one" : ""); list.forEach(function (e) { g.appendChild(card(e, big)); }); L.appendChild(g);
+  }
+  function msg(t, retry) { L.innerHTML = ""; var d = document.createElement("div"); d.className = "evm"; d.textContent = t; if (retry) { d.style.cursor = "pointer"; d.onclick = function () { load(true); }; } L.appendChild(d); }
+  function paint() {
+    L.innerHTML = "";
+    var vis = E.items.filter(function (e) { return e.visible !== false; }), run = vis.filter(function (e) { return e.available; }), done = vis.filter(function (e) { return !e.available; });
+    if (!vis.length) { msg("Aún no hay eventos disponibles..."); return; }
+    sec("Ultimo evento en ejecución", run.length ? [run[run.length - 1]] : [], true);
+    sec("Juegos disponibles", run.filter(function (e) { return e.game; }));
+    sec("Ver todos los eventos", run);
+    sec("Eventos finalizados", done);
+  }
+  async function load(force) {
+    if (!window.Bot || !Bot.events) { msg("Eventos no disponibles"); return; }
+    if (!force && E.loaded && Date.now() - E.at < 60000) { paint(); return; }
+    if (!E.loaded) msg("Cargando...");
+    try { var r = await Bot.events(); E.items = r.items || []; E.pts = r.points || {}; E.loaded = true; E.at = Date.now(); paint(); }
+    catch (e) { if (E.loaded) paint(); else msg("Carga fallida...\nToca para reintentar", true); }
+  }
+
+  /* ---- abrir un evento: el bot descarga y analiza su html (Events.json -> "html") y aquí se pone dentro de la app ---- */
+  function clean(h) {   // sin scripts, marcos ni atributos on*: el evento normal solo se ve (los juegos van aparte, en un iframe aislado)
+    var d = new DOMParser().parseFromString(String(h || ""), "text/html");
+    d.querySelectorAll("script,iframe,frame,object,embed,base,meta,link,form,noscript").forEach(function (n) { n.remove(); });
+    d.querySelectorAll("style").forEach(function (n) { n.textContent = n.textContent.replace(/@import[^;]*;?/gi, ""); });
+    d.querySelectorAll("*").forEach(function (n) {
+      [].slice.call(n.attributes).forEach(function (a) {
+        var k = a.name.toLowerCase(), v = a.value.trim().toLowerCase();
+        if (k.indexOf("on") === 0 || ((k === "href" || k === "src" || k === "xlink:href" || k === "srcset") && !/^(https?:|#|data:image\/)/.test(v))) n.removeAttribute(a.name);
+      });
+      if (n.tagName === "A") { n.setAttribute("target", "_blank"); n.setAttribute("rel", "noopener noreferrer"); }
+    });
+    return d.head.innerHTML.replace(/<title[\s\S]*?<\/title>/i, "") + d.body.innerHTML;
+  }
+  var CSP = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob: https:; media-src data: blob: https:; font-src data: https:; connect-src \'none\'">';
+  function ptsLabel() { var p = E.cur && E.pts[E.cur.code]; return E.cur && E.cur.game ? (p ? "★ " + (p.best || 0) + " · total " + (p.total || 0) : "★ 0") : ""; }
+  async function open(ev) {
+    var l = lock(ev);
+    if (l) return $t(l === "app" ? "Este evento solo está disponible en la app" : "Este evento solo está disponible dentro de Discord");
+    if (!ev.available) return $t("Este evento ya finalizó");
+    E.cur = ev; E.frame = null; B.innerHTML = '<div class="evm">Cargando...</div>';
+    root.querySelector("#evPn").textContent = ev.name || ev.code; root.querySelector("#evPp").textContent = ptsLabel();
+    P.classList.add("on"); L.style.display = "none"; root.classList.add("opened"); var sc = root.closest(".screen"); if (sc) sc.classList.add("evopen");
+    if (ev.game && !logged()) $t("Inicia sesión para guardar tus puntos");
+    try {
+      var p = await Bot.eventPage(ev.code); if (E.cur !== ev) return;
+      B.innerHTML = "";
+      if (ev.game || p.game) {   // juego: iframe aislado (sin cookies/sesión de la app, sin red); avisa sus puntos con postMessage
+        var f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("allow", "fullscreen"); f.className = "evf";
+        f.srcdoc = CSP + String(p.html || ""); B.appendChild(f); E.frame = f;
+      } else {
+        var h = document.createElement("div"); h.className = "evdoc"; B.appendChild(h);
+        var sr = h.attachShadow ? h.attachShadow({ mode: "open" }) : h; sr.innerHTML = '<style>:host{color:#fff;font-family:Inter,system-ui,sans-serif}img,video{max-width:100%}a{color:#89b8ff}</style>' + clean(p.html);
+      }
+    } catch (e) { if (E.cur === ev) B.innerHTML = '<div class="evm">No se pudo cargar el evento</div>'; }
+  }
+  function close() {
+    if (!P.classList.contains("on")) return false;
+    flush(true); P.classList.remove("on"); B.innerHTML = ""; E.frame = null; E.cur = null; L.style.display = ""; root.classList.remove("opened");
+    var sc = root.closest(".screen"); if (sc) sc.classList.remove("evopen"); paint(); return true;
+  }
+
+  /* ---- puntos: el juego manda postMessage({type:"event-score", points:N, final:true}) y se guardan en la cuenta (bot) ---- */
+  window.addEventListener("message", function (m) {
+    if (!E.frame || m.source !== E.frame.contentWindow || !E.cur) return;
+    var d = m.data; if (!d || d.type !== "event-score") return;
+    var p = Math.floor(Number(d.points)); if (!isFinite(p) || p < 0 || p > 10000000) return;
+    if (!logged()) { if (!E.warned) { E.warned = true; $t("Inicia sesión para guardar tus puntos"); } return; }
+    var last = E.q[E.q.length - 1], it = { code: E.cur.code, points: p, final: !!d.final };
+    if (last && !last.final && last.code === it.code) E.q[E.q.length - 1] = it; else E.q.push(it);   // las parciales se funden en la última
+    flush(false);
+  });
+  async function flush(now) {
+    if (E.busy) return; if (!now && E.q.length && !E.q[0].final && E.t && Date.now() - E.t < 2000) { setTimeout(function () { flush(false); }, 2100 - (Date.now() - E.t)); return; }
+    E.busy = true;
+    while (E.q.length) {
+      var it = E.q.shift();
+      try { var r = await Bot.eventScore(it.code, it.points, it.final); E.t = Date.now(); if (r) { E.pts[it.code] = r; if (E.cur && E.cur.code === it.code) root.querySelector("#evPp").textContent = ptsLabel(); } }
+      catch (e) { if (!e.needLogin) $t(e.status === 404 ? "El bot aún no guarda puntos de eventos" : (e.message || "No se pudieron guardar los puntos")); }
+    }
+    E.busy = false;
+  }
+  window.EV = { onShow: function () { close(); load(false); }, close: close };
+})();
+
+$("evGear").onclick = () => openSettings(); $("evUser").onclick = () => $("lsUser").onclick();
+</script>
 </body></html>

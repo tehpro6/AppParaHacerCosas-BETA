@@ -158,6 +158,16 @@ window.Bot = (function () {
     },
     /** Top de embeds por cuántas veces se usó el mismo enlace: { items:[{ id, title, username, user_id, uses }] }. Requiere GET /api/embeds/top (destacados.js). */
     topEmbeds: (limit = 15) => get("/api/embeds/top?limit=" + limit, { tries: 2 }),
+    /** Eventos (los lee el bot de los Events.json de Discord): { items:[{ code, name, available, visible, game, OnlyApp, OnlyDiscord, image }], points:{ CODE:{ best, total, plays } } }. Requiere GET /api/events. */
+    events: () => get("/api/events", { tries: 2 }),
+    /** Html del evento ya analizado por el bot: { code, name, game, title, image, html }. Requiere GET /api/events/:code/page. */
+    eventPage: code => get("/api/events/" + encodeURIComponent(code) + "/page", { tries: 1 }),
+    /** Guarda los puntos de un juego en la cuenta (best = mejor partida, total/plays suman al terminar: final=true). Requiere POST /api/events/:code/score. */
+    eventScore: async (code, points, final) => {
+      const r = await post("/api/events/" + encodeURIComponent(code) + "/score", { points, final: !!final }, { tries: 1 });
+      try { const u = JSON.parse(localStorage.getItem("bot_user") || "null"); if (u) { u.event_points = Object.assign({}, u.event_points, { [code]: r }); localStorage.setItem("bot_user", JSON.stringify(u)); } } catch (e) {}
+      return r;
+    },
     imageSrc: p => url(p),
   };
 })();

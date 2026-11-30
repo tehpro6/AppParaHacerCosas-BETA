@@ -51,7 +51,7 @@ public class OtaUpdater {
     }
 
     /** Solo se aceptan actualizaciones publicadas en ESTE repositorio (antes valía cualquier repo de github.com). */
-    private static final String ALLOWED_PREFIX = "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/";
+    private static final String ALLOWED_PREFIX = "https://github.com/tehpro6/AppParaHacerCosas-BETA/releases/";
 
     /**
      * Clave PÚBLICA (ECDSA P-256, formato X.509 en Base64) con la que se comprueba la firma del paquete de interfaz.

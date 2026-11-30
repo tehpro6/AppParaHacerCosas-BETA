@@ -1,7 +1,7 @@
 {
   "name": "App Para Hacer Cosas",
-  "version": "0.0.037",
-  "notes": "underscores, Ninajirachi, Jane Remover.",
-  "apk": "https://github.com/tehpro6/App-Para-Hacer-Cosas/releases/latest/download/appparahacercosas.apk",
+  "version": "1.0.0",
+  "notes": "Una app para ver los embeds enviados dentro del canal de enlaces randoms con personalización de tu perfil, eventos, funciones de busqueda, notificaciones y mucho más.",
+  "apk": "https://github.com/tehpro6/AppParaHacerCosas-BETA/releases/latest/download/appparahacercosas.apk",
   "minShell": 2
 }

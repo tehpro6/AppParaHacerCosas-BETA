@@ -15,9 +15,9 @@ android {
         applicationId 'com.botcosas.embeds'
         minSdk 24
         targetSdk 34
-        // El workflow los calcula solos (versionName = version de version.json, versionCode = 1000 + nº de ejecución).
-        versionCode((project.findProperty('appVersionCode') ?: 1024) as int)
-        versionName((project.findProperty('appVersionName') ?: '0.0.037') as String)
+        // El workflow los calcula solos (versionName = version de version.json, versionCode = 100000 + nº de ejecución).
+        versionCode((project.findProperty('appVersionCode') ?: 100001) as int)
+        versionName((project.findProperty('appVersionName') ?: '1.0.0') as String)
     }
 
     signingConfigs {

@@ -42,17 +42,25 @@ jobs:
       - name: Preparar la firma
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "::error::Falta el secret KEYSTORE_BASE64 (Settings > Secrets and variables > Actions)"; exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          # tr -d elimina saltos de línea/espacios que pueden venir al pegar el secret
+          echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/release.jks"
+          # Diagnóstico: no imprime secretos, solo confirma que el keystore abre y qué alias tiene
+          keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" \
+            | grep -i "$KEY_ALIAS" \
+            || { echo "::error::El keystore no abre con KEYSTORE_PASSWORD o no contiene el alias de KEY_ALIAS"; exit 1; }
 
       - name: Compilar APK firmado
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: app
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: >
           gradle assembleRelease
           -PappVersionName=${{ steps.ver.outputs.version }}
@@ -79,7 +87,8 @@ jobs:
           if [ -z "$OTA_SIGNING_KEY" ]; then
             echo "::error::Falta el secret OTA_SIGNING_KEY (mira SEGURIDAD.md)"; exit 1
           fi
-          echo "$OTA_SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/ota.pem"
+          # La clave se guarda como PEM en texto plano (-----BEGIN PRIVATE KEY-----)
+          printf '%s\n' "$OTA_SIGNING_KEY" > "$RUNNER_TEMP/ota.pem"
           openssl dgst -sha256 -sign "$RUNNER_TEMP/ota.pem" -out appparahacercosas-assets.zip.sig appparahacercosas-assets.zip
           openssl dgst -sha256 -sign "$RUNNER_TEMP/ota.pem" -out appparahacercosas.apk.sig appparahacercosas.apk
           rm -f "$RUNNER_TEMP/ota.pem"

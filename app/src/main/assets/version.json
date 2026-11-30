@@ -1,8 +1,8 @@
 {
   "name": "App Para Hacer Cosas",
   "version": "1.0.0",
-  "public": false,
-  "notes": "Una aplicación para ver los embeds mandados dentro del canal de enlaces randoms con personalización de tu perfil, eventos, funciones de busqueda, notificaciones y mucho más.",
+  "public": true,
+  "notes": "Una aplicación para ver nuestros embeds mandados dentro del canal de enlaces randoms con personalización de tu perfil, eventos, funciones de busqueda, notificaciones y mucho más.",
   "apk": "https://github.com/tehpro6/AppParaHacerCosas-BETA/releases/latest/download/appparahacercosas.apk",
   "minShell": 2
 }

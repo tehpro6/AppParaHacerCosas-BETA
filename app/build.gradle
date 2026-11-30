@@ -26,7 +26,7 @@ android {
                 storeFile file(ksPath)
                 storePassword System.getenv('KEYSTORE_PASSWORD')
                 keyAlias System.getenv('KEY_ALIAS') ?: 'app'
-                keyPassword System.getenv('KEYSTORE_PASSWORD')
+                keyPassword System.getenv('KEY_PASSWORD') ?: System.getenv('KEYSTORE_PASSWORD')
             }
         }
     }

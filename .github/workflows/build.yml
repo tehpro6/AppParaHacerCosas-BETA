@@ -6,6 +6,7 @@ on:
 
 env:
   RELEASES_REPO: tehpro6/AppParaHacerCosas-BETA   # repo donde se publican los releases (y desde donde la app busca actualizaciones)
+  PUBLIC_REPO: tehpro6/App-Para-Hacer-Cosas       # repo público: solo recibe el release si version.json tiene "public": true
 
 permissions:
   contents: read
@@ -32,8 +33,10 @@ jobs:
           name = j.get('name') or 'App Para Hacer Cosas'
           notes = (j.get('notes') or '').strip() or 'Mejoras y arreglos.'
           open('release_body.txt', 'w', encoding='utf-8').write(f"Nombre: {name}\nVersión: {v}\nDescripción: {notes}\n")
+          pub = j.get('public') is True or str(j.get('public')).strip().lower() == 'true'
           with open(os.environ['GITHUB_OUTPUT'], 'a') as o:
               o.write(f"version={v}\n")
+              o.write(f"public={'true' if pub else 'false'}\n")
           PY
 
       - name: Preparar la firma
@@ -96,6 +99,22 @@ jobs:
           tag_name: ${{ steps.ver.outputs.version }}
           name: ${{ steps.ver.outputs.version }}
           repository: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_TOKEN }}
+          body_path: release_body.txt
+          files: |
+            appparahacercosas.apk
+            appparahacercosas-assets.zip
+            appparahacercosas-assets.zip.sig
+            appparahacercosas.apk.sig
+          make_latest: true
+
+      - name: Publicar release en el repo público
+        if: steps.ver.outputs.public == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.version }}
+          name: ${{ steps.ver.outputs.version }}
+          repository: ${{ env.PUBLIC_REPO }}
           token: ${{ secrets.RELEASES_TOKEN }}
           body_path: release_body.txt
           files: |

@@ -1,8 +1,9 @@
 // events.js - eventos leídos desde Discord (mensaje EVENT_MESSAGE) + análisis de su html + puntos de juegos por usuario.
 // Formato esperado de cada .json (array; también acepta un objeto { "CODE": true/false }):
 //   [ { "code": "HALLOWEEN", "name": "Halloween", "available": true, "visible": true, "game": false, "html": "https://...", "OnlyApp": true, "OnlyDiscord": false }, ... ]
+//   html = enlace http(s) al html, O "IDdelMensaje/IDdelCanal" de un mensaje de Discord con el .html adjunto
 //   available = en ejecución (false = finalizado) · visible = aparece en la lista · game = juego (guarda puntos) · html = enlace al html del evento
-const { loadFromIndex, makeLoader } = require('./datamsg');
+const { loadFromIndex, makeLoader, readHTML, isMsgRef } = require('./datamsg');
 
 let client = null;
 const byCode = new Map(); // code -> { code, name?, available, ...resto }
@@ -88,21 +89,30 @@ function absolute(src, base) { try { const u = new URL(src, base).href; return /
 
 /** Descarga el html del evento y saca título, descripción, imagen (banner) y el contenido. */
 async function analyze(link) {
-  const url = safeUrl(link); if (!url) throw new Error('enlace de evento no válido');
-  const hit = pages.get(url); if (hit && Date.now() - hit.at < TTL) return hit.data;
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
-  try {
-    const r = await fetch(url, { signal: ctl.signal, redirect: 'follow' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const buf = Buffer.from(await r.arrayBuffer());
-    if (buf.length > MAX_BYTES) throw new Error('html demasiado grande');
-    const html = buf.toString('utf8');
-    const title = meta(html, /<title[^>]*>([\s\S]*?)<\/title>/i).trim();
-    const og = meta(html, /<meta[^>]+(?:property|name)=["'](?:og:image|banner)["'][^>]+content=["']([^"']+)["']/i) || meta(html, /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|banner)["']/i) || meta(html, /<img[^>]+src=["']([^"']+)["']/i);
-    const data = { title, description: meta(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i), image: og ? absolute(og, url) : '', html };
-    pages.set(url, { at: Date.now(), data });
-    return data;
-  } finally { clearTimeout(t); }
+  const byMsg = isMsgRef(link);   // "IDdelMensaje/IDdelCanal": el html es un adjunto de Discord
+  const url = byMsg ? null : safeUrl(link);
+  if (!byMsg && !url) throw new Error('enlace de evento no válido');
+  const key = byMsg ? 'msg:' + String(link).replace(/\s+/g, '') : url;
+  const hit = pages.get(key); if (hit && Date.now() - hit.at < TTL) return hit.data;
+  let html;
+  if (byMsg) {
+    html = await readHTML(client, link);
+    if (Buffer.byteLength(html) > MAX_BYTES) throw new Error('html demasiado grande');
+  } else {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const r = await fetch(url, { signal: ctl.signal, redirect: 'follow' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length > MAX_BYTES) throw new Error('html demasiado grande');
+      html = buf.toString('utf8');
+    } finally { clearTimeout(t); }
+  }
+  const title = meta(html, /<title[^>]*>([\s\S]*?)<\/title>/i).trim();
+  const og = meta(html, /<meta[^>]+(?:property|name)=["'](?:og:image|banner)["'][^>]+content=["']([^"']+)["']/i) || meta(html, /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|banner)["']/i) || meta(html, /<img[^>]+src=["']([^"']+)["']/i);
+  const data = { title, description: meta(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i), image: og ? absolute(og, url || undefined) : '', html };
+  pages.set(key, { at: Date.now(), data });
+  return data;
 }
 
 const imgOk = (u) => (u && /^(https?:|data:image\/)/i.test(u) ? u : '');

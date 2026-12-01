@@ -76,7 +76,7 @@ jobs:
         run: >
           gradle assembleRelease
           -PappVersionName=${{ steps.ver.outputs.version }}
-          -PappVersionCode=$((100000 + GITHUB_RUN_NUMBER))
+          -PappVersionCode=$(( $(date +%s) / 60 ))
 
       - name: Comprobar que es un APK de verdad
         run: |

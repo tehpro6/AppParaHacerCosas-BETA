@@ -96,7 +96,8 @@ async function analyze(link) {
   const hit = pages.get(key); if (hit && Date.now() - hit.at < TTL) return hit.data;
   let html;
   if (byMsg) {
-    html = await readHTML(client, link);
+    try { html = await readHTML(client, link); }
+    catch (err) { if (hit) { console.error('[events] fallo al leer el html, uso la copia anterior:', err.message); return hit.data; } console.error('[events] html', link, '->', err.message); throw err; }
     if (Buffer.byteLength(html) > MAX_BYTES) throw new Error('html demasiado grande');
   } else {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
@@ -109,7 +110,7 @@ async function analyze(link) {
     } finally { clearTimeout(t); }
   }
   const title = meta(html, /<title[^>]*>([\s\S]*?)<\/title>/i).trim();
-  const og = meta(html, /<meta[^>]+(?:property|name)=["'](?:og:image|banner)["'][^>]+content=["']([^"']+)["']/i) || meta(html, /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|banner)["']/i) || meta(html, /<img[^>]+src=["']([^"']+)["']/i);
+  const og = meta(html, /<meta[^>]+(?:property|name)=["'](?:og:image|banner)["'][^>]+content=["']([^"']+)["']/i) || meta(html, /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|banner)["']/i) || meta(html, /<img[^>]+src=["'](?!data:)([^"']+)["']/i);   // la primera imagen que NO sea data: (ej. no el avatar incrustado)
   const data = { title, description: meta(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i), image: og ? absolute(og, url || undefined) : '', html };
   pages.set(key, { at: Date.now(), data });
   return data;

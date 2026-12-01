@@ -1064,23 +1064,25 @@ html.light #detail .dsh{box-shadow:none}
 #evRoot.ev-m .evl::-webkit-scrollbar{display:none}
 .evt{margin:calc(10*var(--u)) 0 calc(8*var(--u));text-align:center;font:600 calc(20*var(--u))/calc(24*var(--u)) Inter,system-ui,sans-serif}
 .evg{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--u))}.evg.one{grid-template-columns:1fr}
-.evc{position:relative;height:calc(115*var(--u));border-radius:calc(26*var(--u));overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#1b3fae,#5ea2ff);transition:transform .15s,filter .15s}
+.evc{position:relative;aspect-ratio:362/219;border-radius:calc(16*var(--u));overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#1b3fae,#5ea2ff);transition:transform .15s,filter .15s}
 .evc:active{transform:scale(.97)}
 .evc .evi{position:absolute;inset:0;background:center/cover no-repeat}
-.evc .evn{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));top:50%;transform:translateY(-50%);font:900 calc(21*var(--u))/1.05 Inter,system-ui,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.55);overflow-wrap:anywhere}
-.evc.big{height:calc(114*var(--u))}.evc.big .evn{font-size:calc(30*var(--u));text-align:right;left:auto;right:calc(18*var(--u));max-width:70%}
+.evc .evn{position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));bottom:calc(8*var(--u));font:900 calc(18*var(--u))/1.1 Inter,system-ui,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.55);overflow-wrap:anywhere}
+.evc.big{aspect-ratio:1109/328;border-radius:calc(22*var(--u))}
 .evc.off{filter:brightness(.42) saturate(.6)}.evc.lk{filter:saturate(.7)}
 .evb{position:absolute;right:calc(8*var(--u));bottom:calc(7*var(--u));padding:calc(2*var(--u)) calc(9*var(--u));border-radius:calc(8*var(--u));font:600 calc(11*var(--u))/calc(16*var(--u)) Inter,system-ui,sans-serif;font-style:normal;color:#fff}
 .evb.a{background:#12a7a7}.evb.d{background:#3a4fc8}
-.evs{position:absolute;left:calc(10*var(--u));bottom:calc(7*var(--u));font:700 calc(12*var(--u))/calc(16*var(--u)) Inter,system-ui,sans-serif;font-style:normal;text-shadow:0 1px 4px #000}
+.evs{position:absolute;left:calc(10*var(--u));top:calc(7*var(--u));font:700 calc(12*var(--u))/calc(16*var(--u)) Inter,system-ui,sans-serif;font-style:normal;text-shadow:0 1px 4px #000}
 .evm{padding:calc(80*var(--u)) calc(30*var(--u));text-align:center;font:700 calc(20*var(--u))/1.3 Inter,system-ui,sans-serif;white-space:pre-line;opacity:.85}
 #evRoot.ev-m .evp{display:none;position:absolute;inset:0;z-index:5;background:var(--bg-main)}.evp.on{display:block}
+#evRoot.ev-m .evp.on{display:block}
 #evRoot.ev-m .evpt{position:absolute;left:0;right:0;top:0;height:calc(64*var(--u))}
 #evRoot.ev-m .evback{position:absolute;left:calc(6*var(--u));top:calc(6*var(--u))}
 #evRoot.ev-m .evpt b{position:absolute;left:calc(56*var(--u));right:calc(100*var(--u));top:calc(16*var(--u));font:800 calc(20*var(--u))/calc(26*var(--u)) Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #evRoot.ev-m .evpt span{position:absolute;right:calc(10*var(--u));top:calc(19*var(--u));font:700 calc(12*var(--u))/calc(20*var(--u)) Inter,system-ui,sans-serif;opacity:.9}
 #evRoot.ev-m .evpb{position:absolute;left:0;right:0;top:calc(64*var(--u));bottom:0;overflow:auto}
 .evf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.evf.evfl{background:transparent}
 .evdoc{padding:calc(14*var(--u))}
 #events.evopen .bar{display:none}
 html.light #events{color:#14123a}
@@ -6549,9 +6551,10 @@ html.light #toast{background:var(--ink);color:#fff}
   function card(ev, big) {
     var d = document.createElement("div"), l = lock(ev), pt = E.pts[ev.code];
     d.className = "evc" + (big ? " big" : "") + (ev.available ? "" : " off") + (l ? " lk" : "");
-    d.innerHTML = '<div class="evi"></div><b class="evn"></b>' + (ev.OnlyApp ? '<i class="evb a">Solo App</i>' : ev.OnlyDiscord ? '<i class="evb d">Solo Discord</i>' : "") + (ev.game && pt && pt.best ? '<i class="evs">★ ' + pt.best + "</i>" : "");
-    d.querySelector(".evn").textContent = ev.name || ev.code;
-    if (okImg(ev.image)) d.querySelector(".evi").style.backgroundImage = 'url("' + ev.image.replace(/"/g, "%22") + '")';
+    d.innerHTML = '<div class="evi"></div>' + (big ? "" : '<b class="evn"></b>') + (ev.OnlyApp ? '<i class="evb a">Solo App</i>' : ev.OnlyDiscord ? '<i class="evb d">Solo Discord</i>' : "") + (ev.game && pt && pt.best ? '<i class="evs">★ ' + pt.best + "</i>" : "");
+    if (!big) d.querySelector(".evn").textContent = ev.name || ev.code;
+    var im = big ? (ev.Header || ev.header || ev.image || ev.Banner) : (ev.Banner || ev.banner || ev.image || ev.Header);   // arriba: Header · abajo: Banner
+    if (okImg(im)) d.querySelector(".evi").style.backgroundImage = 'url("' + im.replace(/"/g, "%22") + '")';
     d.onclick = function () { open(ev); };
     return d;
   }
@@ -6575,14 +6578,14 @@ html.light #toast{background:var(--ink);color:#fff}
     if (!force && E.loaded && Date.now() - E.at < 60000) { paint(); return; }
     if (!E.loaded) msg("Cargando...");
     try { var r = await Bot.events(); E.items = r.items || []; E.pts = r.points || {}; E.loaded = true; E.at = Date.now(); paint(); }
-    catch (e) { if (E.loaded) paint(); else msg("Carga fallida...\nToca para reintentar", true); }
+    catch (e) { if (E.loaded) paint(); else msg("Carga fallida...\n" + ((e && e.status ? e.status + " · " : "") + ((e && e.message) || "")).slice(0, 80) + "\nToca para reintentar", true); }
   }
 
   /* ---- abrir un evento: el bot descarga y analiza su html (Events.json -> "html") y aquí se pone dentro de la app ---- */
   function clean(h) {   // sin scripts, marcos ni atributos on*: el evento normal solo se ve (los juegos van aparte, en un iframe aislado)
     var d = new DOMParser().parseFromString(String(h || ""), "text/html");
     d.querySelectorAll("script,iframe,frame,object,embed,base,meta,link,form,noscript").forEach(function (n) { n.remove(); });
-    d.querySelectorAll("style").forEach(function (n) { n.textContent = n.textContent.replace(/@import[^;]*;?/gi, ""); });
+    d.querySelectorAll("style").forEach(function (n) { n.textContent = n.textContent.replace(/@import[^;]*;?/gi, "").replace(/@media\s*\(\s*prefers-color-scheme\s*:\s*light\s*\)/gi, "@media not all"); });
     d.querySelectorAll("*").forEach(function (n) {
       [].slice.call(n.attributes).forEach(function (a) {
         var k = a.name.toLowerCase(), v = a.value.trim().toLowerCase();
@@ -6603,16 +6606,20 @@ html.light #toast{background:var(--ink);color:#fff}
     P.classList.add("on"); L.style.display = "none"; root.classList.add("opened"); var sc = root.closest(".screen"); if (sc) sc.classList.add("evopen");
     if (ev.game && !logged()) $t("Inicia sesión para guardar tus puntos");
     try {
-      var p = await Bot.eventPage(ev.code); if (E.cur !== ev) return;
+      var link = /^https?:\/\//i.test(ev.link || "") ? ev.link : "", p = null;
+      if (!link) { p = await Bot.eventPage(ev.code); if (E.cur !== ev) return; if (/^https?:\/\//i.test(p.url || "")) link = p.url; }
       B.innerHTML = "";
-      if (ev.game || p.game) {   // juego: iframe aislado (sin cookies/sesión de la app, sin red); avisa sus puntos con postMessage
+      if (link) {   // el evento es un enlace: se muestra tal cual en un iframe (sin shadow DOM)
+        var fl = document.createElement("iframe"); fl.setAttribute("allow", "fullscreen; autoplay"); fl.setAttribute("referrerpolicy", "no-referrer"); fl.className = "evf evfl";
+        fl.src = link; B.appendChild(fl); E.frame = fl;
+      } else if (ev.game || p.game) {   // juego: iframe aislado (sin cookies/sesión de la app, sin red); avisa sus puntos con postMessage
         var f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("allow", "fullscreen"); f.className = "evf";
         f.srcdoc = CSP + String(p.html || ""); B.appendChild(f); E.frame = f;
       } else {
         var h = document.createElement("div"); h.className = "evdoc"; B.appendChild(h);
-        var sr = h.attachShadow ? h.attachShadow({ mode: "open" }) : h; sr.innerHTML = '<style>:host{color:#fff;font-family:Inter,system-ui,sans-serif}img,video{max-width:100%}a{color:#89b8ff}</style>' + clean(p.html);
+        var sr = h.attachShadow ? h.attachShadow({ mode: "open" }) : h; sr.innerHTML = '<style>:host{display:block;color:#fff;font-family:Inter,system-ui,sans-serif}:host-context(html.light){color:#14123a}img,video{max-width:100%}a{color:#89b8ff}</style>' + clean(p.html) + '<style>.cal{color:inherit!important;background:none!important;--ink:currentColor}</style>';
       }
-    } catch (e) { if (E.cur === ev) B.innerHTML = '<div class="evm">No se pudo cargar el evento</div>'; }
+    } catch (e) { if (E.cur === ev) { B.innerHTML = '<div class="evm"></div>'; B.firstChild.style.whiteSpace = "pre-wrap"; B.firstChild.textContent = "No se pudo cargar el evento\n" + ((e && e.status ? e.status + " · " : "") + ((e && e.message) || "")).slice(0, 300); } }
   }
   function close() {
     if (!P.classList.contains("on")) return false;

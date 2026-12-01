@@ -43,6 +43,15 @@
             </intent-filter>
         </activity>
 
+        <!-- Panel flotante sobre otras apps (lo abre la burbuja) -->
+        <activity
+            android:name=".PanelActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.Panel"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Ventana flotante del picture-in-picture -->
         <service android:name=".PipService" android:exported="false" />
 

@@ -1558,6 +1558,199 @@ html.light #events{color:#14123a}
 </script>
 <script src="bot.js"></script>
 <script>
+/* sirv-offline.js — modo "sin bot": si el bot no responde, la app lee y modifica embeds.json directamente en Sirv.
+   - Lectura: intercepta GET /api/embeds y /api/embeds/:id y los responde con el JSON de Sirv.
+   - Escritura: si hay credenciales de Sirv guardadas en este dispositivo, editar título/tags y borrar embeds se guarda en embeds.json
+     (y se anota en "pending" para que el bot lo aplique a su base de datos cuando vuelva). */
+(function () {
+  if (window.SirvOff) return;
+  var LS = "sirv_off", API = "https://api.sirv.com/v2", realFetch = window.fetch.bind(window);
+  var cfg = {}; try { cfg = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) {}
+  var downUntil = 0, cache = null, cacheAt = 0, token = null, tokenExp = 0, pill = null, usedFallback = false;
+
+  var pub = function () { return String(cfg.url || "https://botparahacercosas.sirv.com").replace(/\/+$/, ""); };
+  var folder = function () { return "/" + String(cfg.folder || "embeds").replace(/^\/+|\/+$/g, ""); };
+  var file = function () { return folder() + "/embeds.json"; };
+  var hasCreds = function () { return !!(cfg.id && cfg.secret); };
+  var botDown = function () { return Date.now() < downUntil; };
+  function markDown(ms) { downUntil = Date.now() + (ms || 180000); paint(); }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) {} }
+  function apiBase() { var c = window.APP_CONFIG || {}; return String(c.API || "").replace(/\/+$/, ""); }
+
+  /* ---------- Sirv ---------- */
+  function timeout(ms) { return window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined; }
+  async function getToken() {
+    if (token && Date.now() < tokenExp) return token;
+    var r = await realFetch(API + "/token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clientId: cfg.id, clientSecret: cfg.secret }), signal: timeout(15000) });
+    if (!r.ok) throw new Error("Sirv token HTTP " + r.status + " (revisa Client ID / Secret)");
+    var j = await r.json(); token = j.token; tokenExp = Date.now() + 17 * 60 * 1000; return token;
+  }
+  async function readJson(fresh) {
+    var data = null, err = null;
+    if (fresh && hasCreds()) {   // por la API: siempre la versión más nueva (el CDN puede tener copia vieja)
+      try {
+        var r = await realFetch(API + "/files/download?filename=" + encodeURIComponent(file()), { headers: { Authorization: "Bearer " + await getToken() }, signal: timeout(20000) });
+        if (r.ok) data = await r.json(); else if (r.status === 404) data = { items: [] }; else err = new Error("Sirv HTTP " + r.status);
+      } catch (e) { err = e; }
+    }
+    if (!data) {
+      var r2 = await realFetch(pub() + file() + "?t=" + Date.now(), { cache: "no-store", signal: timeout(20000) });
+      if (!r2.ok) throw err || new Error("Sirv HTTP " + r2.status);
+      data = await r2.json();
+    }
+    if (!data || !Array.isArray(data.items)) throw new Error("embeds.json no tiene el formato esperado");
+    return data;
+  }
+  async function load() {
+    if (cache && Date.now() - cacheAt < 60000) return cache;
+    try { cache = await readJson(false); cacheAt = Date.now(); try { localStorage.setItem("sirv_off_cache", JSON.stringify(cache)); } catch (e) {} }
+    catch (e) {
+      if (!cache) { try { cache = JSON.parse(localStorage.getItem("sirv_off_cache") || "null"); } catch (x) {} }
+      if (!cache) throw e;
+    }
+    return cache;
+  }
+  /** Lee la última versión, aplica fn(data) y la sube (evita pisar cambios de otro dispositivo). */
+  async function mutate(fn) {
+    if (!hasCreds()) throw new Error("Faltan las credenciales de Sirv");
+    var data = await readJson(true);
+    fn(data);
+    data.total = data.items.length; data.updated_at = Date.now();
+    var body = JSON.stringify(data);
+    for (var a = 0; a < 2; a++) {
+      var r = await realFetch(API + "/files/upload?filename=" + encodeURIComponent(file()), { method: "POST", headers: { Authorization: "Bearer " + await getToken(), "Content-Type": "application/json" }, body: body, signal: timeout(60000) });
+      if (r.status === 401 && a === 0) { token = null; continue; }
+      if (!r.ok) throw new Error("Sirv upload HTTP " + r.status);
+      break;
+    }
+    cache = data; cacheAt = Date.now(); try { localStorage.setItem("sirv_off_cache", body); } catch (e) {}
+    return data;
+  }
+  function addPending(data, op) {
+    var p = data.pending = Array.isArray(data.pending) ? data.pending : [];
+    op.ts = Date.now();
+    if (op.op === "delete") { for (var i = p.length - 1; i >= 0; i--) if (String(p[i].id) === String(op.id)) p.splice(i, 1); p.push(op); return; }
+    for (var j = 0; j < p.length; j++) if (p[j].op === "edit" && String(p[j].id) === String(op.id)) { Object.assign(p[j], op); return; }
+    p.push(op);
+  }
+  var find = function (data, id) { for (var i = 0; i < data.items.length; i++) if (String(data.items[i].id) === String(id)) return data.items[i]; return null; };
+  async function editEmbed(id, fields) {
+    var out = {};
+    await mutate(function (d) {
+      var it = find(d, id); if (!it) throw new Error("El embed ya no existe");
+      var op = { op: "edit", id: it.id };
+      if (fields.title != null) { it.title = op.title = String(fields.title).trim(); out.title = it.title; }
+      if (fields.tags != null) { it.tags = op.tags = fields.tags.slice(); out.tags = it.tags; }
+      addPending(d, op);
+    });
+    return out;
+  }
+  async function deleteEmbed(id) {
+    await mutate(function (d) { d.items = d.items.filter(function (x) { return String(x.id) !== String(id); }); addPending(d, { op: "delete", id: id }); });
+    return { ok: true };
+  }
+
+  /* ---------- respuestas con la forma del bot ---------- */
+  var ts = function (x) { var n = Number(x.created_at); return n || Date.parse(x.created_at) || 0; };
+  function shape(x) { return Object.assign({}, x, { user_username: x.user_username || x.username, username: x.username || x.user_username, tags: x.tags || [] }); }
+  function respond(obj, status) { return new Response(JSON.stringify(obj), { status: status || 200, headers: { "Content-Type": "application/json", "X-From": "sirv" } }); }
+  async function serve(path, query) {
+    var d = await load(), m = path.match(/^\/api\/embeds\/([^/?]+)$/);
+    var vis = d.items.filter(function (x) { return hasCreds() || x.published !== false; });
+    if (m) { var it = find({ items: vis }, decodeURIComponent(m[1])); return it ? respond(shape(it)) : respond({ error: "not found" }, 404); }
+    var p = new URLSearchParams(query || ""), q = (p.get("q") || "").trim().toLowerCase().replace(/^#/, "");
+    var limit = Math.max(1, Math.min(200, Number(p.get("limit")) || 20)), page = Math.max(1, Number(p.get("page")) || 1);
+    var list = vis.slice().sort(function (a, b) { return ts(b) - ts(a); });
+    if (q) list = list.filter(function (x) { return [x.id, x.title, x.url, x.username, (x.tags || []).join(" ")].join(" ").toLowerCase().indexOf(q) > -1; });
+    var pages = Math.max(1, Math.ceil(list.length / limit));
+    return respond({ items: list.slice((page - 1) * limit, page * limit).map(shape), total: list.length, page: page, pages: pages, limit: limit, from_sirv: true });
+  }
+
+  /* ---------- intercepta fetch ---------- */
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "", method = String((init && init.method) || (input && input.method) || "GET").toUpperCase();
+    var base = apiBase(), m = method === "GET" && url.indexOf(base) === 0 && url.slice(base.length).match(/^(\/api\/embeds(?:\/[^/?#]+)?)(?:\?([^#]*))?$/);
+    if (!m || !base) return realFetch(input, init);
+    var fall = async function () { usedFallback = true; paint(); return serve(m[1], m[2]); };
+    if (botDown()) return fall().catch(function () { return realFetch(input, init); });
+    var ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(function () { ctl.abort(); }, 12000);
+    return realFetch(input, ctl ? Object.assign({}, init, { signal: ctl.signal }) : init).then(function (r) {
+      clearTimeout(t);
+      if (r.status >= 500 || r.status === 0) { markDown(); return fall().catch(function () { return r; }); }
+      if (usedFallback) { usedFallback = false; downUntil = 0; paint(); }
+      return r;
+    }, function (e) { clearTimeout(t); markDown(); return fall().catch(function () { throw e; }); });
+  };
+
+  /* ---------- envuelve las acciones de edición de bot.js ---------- */
+  var isNet = function (e) { return !!e && (e.name === "TypeError" || e.name === "AbortError" || e.status >= 500 || e.status === 0 || /fetch|network|conexi|timeout|abort|failed/i.test(String(e.message))); };
+  function wrap() {
+    var B = window.Bot; if (!B || B.__sirvWrapped) return; B.__sirvWrapped = true;
+    var W = {
+      editEmbed: function (orig, id, f) { return editEmbed(id, f); },
+      setTags: function (orig, id, tags) { return editEmbed(id, { tags: tags }).then(function (r) { return { tags: r.tags || tags }; }); },
+      deleteEmbed: function (orig, id) { return deleteEmbed(id); }
+    };
+    Object.keys(W).forEach(function (k) {
+      var orig = B[k]; if (typeof orig !== "function") return;
+      B[k] = async function () {
+        var a = [].slice.call(arguments);
+        if (hasCreds() && botDown()) return W[k].apply(null, [orig].concat(a));
+        try { return await orig.apply(B, a); }
+        catch (e) { if (hasCreds() && isNet(e)) { markDown(); return W[k].apply(null, [orig].concat(a)); } throw e; }
+      };
+    });
+  }
+  wrap(); addEventListener("load", wrap); setTimeout(wrap, 1500);
+
+  /* ---------- aviso + ajustes ---------- */
+  function paint() {
+    if (!document.body) { addEventListener("DOMContentLoaded", paint); return; }
+    var on = botDown() || usedFallback;
+    if (!on) { if (pill) pill.style.display = "none"; return; }
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.style.cssText = "position:fixed;z-index:2147483000;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 6px);max-width:92vw;padding:5px 12px;border-radius:99px;background:#1b1740ee;color:#fff;font:600 12px/1.3 system-ui,sans-serif;border:1px solid #ffffff40;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:center";
+      pill.onclick = openCfg; document.body.appendChild(pill);
+    }
+    pill.style.display = "block";
+    pill.textContent = hasCreds() ? "Sin bot · editando en Sirv" : "Sin bot · solo lectura (toca para activar edición)";
+  }
+  function openCfg() {
+    var o = document.createElement("div"); o.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px";
+    var box = document.createElement("div"); box.style.cssText = "width:min(420px,100%);max-height:92vh;overflow:auto;background:#141230;color:#fff;border:1px solid #ffffff30;border-radius:16px;padding:16px;font:14px/1.4 system-ui,sans-serif";
+    var inp = "width:100%;box-sizing:border-box;margin:4px 0 10px;padding:9px 10px;border-radius:9px;border:1px solid #ffffff35;background:#0a0920;color:#fff;font:14px system-ui,sans-serif";
+    var bt = "padding:9px 14px;border-radius:10px;border:0;font:600 14px system-ui,sans-serif;cursor:pointer;";
+    box.innerHTML = '<div style="font-weight:700;font-size:16px;margin-bottom:6px">Modo sin bot (Sirv)</div>' +
+      '<div style="opacity:.75;font-size:12px;margin-bottom:10px">Cuando el bot no responde, la app abre y edita embeds.json directo en Sirv. Las credenciales se guardan solo en este dispositivo. Usa un API client de Sirv con permisos mínimos (solo lectura/escritura de archivos).</div>' +
+      '<label>Client ID<input id="so_id" style="' + inp + '" autocomplete="off"></label>' +
+      '<label>Client Secret<input id="so_se" type="password" style="' + inp + '" autocomplete="off"></label>' +
+      '<label>Dominio público de Sirv<input id="so_url" style="' + inp + '"></label>' +
+      '<label>Carpeta<input id="so_fo" style="' + inp + '"></label>' +
+      '<div id="so_st" style="min-height:18px;font-size:12px;margin-bottom:8px"></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="so_ok" style="' + bt + 'background:#7c5cff;color:#fff">Guardar y probar</button><button id="so_rm" style="' + bt + 'background:#3a3560;color:#fff">Borrar datos</button><button id="so_x" style="' + bt + 'background:transparent;color:#fff;border:1px solid #ffffff40">Cerrar</button></div>';
+    o.appendChild(box); document.body.appendChild(o);
+    var g = function (i) { return box.querySelector("#" + i); }, st = g("so_st");
+    g("so_id").value = cfg.id || ""; g("so_se").value = cfg.secret || ""; g("so_url").value = cfg.url || "https://botparahacercosas.sirv.com"; g("so_fo").value = cfg.folder || "embeds";
+    g("so_x").onclick = function () { o.remove(); };
+    g("so_rm").onclick = function () { cfg = {}; token = null; save(); st.style.color = "#9fe"; st.textContent = "Credenciales borradas"; paint(); };
+    g("so_ok").onclick = async function () {
+      cfg = { id: g("so_id").value.trim(), secret: g("so_se").value.trim(), url: g("so_url").value.trim(), folder: g("so_fo").value.trim() }; token = null; cache = null; save();
+      st.style.color = "#fff"; st.textContent = "Probando…";
+      try { var d = await readJson(hasCreds()); st.style.color = "#8f8"; st.textContent = "Listo: " + d.items.length + " embeds en " + file() + (hasCreds() ? " · edición activada" : " · solo lectura"); paint(); }
+      catch (e) { st.style.color = "#f99"; st.textContent = String(e.message || e); }
+    };
+  }
+
+  window.SirvOff = {
+    /** true cuando se puede editar sin bot (hay credenciales y el bot no responde) */
+    canEdit: function () { return hasCreds() && botDown(); },
+    isDown: botDown, config: openCfg, load: load, editEmbed: editEmbed, deleteEmbed: deleteEmbed
+  };
+})();
+
+</script>
+<script>
 "use strict";
 const $ = id => document.getElementById(id);
 /* Si un texto trae un "\n" escrito literalmente (barra + n), se muestra como un espacio. Vale para todo lo que se pinta con textContent / esc() / shorten(). */
@@ -3263,7 +3456,7 @@ let fFade = () => {};
   fS.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
 })();
 fS.addEventListener("scroll", () => { clearTimeout(F.st); F.st = setTimeout(() => { const h = fS.clientHeight; if (!h || F.x || F.k || fBusy) return; const i = Math.round(fS.scrollTop / h); if (i !== F.idx) fActivate(i); }, 90); }, { passive: true });
-const fOwn = it => { const u = Bot.auth.user; const id = it && (it.user_id != null ? it.user_id : it.userId); return !!(u && id != null && String(id) === String(u.id)); };
+const fOwn = it => { if (window.SirvOff && SirvOff.canEdit()) return true; const u = Bot.auth.user; const id = it && (it.user_id != null ? it.user_id : it.userId); return !!(u && id != null && String(id) === String(u.id)); };
 let delArm = 0;
 $("ownLd").onclick = async () => {   // 1.er toque pide confirmar, 2.º toque (en 4 s) borra
   const sl = F.sl; if (!sl || !fOwn(sl._it)) return;
@@ -3705,7 +3898,7 @@ $("acOut").onclick = async () => {
    La versión de esta app va aquí (súbela cada vez que publiques una nueva). El bot publica la última en GET /api/app/version
    ({ name, version, notes, url }; el bot los saca del último release de GitHub: app-version + el .apk). Al abrir la app, si hay una más nueva sale "¿Desea instalar la nueva actualización?";
    con "Más tarde" se puede actualizar luego desde Ajustes -> Actualizar la app (y si no hay nada nuevo, sale "No hay actualizaciones disponibles"). */
-const APP_VERSION = "1.0.1";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
+const APP_VERSION = "1.0.5";   // ← pon aquí el MISMO número que el tag del release con el que compilas el APK (ej. release 0.0.012 → "0.0.012")
 /* Versión realmente instalada: 1º la del APK (si el shell nativo la expone); si no, APP_VERSION. Si ya tocaste "Actualizar" para una versión
    más nueva que APP_VERSION (p. ej. compilaste el APK sin subir APP_VERSION), esa se considera instalada para no volver a avisar. */
 function instVersion() {

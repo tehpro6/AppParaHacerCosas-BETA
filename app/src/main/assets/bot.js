@@ -89,8 +89,8 @@ window.Bot = (function () {
     /** Revisa que la sesión guardada siga viva. Devuelve el usuario o null. */
     check: async () => {
       if (!session) return null;
-      try { const u = await get("/api/auth/me", { tries: 2 }); if (u && u.id) { setSession(session, u); return u; } setSession(""); return null; }
-      catch (e) { return auth.user; } // sin conexión: se conserva la sesión
+      try { const u = await get("/api/auth/me", { tries: 3 }); if (u && u.id) { setSession(session, u); return u; } return auth.user; }   // respuesta vacía (el servidor de Render aún despierta): NO se cierra la sesión
+      catch (e) { return auth.user; } // sin conexión, 401 o error del servidor: se conserva la sesión; solo "Cerrar sesión" la borra
     },
     logout: async () => { try { await post("/api/auth/logout", {}, { tries: 1 }); } catch (e) {} setSession(""); },
   };
